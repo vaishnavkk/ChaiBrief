@@ -1,0 +1,25 @@
+{
+  "name": "ChaiBrief — Daily Commute Prep",
+  "short_name": "ChaiBrief",
+  "description": "Warm, calm mobile-first GK, current affairs, and commute drill PWA for SSC, RRB, and AFCAT aspirants.",
+  "start_url": "/ChaiBrief/",
+  "scope": "/ChaiBrief/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F1E7",
+  "theme_color": "#F6F1E7",
+  "icons": [
+    {
+      "src": "/ChaiBrief/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/ChaiBrief/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

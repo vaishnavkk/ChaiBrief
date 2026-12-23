@@ -25,6 +25,20 @@ export interface FuzzyEntry {
   nextReviewAt: number;
 }
 
+export interface DailyResult {
+  date: string;
+  score: number;
+  total: number;
+  durationSec: number;
+  missedIds: string[];
+}
+
+export interface StreakState {
+  current: number;
+  best: number;
+  lastCompletedDate: string | null;
+}
+
 export interface UserState {
   theme: 'light' | 'dark';
   bookmarks: string[];
@@ -33,4 +47,6 @@ export interface UserState {
   topicWeights: Record<TopicTag, number>;
   readTodayIds: string[];
   lastReadDate: string;
+  dailyHistory: Record<string, DailyResult>;
+  streak: StreakState;
 }

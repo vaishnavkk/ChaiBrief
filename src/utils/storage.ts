@@ -1,4 +1,4 @@
-import type { FeedItem, FuzzyEntry, TopicTag, UserState } from '../types/content';
+import type { DailyResult, FeedItem, FuzzyEntry, StreakState, TopicTag, UserState } from '../types/content';
 
 const STORAGE_KEY = 'chaibrief_v1_state';
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -10,6 +10,16 @@ export function getTodayKey(): string {
   const m = String(now.getMonth() + 1).padStart(2, '0');
   const d = String(now.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
+}
+
+export function getYesterdayKey(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  if (!y || !m || !d) return '';
+  const dt = new Date(y, m - 1, d - 1);
+  const yy = dt.getFullYear();
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
 }
 
 export function createDefaultState(): UserState {
@@ -27,7 +37,24 @@ export function createDefaultState(): UserState {
     },
     readTodayIds: [],
     lastReadDate: getTodayKey(),
+    dailyHistory: {},
+    streak: {
+      current: 0,
+      best: 0,
+      lastCompletedDate: null,
+    },
   };
+}
+
+function normalizeStreak(raw: unknown): StreakState {
+  if (!raw || typeof raw !== 'object') {
+    return { current: 0, best: 0, lastCompletedDate: null };
+  }
+  const candidate = raw as Partial<StreakState>;
+  const current = typeof candidate.current === 'number' && Number.isFinite(candidate.current) ? Math.max(0, candidate.current) : 0;
+  const best = typeof candidate.best === 'number' && Number.isFinite(candidate.best) ? Math.max(current, candidate.best) : current;
+  const lastCompletedDate = typeof candidate.lastCompletedDate === 'string' ? candidate.lastCompletedDate : null;
+  return { current, best, lastCompletedDate };
 }
 
 export function loadState(): UserState {
@@ -51,6 +78,11 @@ export function loadState(): UserState {
       },
       readTodayIds: isSameDay && Array.isArray(parsed.readTodayIds) ? parsed.readTodayIds : [],
       lastReadDate: today,
+      dailyHistory:
+        parsed.dailyHistory && typeof parsed.dailyHistory === 'object'
+          ? (parsed.dailyHistory as Record<string, DailyResult>)
+          : {},
+      streak: normalizeStreak(parsed.streak),
     };
   } catch {
     return fallback;
@@ -146,6 +178,47 @@ export function boostTopic(state: UserState, topic: TopicTag): UserState {
     topicWeights: {
       ...state.topicWeights,
       [topic]: current + 1,
+    },
+  };
+}
+
+export function recordDailySprint(state: UserState, result: DailyResult): UserState {
+  const nextFuzzy = { ...state.fuzzy };
+  const nextReviewAt = Date.now() + STAGE_DAYS[0] * DAY_MS;
+
+  for (const missedId of result.missedIds) {
+    if (!nextFuzzy[missedId]) {
+      nextFuzzy[missedId] = { id: missedId, stage: 0, nextReviewAt };
+    }
+  }
+
+  const alreadyCompleted = Boolean(state.dailyHistory[result.date]);
+  if (alreadyCompleted) {
+    return {
+      ...state,
+      fuzzy: nextFuzzy,
+    };
+  }
+
+  const { lastCompletedDate } = state.streak;
+  let nextCurrent = 1;
+  if (lastCompletedDate === result.date) {
+    nextCurrent = state.streak.current > 0 ? state.streak.current : 1;
+  } else if (lastCompletedDate === getYesterdayKey(result.date)) {
+    nextCurrent = state.streak.current + 1;
+  }
+
+  return {
+    ...state,
+    fuzzy: nextFuzzy,
+    dailyHistory: {
+      ...state.dailyHistory,
+      [result.date]: result,
+    },
+    streak: {
+      current: nextCurrent,
+      best: Math.max(state.streak.best, nextCurrent),
+      lastCompletedDate: result.date,
     },
   };
 }

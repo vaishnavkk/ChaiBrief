@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BottomNav, type NavTab } from './components/BottomNav';
-import { DailyPlaceholder } from './components/DailyPlaceholder';
+import { DailySprintView } from './components/DailySprintView';
 import { FeedView } from './components/FeedView';
 import { ReviseView } from './components/ReviseView';
 import { TopBar } from './components/TopBar';
 import { STARTER_DECK } from './data/starterDeck';
-import type { FeedItem, TopicTag, UserState } from './types/content';
+import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
 import {
   advanceFuzzy,
   boostTopic,
   loadState,
   markFuzzy,
   recordAnswer,
+  recordDailySprint,
   saveState,
   toggleBookmark,
 } from './utils/storage';
@@ -61,6 +62,10 @@ export function App() {
     setBoostedCardIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
   }, []);
 
+  const handleCompleteSprint = useCallback((result: DailyResult) => {
+    setState((prev) => recordDailySprint(prev, result));
+  }, []);
+
   const fuzzyCount = Object.keys(state.fuzzy).length;
 
   return (
@@ -84,7 +89,15 @@ export function App() {
           />
         )}
 
-        {activeTab === 'daily' && <DailyPlaceholder />}
+        {activeTab === 'daily' && (
+          <DailySprintView
+            deck={STARTER_DECK}
+            dailyHistory={state.dailyHistory}
+            streak={state.streak}
+            onCompleteSprint={handleCompleteSprint}
+            onBackToFeed={() => setActiveTab('feed')}
+          />
+        )}
 
         {activeTab === 'revise' && (
           <ReviseView
