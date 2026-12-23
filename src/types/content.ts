@@ -1,0 +1,36 @@
+export type TopicTag = 'News' | 'Defence' | 'Static GK' | 'Reasoning' | 'English';
+
+export type ExamTag = 'SSC' | 'RRB' | 'AFCAT' | 'ALL';
+
+export type CardKind = 'brief' | 'quiz';
+
+export interface FeedItem {
+  id: string;
+  kind: CardKind;
+  topic: TopicTag;
+  exam: ExamTag;
+  title: string;
+  body: string;
+  source?: string;
+  date: string;
+  question?: string;
+  options?: [string, string, string, string];
+  answerIndex?: number;
+  explanation?: string;
+}
+
+export interface FuzzyEntry {
+  id: string;
+  stage: 0 | 1 | 2;
+  nextReviewAt: number;
+}
+
+export interface UserState {
+  theme: 'light' | 'dark';
+  bookmarks: string[];
+  fuzzy: Record<string, FuzzyEntry>;
+  answered: Record<string, number>;
+  topicWeights: Record<TopicTag, number>;
+  readTodayIds: string[];
+  lastReadDate: string;
+}

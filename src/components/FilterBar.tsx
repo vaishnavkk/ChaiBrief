@@ -1,0 +1,32 @@
+import type { TopicTag } from '../types/content';
+
+export type FilterOption = 'All' | TopicTag;
+
+const FILTER_OPTIONS: FilterOption[] = ['All', 'News', 'Defence', 'Static GK', 'Reasoning', 'English'];
+
+interface FilterBarProps {
+  selected: FilterOption;
+  onSelect: (filter: FilterOption) => void;
+}
+
+export function FilterBar({ selected, onSelect }: FilterBarProps) {
+  return (
+    <div className="filter-bar" role="tablist" aria-label="Filter cards by topic">
+      {FILTER_OPTIONS.map((option) => {
+        const isActive = selected === option;
+        return (
+          <button
+            key={option}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            className={`filter-pill${isActive ? ' filter-pill--active' : ''}`}
+            onClick={() => onSelect(option)}
+          >
+            {option}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

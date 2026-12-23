@@ -1,0 +1,70 @@
+:root {
+  /* Warm Paper (Light — Default) */
+  --bg-page: #F6F1E7;
+  --bg-card: #FFFDF8;
+  --bg-subtle: #EDE4D3;
+  --text-primary: #261C15;
+  --text-secondary: #6B5B4E;
+  --accent-primary: #B4532A;
+  --accent-soft: #F3DFD3;
+  --status-correct: #2E6F4E;
+  --status-correct-soft: #E3F0E9;
+  --status-wrong: #B43B3B;
+  --status-wrong-soft: #F7E5E5;
+  --border-hairline: #E2D7C5;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 240ms;
+  --dur-press: 100ms;
+
+  /* Layout */
+  --shell-max-width: 480px;
+  --nav-height: 68px;
+}
+
+[data-theme="dark"] {
+  /* Evening Chai (Dark) */
+  --bg-page: #191512;
+  --bg-card: #231D18;
+  --bg-subtle: #2F2720;
+  --text-primary: #F3ECE1;
+  --text-secondary: #B7A99A;
+  --accent-primary: #D9774A;
+  --accent-soft: #3D281E;
+  --status-correct: #5FA880;
+  --status-correct-soft: #1E3228;
+  --status-wrong: #DE6B6B;
+  --status-wrong-soft: #382020;
+  --border-hairline: #382F27;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

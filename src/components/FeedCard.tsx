@@ -1,0 +1,141 @@
+import { Bookmark, Check, RotateCcw, ThumbsUp, X } from 'lucide-react';
+import type { FeedItem, TopicTag } from '../types/content';
+
+const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
+
+interface FeedCardProps {
+  item: FeedItem;
+  selectedOption?: number;
+  isBookmarked: boolean;
+  isFuzzy: boolean;
+  isBoosted: boolean;
+  onAnswer: (item: FeedItem, optionIndex: number) => void;
+  onToggleBookmark: (id: string) => void;
+  onMarkFuzzy: (id: string) => void;
+  onBoostTopic: (topic: TopicTag, id: string) => void;
+}
+
+export function FeedCard({
+  item,
+  selectedOption,
+  isBookmarked,
+  isFuzzy,
+  isBoosted,
+  onAnswer,
+  onToggleBookmark,
+  onMarkFuzzy,
+  onBoostTopic,
+}: FeedCardProps) {
+  const hasAnswered = typeof selectedOption === 'number';
+  const hasQuiz = Array.isArray(item.options) && item.options.length === 4 && Boolean(item.question);
+
+  return (
+    <article className="feed-card" aria-labelledby={`card-title-${item.id}`}>
+      <div className="card-meta-row">
+        <div className="card-badges">
+          <span className="pill-tag pill-tag--topic">{item.topic}</span>
+          <span className="pill-tag pill-tag--exam">{item.exam}</span>
+        </div>
+        <span className="card-date">{item.date}</span>
+      </div>
+
+      <div>
+        <h2 id={`card-title-${item.id}`} className="card-title">
+          {item.title}
+        </h2>
+      </div>
+
+      <p className="card-body">{item.body}</p>
+
+      {item.source && <p className="card-source">Source: {item.source}</p>}
+
+      {hasQuiz && item.options && (
+        <div className="quiz-block">
+          <p className="quiz-question">{item.question}</p>
+          <div className="quiz-options">
+            {item.options.map((opt, idx) => {
+              const isCorrectChoice = idx === item.answerIndex;
+              const isSelectedChoice = selectedOption === idx;
+
+              let stateClass = '';
+              if (hasAnswered) {
+                if (isCorrectChoice) stateClass = ' option-btn--correct';
+                else if (isSelectedChoice) stateClass = ' option-btn--wrong';
+                else stateClass = ' option-btn--muted';
+              }
+
+              return (
+                <button
+                  key={`${item.id}-opt-${idx}`}
+                  type="button"
+                  className={`option-btn${stateClass}`}
+                  onClick={() => onAnswer(item, idx)}
+                  aria-pressed={isSelectedChoice}
+                >
+                  <span className="option-key">{OPTION_KEYS[idx]}</span>
+                  <span className="option-label">{opt}</span>
+                  {hasAnswered && isCorrectChoice && (
+                    <span className="option-status-icon" aria-label="Correct answer">
+                      <Check size={16} strokeWidth={2.5} />
+                    </span>
+                  )}
+                  {hasAnswered && isSelectedChoice && !isCorrectChoice && (
+                    <span className="option-status-icon" aria-label="Your incorrect choice">
+                      <X size={16} strokeWidth={2.5} />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`accordion${hasAnswered ? ' accordion--open' : ''}`}
+            aria-hidden={!hasAnswered}
+          >
+            <div className="accordion-inner">
+              <div className="explanation-box">
+                <span className="explanation-heading">
+                  {selectedOption === item.answerIndex ? 'Spot on — takeaway' : 'Quick note'}
+                </span>
+                <p className="explanation-text">{item.explanation}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="card-actions">
+        <button
+          type="button"
+          className={`action-btn${isBookmarked ? ' action-btn--active' : ''}`}
+          onClick={() => onToggleBookmark(item.id)}
+          aria-pressed={isBookmarked}
+        >
+          <Bookmark size={15} strokeWidth={2} fill={isBookmarked ? 'currentColor' : 'none'} />
+          <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`action-btn${isFuzzy ? ' action-btn--fuzzy-active' : ''}`}
+          onClick={() => onMarkFuzzy(item.id)}
+          aria-pressed={isFuzzy}
+        >
+          <RotateCcw size={15} strokeWidth={2} />
+          <span>{isFuzzy ? 'In Fuzzy' : 'Fuzzy'}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`action-btn${isBoosted ? ' action-btn--boosted' : ''}`}
+          onClick={() => onBoostTopic(item.topic, item.id)}
+          aria-pressed={isBoosted}
+        >
+          <ThumbsUp size={15} strokeWidth={2} fill={isBoosted ? 'currentColor' : 'none'} />
+          <span>More like this</span>
+        </button>
+      </div>
+    </article>
+  );
+}

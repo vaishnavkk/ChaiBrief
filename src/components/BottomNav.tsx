@@ -1,0 +1,56 @@
+import { BookmarkCheck, Newspaper, Zap } from 'lucide-react';
+
+export type NavTab = 'feed' | 'daily' | 'revise';
+
+interface BottomNavProps {
+  activeTab: NavTab;
+  fuzzyCount: number;
+  onSelectTab: (tab: NavTab) => void;
+}
+
+export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps) {
+  return (
+    <nav className="bottom-nav" aria-label="Primary navigation">
+      <button
+        type="button"
+        className={`nav-item${activeTab === 'feed' ? ' nav-item--active' : ''}`}
+        onClick={() => onSelectTab('feed')}
+        aria-current={activeTab === 'feed' ? 'page' : undefined}
+      >
+        <span className="nav-icon-wrap">
+          <Newspaper size={20} strokeWidth={activeTab === 'feed' ? 2.2 : 1.9} />
+        </span>
+        <span>Feed</span>
+      </button>
+
+      <button
+        type="button"
+        className={`nav-item${activeTab === 'daily' ? ' nav-item--active' : ''}`}
+        onClick={() => onSelectTab('daily')}
+        aria-current={activeTab === 'daily' ? 'page' : undefined}
+      >
+        <span className="nav-icon-wrap">
+          <Zap size={20} strokeWidth={activeTab === 'daily' ? 2.2 : 1.9} />
+        </span>
+        <span>Daily 10</span>
+      </button>
+
+      <button
+        type="button"
+        className={`nav-item${activeTab === 'revise' ? ' nav-item--active' : ''}`}
+        onClick={() => onSelectTab('revise')}
+        aria-current={activeTab === 'revise' ? 'page' : undefined}
+      >
+        <span className="nav-icon-wrap">
+          <BookmarkCheck size={20} strokeWidth={activeTab === 'revise' ? 2.2 : 1.9} />
+          {fuzzyCount > 0 && (
+            <span className="nav-badge" aria-label={`${fuzzyCount} fuzzy cards`}>
+              {fuzzyCount > 99 ? '99+' : fuzzyCount}
+            </span>
+          )}
+        </span>
+        <span>Revise</span>
+      </button>
+    </nav>
+  );
+}

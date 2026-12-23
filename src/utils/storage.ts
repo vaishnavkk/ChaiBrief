@@ -1,0 +1,151 @@
+import type { FeedItem, FuzzyEntry, TopicTag, UserState } from '../types/content';
+
+const STORAGE_KEY = 'chaibrief_v1_state';
+const DAY_MS = 24 * 60 * 60 * 1000;
+export const STAGE_DAYS: Record<0 | 1 | 2, number> = { 0: 1, 1: 3, 2: 7 };
+
+export function getTodayKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function createDefaultState(): UserState {
+  return {
+    theme: 'light',
+    bookmarks: [],
+    fuzzy: {},
+    answered: {},
+    topicWeights: {
+      News: 0,
+      Defence: 0,
+      'Static GK': 0,
+      Reasoning: 0,
+      English: 0,
+    },
+    readTodayIds: [],
+    lastReadDate: getTodayKey(),
+  };
+}
+
+export function loadState(): UserState {
+  const fallback = createDefaultState();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw) as Partial<UserState>;
+    const today = getTodayKey();
+    const isSameDay = parsed.lastReadDate === today;
+
+    return {
+      theme: parsed.theme === 'dark' ? 'dark' : 'light',
+      bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((id) => typeof id === 'string') : [],
+      fuzzy: parsed.fuzzy && typeof parsed.fuzzy === 'object' ? (parsed.fuzzy as Record<string, FuzzyEntry>) : {},
+      answered:
+        parsed.answered && typeof parsed.answered === 'object' ? (parsed.answered as Record<string, number>) : {},
+      topicWeights: {
+        ...fallback.topicWeights,
+        ...(parsed.topicWeights && typeof parsed.topicWeights === 'object' ? parsed.topicWeights : {}),
+      },
+      readTodayIds: isSameDay && Array.isArray(parsed.readTodayIds) ? parsed.readTodayIds : [],
+      lastReadDate: today,
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+export function saveState(state: UserState): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota / privacy mode errors gracefully.
+  }
+}
+
+function addReadToday(state: UserState, id: string): Pick<UserState, 'readTodayIds' | 'lastReadDate'> {
+  const today = getTodayKey();
+  const base = state.lastReadDate === today ? state.readTodayIds : [];
+  if (base.includes(id)) {
+    return { readTodayIds: base, lastReadDate: today };
+  }
+  return { readTodayIds: [...base, id], lastReadDate: today };
+}
+
+export function toggleBookmark(state: UserState, id: string): UserState {
+  const exists = state.bookmarks.includes(id);
+  const bookmarks = exists ? state.bookmarks.filter((item) => item !== id) : [...state.bookmarks, id];
+  return {
+    ...state,
+    bookmarks,
+    ...addReadToday(state, id),
+  };
+}
+
+export function markFuzzy(state: UserState, id: string): UserState {
+  const nextEntry: FuzzyEntry = {
+    id,
+    stage: 0,
+    nextReviewAt: Date.now() + STAGE_DAYS[0] * DAY_MS,
+  };
+  return {
+    ...state,
+    fuzzy: { ...state.fuzzy, [id]: nextEntry },
+    ...addReadToday(state, id),
+  };
+}
+
+export function advanceFuzzy(state: UserState, id: string): UserState {
+  const current = state.fuzzy[id];
+  if (!current) return state;
+
+  if (current.stage === 2) {
+    const nextFuzzy = { ...state.fuzzy };
+    delete nextFuzzy[id];
+    return {
+      ...state,
+      fuzzy: nextFuzzy,
+      ...addReadToday(state, id),
+    };
+  }
+
+  const nextStage = (current.stage + 1) as 1 | 2;
+  return {
+    ...state,
+    fuzzy: {
+      ...state.fuzzy,
+      [id]: {
+        id,
+        stage: nextStage,
+        nextReviewAt: Date.now() + STAGE_DAYS[nextStage] * DAY_MS,
+      },
+    },
+    ...addReadToday(state, id),
+  };
+}
+
+export function recordAnswer(state: UserState, item: FeedItem, optionIndex: number): UserState {
+  const isWrong = typeof item.answerIndex === 'number' && optionIndex !== item.answerIndex;
+  const baseState: UserState = {
+    ...state,
+    answered: { ...state.answered, [item.id]: optionIndex },
+    ...addReadToday(state, item.id),
+  };
+  if (isWrong && !state.fuzzy[item.id]) {
+    return markFuzzy(baseState, item.id);
+  }
+  return baseState;
+}
+
+export function boostTopic(state: UserState, topic: TopicTag): UserState {
+  const current = state.topicWeights[topic] ?? 0;
+  return {
+    ...state,
+    topicWeights: {
+      ...state.topicWeights,
+      [topic]: current + 1,
+    },
+  };
+}
