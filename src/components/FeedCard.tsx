@@ -1,4 +1,4 @@
-import { Bookmark, Check, RotateCcw, ThumbsUp, X } from 'lucide-react';
+import { Bookmark, Check, ExternalLink, RotateCcw, ThumbsUp, X } from 'lucide-react';
 import type { FeedItem, TopicTag } from '../types/content';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
@@ -47,7 +47,22 @@ export function FeedCard({
 
       <p className="card-body">{item.body}</p>
 
-      {item.source && <p className="card-source">Source: {item.source}</p>}
+      {(item.source || item.sourceUrl) && (
+        <div className="card-source-row">
+          {item.source && <p className="card-source">Source: {item.source}</p>}
+          {item.sourceUrl && (
+            <a
+              className="source-link"
+              href={item.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Source</span>
+              <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      )}
 
       {hasQuiz && item.options && (
         <div className="quiz-block">

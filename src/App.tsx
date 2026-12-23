@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BottomNav, type NavTab } from './components/BottomNav';
 import { DailySprintView } from './components/DailySprintView';
 import { FeedView } from './components/FeedView';
@@ -6,6 +6,7 @@ import { ReviseView } from './components/ReviseView';
 import { TopBar } from './components/TopBar';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
+import { fetchLatestNews, loadCachedNews, type NewsPayload } from './utils/newsLoader';
 import {
   advanceFuzzy,
   boostTopic,
@@ -21,10 +22,23 @@ export function App() {
   const [state, setState] = useState<UserState>(() => loadState());
   const [activeTab, setActiveTab] = useState<NavTab>('feed');
   const [boostedCardIds, setBoostedCardIds] = useState<string[]>([]);
+  const [newsPayload, setNewsPayload] = useState<NewsPayload | null>(() => loadCachedNews());
 
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  useEffect(() => {
+    let active = true;
+    fetchLatestNews().then((fresh) => {
+      if (active && fresh) {
+        setNewsPayload(fresh);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -33,6 +47,18 @@ export function App() {
       metaTheme.setAttribute('content', state.theme === 'dark' ? '#191512' : '#F6F1E7');
     }
   }, [state.theme]);
+
+  const mergedDeck = useMemo(() => {
+    if (!newsPayload?.items.length) return STARTER_DECK;
+    const seen = new Set<string>();
+    const combined: FeedItem[] = [];
+    for (const item of [...newsPayload.items, ...STARTER_DECK]) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      combined.push(item);
+    }
+    return combined;
+  }, [newsPayload]);
 
   const handleToggleTheme = useCallback(() => {
     setState((prev) => ({
@@ -79,9 +105,10 @@ export function App() {
       <main className="app-main">
         {activeTab === 'feed' && (
           <FeedView
-            deck={STARTER_DECK}
+            deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
+            newsUpdatedAt={newsPayload?.updatedAt ?? null}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
@@ -91,7 +118,7 @@ export function App() {
 
         {activeTab === 'daily' && (
           <DailySprintView
-            deck={STARTER_DECK}
+            deck={mergedDeck}
             dailyHistory={state.dailyHistory}
             streak={state.streak}
             onCompleteSprint={handleCompleteSprint}
@@ -101,7 +128,7 @@ export function App() {
 
         {activeTab === 'revise' && (
           <ReviseView
-            deck={STARTER_DECK}
+            deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
             onAnswer={handleAnswer}

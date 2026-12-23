@@ -38,4 +38,4 @@ You MUST read and follow every rule in this file on every prompt.
 ## 5. Git Commit Protocol
 - NEVER commit broken code. Commit ONLY after Section 2 passes 100%.
 - Never commit `node_modules/`, `dist/`, `.env`, or temp debug files.
-- After each major verified run: check `git status`, commit with conventional format (`feat(scope): ...`), and push to `origin` without force-pushing.
+- After each major verified run: check `git status`, write short, plain, human-sounding commit messages in lowercase describing what changed (e.g., `fix local paths and add daily news sync`, `tweak card spacing on mobile`). Avoid robotic AI-style prefixes, buzzwords, or long comma-separated lists. Push to `origin` without force-pushing.

@@ -12,6 +12,7 @@ export interface FeedItem {
   title: string;
   body: string;
   source?: string;
+  sourceUrl?: string;
   date: string;
   question?: string;
   options?: [string, string, string, string];

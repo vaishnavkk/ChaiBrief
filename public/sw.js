@@ -1,8 +1,9 @@
-const CACHE_NAME = 'chaibrief-shell-v1';
+const CACHE_NAME = 'chaibrief-shell-v2';
 const PRECACHE_URLS = [
-  '/ChaiBrief/',
-  '/ChaiBrief/index.html',
-  '/ChaiBrief/manifest.webmanifest',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './data/daily-news.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -56,7 +57,7 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches
             .match(request)
-            .then((cached) => cached || caches.match('/ChaiBrief/index.html')),
+            .then((cached) => cached || caches.match('./index.html')),
         ),
     );
     return;

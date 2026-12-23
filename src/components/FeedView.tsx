@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
+import { formatSyncStamp } from '../utils/newsLoader';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
 
@@ -7,6 +9,7 @@ interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
+  newsUpdatedAt?: string | null;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
@@ -17,6 +20,7 @@ export function FeedView({
   deck,
   state,
   boostedCardIds,
+  newsUpdatedAt,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
@@ -49,6 +53,13 @@ export function FeedView({
         </p>
         <span className="feed-count tabular-nums">{items.length} cards</span>
       </div>
+
+      {newsUpdatedAt && (
+        <p className="sync-stamp">
+          <RefreshCw size={12} strokeWidth={2} aria-hidden="true" />
+          <span>{formatSyncStamp(newsUpdatedAt)}</span>
+        </p>
+      )}
 
       <div className="card-stack">
         {items.map((item) => (

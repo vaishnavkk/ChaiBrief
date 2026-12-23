@@ -1081,3 +1081,54 @@ button:focus-visible {
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
 }
+
+/* Live News Sync Stamp & Source Link */
+.sync-stamp {
+  margin: 0 2px var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sync-stamp svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.card-source-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-press) ease-out, opacity var(--dur-fast) var(--ease-calm);
+}
+
+.source-link:hover {
+  opacity: 0.82;
+}
+
+.source-link:active {
+  transform: scale(0.97);
+}
+
+.source-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
