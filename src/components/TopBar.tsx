@@ -2,15 +2,12 @@ import { useEffect, useState } from 'react';
 import { Coffee, Moon, Sun, WifiOff } from 'lucide-react';
 
 interface TopBarProps {
-  readCount: number;
-  dailyGoal?: number;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
 
-export function TopBar({ readCount, dailyGoal = 10, theme, onToggleTheme }: TopBarProps) {
+export function TopBar({ theme, onToggleTheme }: TopBarProps) {
   const [isOffline, setIsOffline] = useState<boolean>(() => !navigator.onLine);
-  const displayCount = Math.min(readCount, dailyGoal);
 
   useEffect(() => {
     const handleOnline = () => setIsOffline(false);
@@ -39,11 +36,6 @@ export function TopBar({ readCount, dailyGoal = 10, theme, onToggleTheme }: TopB
             <span>Offline</span>
           </span>
         )}
-
-        <span className="progress-pill tabular-nums" aria-label={`${displayCount} of ${dailyGoal} read today`}>
-          <span className="progress-pill-dot" aria-hidden="true" />
-          {displayCount}/{dailyGoal} today
-        </span>
 
         <button
           type="button"

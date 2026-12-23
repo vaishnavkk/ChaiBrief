@@ -49,7 +49,7 @@ export function FeedCard({
 
       {(item.source || item.sourceUrl) && (
         <div className="card-source-row">
-          {item.source && <p className="card-source">Source: {item.source}</p>}
+          {item.source && <p className="card-source">{item.source}</p>}
           {item.sourceUrl && (
             <a
               className="source-link"
@@ -57,7 +57,7 @@ export function FeedCard({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>Source</span>
+              <span>Read</span>
               <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
             </a>
           )}

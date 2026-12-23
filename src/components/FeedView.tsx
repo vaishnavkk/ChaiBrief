@@ -5,6 +5,49 @@ import { formatSyncStamp } from '../utils/newsLoader';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
 
+const QUIZ_TOPIC_ORDER: TopicTag[] = ['Defence', 'Static GK', 'Reasoning', 'English', 'News'];
+
+function interleaveFeed(deck: FeedItem[], weights: Record<TopicTag, number>): FeedItem[] {
+  const briefs = deck
+    .map((card, index) => ({ card, index, weight: weights[card.topic] ?? 0 }))
+    .filter((entry) => entry.card.kind === 'brief')
+    .sort((a, b) => (b.weight !== a.weight ? b.weight - a.weight : a.index - b.index))
+    .map((entry) => entry.card);
+
+  // Round-robin quizzes across topics (prioritizing higher boosted weights) for varied scroll rhythm.
+  const orderedTopics = [...QUIZ_TOPIC_ORDER].sort(
+    (a, b) => (weights[b] ?? 0) - (weights[a] ?? 0),
+  );
+  const buckets = orderedTopics
+    .map((topic) => deck.filter((card) => card.kind === 'quiz' && card.topic === topic))
+    .filter((bucket) => bucket.length > 0);
+
+  const quizzes: FeedItem[] = [];
+  const maxBucket = Math.max(0, ...buckets.map((bucket) => bucket.length));
+  for (let i = 0; i < maxBucket; i += 1) {
+    for (const bucket of buckets) {
+      if (bucket[i]) quizzes.push(bucket[i]);
+    }
+  }
+
+  // Natural 2 news -> 1 quiz rhythm.
+  const merged: FeedItem[] = [];
+  let bi = 0;
+  let qi = 0;
+  while (bi < briefs.length || qi < quizzes.length) {
+    for (let k = 0; k < 2 && bi < briefs.length; k += 1) {
+      merged.push(briefs[bi]);
+      bi += 1;
+    }
+    if (qi < quizzes.length) {
+      merged.push(quizzes[qi]);
+      qi += 1;
+    }
+  }
+
+  return merged;
+}
+
 interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
@@ -34,13 +77,7 @@ export function FeedView({
     if (filter !== 'All') {
       return deck.filter((card) => card.topic === filter);
     }
-    return deck
-      .map((card, index) => ({ card, index, weight: initialWeights[card.topic] ?? 0 }))
-      .sort((a, b) => {
-        if (b.weight !== a.weight) return b.weight - a.weight;
-        return a.index - b.index;
-      })
-      .map((entry) => entry.card);
+    return interleaveFeed(deck, initialWeights);
   }, [deck, filter, initialWeights]);
 
   return (

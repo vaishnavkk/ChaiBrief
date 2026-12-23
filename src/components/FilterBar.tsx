@@ -11,22 +11,24 @@ interface FilterBarProps {
 
 export function FilterBar({ selected, onSelect }: FilterBarProps) {
   return (
-    <div className="filter-bar" role="tablist" aria-label="Filter cards by topic">
-      {FILTER_OPTIONS.map((option) => {
-        const isActive = selected === option;
-        return (
-          <button
-            key={option}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            className={`filter-pill${isActive ? ' filter-pill--active' : ''}`}
-            onClick={() => onSelect(option)}
-          >
-            {option}
-          </button>
-        );
-      })}
+    <div className="filter-bar-wrap">
+      <div className="filter-bar" role="tablist" aria-label="Filter cards by topic">
+        {FILTER_OPTIONS.map((option) => {
+          const isActive = selected === option;
+          return (
+            <button
+              key={option}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`filter-pill${isActive ? ' filter-pill--active' : ''}`}
+              onClick={() => onSelect(option)}
+            >
+              {option}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

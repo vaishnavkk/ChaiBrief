@@ -92,12 +92,14 @@ export function App() {
     setState((prev) => recordDailySprint(prev, result));
   }, []);
 
-  const fuzzyCount = Object.keys(state.fuzzy).length;
+  const fuzzyCount = useMemo(
+    () => mergedDeck.filter((item) => Boolean(state.fuzzy[item.id])).length,
+    [mergedDeck, state.fuzzy],
+  );
 
   return (
     <div className="app-shell">
       <TopBar
-        readCount={state.readTodayIds.length}
         theme={state.theme}
         onToggleTheme={handleToggleTheme}
       />
