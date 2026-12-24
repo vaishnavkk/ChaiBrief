@@ -98,7 +98,7 @@ export function FeedView({
         </p>
       )}
 
-      <div className="card-stack">
+      <div key={filter} className="card-stack card-stack--stagger">
         {items.map((item) => (
           <FeedCard
             key={item.id}

@@ -140,7 +140,7 @@ export function DailySprintView({
       </div>
 
       {currentItem && currentItem.options && (
-        <article className="feed-card" key={currentItem.id}>
+        <article className="feed-card card-step-enter" key={currentItem.id}>
           <div className="card-meta-row">
             <div className="card-badges">
               <span className="pill-tag pill-tag--topic">{currentItem.topic}</span>

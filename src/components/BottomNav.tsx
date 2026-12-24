@@ -2,6 +2,12 @@ import { BookmarkCheck, Newspaper, Zap } from 'lucide-react';
 
 export type NavTab = 'feed' | 'daily' | 'revise';
 
+const TAB_INDEX: Record<NavTab, number> = {
+  feed: 0,
+  daily: 1,
+  revise: 2,
+};
+
 interface BottomNavProps {
   activeTab: NavTab;
   fuzzyCount: number;
@@ -9,8 +15,18 @@ interface BottomNavProps {
 }
 
 export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps) {
+  const activeIdx = TAB_INDEX[activeTab];
+
   return (
     <nav className="bottom-nav" aria-label="Primary navigation">
+      <div
+        className="nav-indicator"
+        aria-hidden="true"
+        style={{ transform: `translateX(${activeIdx * 100}%)` }}
+      >
+        <span className="nav-indicator-pill" />
+      </div>
+
       <button
         type="button"
         className={`nav-item${activeTab === 'feed' ? ' nav-item--active' : ''}`}
@@ -44,7 +60,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
         <span className="nav-icon-wrap">
           <BookmarkCheck size={20} strokeWidth={activeTab === 'revise' ? 2.2 : 1.9} />
           {fuzzyCount > 0 && (
-            <span className="nav-badge" aria-label={`${fuzzyCount} fuzzy cards`}>
+            <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} fuzzy cards`}>
               {fuzzyCount > 99 ? '99+' : fuzzyCount}
             </span>
           )}

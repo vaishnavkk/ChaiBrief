@@ -45,6 +45,11 @@ export function ReviseView({
       </div>
 
       <div className="segmented-control" role="tablist" aria-label="Revision sections">
+        <span
+          className="segment-thumb"
+          aria-hidden="true"
+          style={{ transform: `translateX(${subTab === 'saved' ? '100%' : '0%'})` }}
+        />
         <button
           type="button"
           role="tab"
@@ -69,7 +74,7 @@ export function ReviseView({
       </div>
 
       {subTab === 'fuzzy' && (
-        <div className="card-stack">
+        <div key="fuzzy" className="card-stack panel-enter">
           {fuzzyItems.length === 0 ? (
             <div className="empty-state">
               <span className="empty-icon" aria-hidden="true">
@@ -120,7 +125,7 @@ export function ReviseView({
       )}
 
       {subTab === 'saved' && (
-        <div className="card-stack">
+        <div key="saved" className="card-stack panel-enter">
           {savedItems.length === 0 ? (
             <div className="empty-state">
               <span className="empty-icon" aria-hidden="true">

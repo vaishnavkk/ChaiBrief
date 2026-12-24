@@ -11,6 +11,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -65,11 +66,11 @@ button:focus-visible {
   padding: var(--space-3) var(--space-4) var(--space-6);
 }
 
-/* View entry animation (GPU-only) */
+/* Motion & View Entry Animations (GPU-only) */
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -77,8 +78,94 @@ button:focus-visible {
   }
 }
 
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardStepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconPop {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes themeIconEnter {
+  from {
+    opacity: 0;
+    transform: rotate(-28deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .view-enter {
   animation: viewEnter var(--dur-med) var(--ease-calm) both;
+}
+
+.panel-enter {
+  animation: panelEnter var(--dur-med) var(--ease-calm) both;
+}
+
+.card-step-enter {
+  animation: cardStepEnter var(--dur-med) var(--ease-calm) both;
+}
+
+.theme-icon-enter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: themeIconEnter var(--dur-fast) var(--ease-calm) both;
+}
+
+.card-stack--stagger > * {
+  animation: panelEnter var(--dur-med) var(--ease-calm) both;
+}
+
+.card-stack--stagger > *:nth-child(2) {
+  animation-delay: 35ms;
+}
+
+.card-stack--stagger > *:nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.card-stack--stagger > *:nth-child(4) {
+  animation-delay: 105ms;
 }
 
 /* Sticky Top Bar */
@@ -333,7 +420,7 @@ button:focus-visible {
   transition: transform var(--dur-press) ease-out, opacity var(--dur-fast) var(--ease-calm);
 }
 
-.option-btn:active {
+.option-btn:active:not(:disabled) {
   transform: scale(0.985);
 }
 
@@ -361,6 +448,7 @@ button:focus-visible {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
+  animation: iconPop var(--dur-fast) var(--ease-calm) both;
 }
 
 .option-btn--correct {
@@ -413,13 +501,14 @@ button:focus-visible {
   background-color: var(--bg-subtle);
   border-left: 3px solid var(--accent-primary);
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translateY(-6px);
   transition: opacity var(--dur-med) var(--ease-calm), transform var(--dur-med) var(--ease-calm);
 }
 
 .accordion--open .explanation-box {
   opacity: 1;
   transform: translateY(0);
+  transition-delay: 40ms;
 }
 
 .explanation-heading {
@@ -513,9 +602,10 @@ button:focus-visible {
 }
 
 .segmented-control {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-1);
+  gap: 0;
   padding: 4px;
   border-radius: var(--radius-pill);
   background-color: var(--bg-subtle);
@@ -523,7 +613,23 @@ button:focus-visible {
   margin-bottom: var(--space-4);
 }
 
+.segment-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+  will-change: transform;
+  transition: transform var(--dur-med) var(--ease-calm);
+}
+
 .segment-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -542,9 +648,7 @@ button:focus-visible {
 }
 
 .segment-btn--active {
-  background-color: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid var(--border-hairline);
 }
 
 .segment-count {
@@ -716,12 +820,36 @@ button:focus-visible {
   }
 }
 
+.nav-indicator {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  width: calc((100% - 16px) / 3);
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  transition: transform var(--dur-med) var(--ease-calm);
+}
+
+.nav-indicator-pill {
+  width: 44px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+}
+
 .nav-item {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 6px;
   gap: 3px;
   border-radius: var(--radius-control);
   color: var(--text-secondary);
@@ -751,7 +879,7 @@ button:focus-visible {
 }
 
 .nav-item--active .nav-icon-wrap {
-  background-color: var(--accent-soft);
+  transform: scale(1.04);
 }
 
 .nav-badge {
@@ -769,6 +897,7 @@ button:focus-visible {
   line-height: 18px;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  animation: badgePop var(--dur-fast) var(--ease-calm) both;
 }
 
 /* Offline Indicator Pill */
@@ -949,6 +1078,7 @@ button:focus-visible {
   border-radius: var(--radius-pill);
   background-color: var(--accent-primary);
   transform-origin: left;
+  will-change: transform;
   transition: transform var(--dur-med) var(--ease-calm);
 }
 

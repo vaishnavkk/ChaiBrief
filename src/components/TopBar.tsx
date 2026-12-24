@@ -44,7 +44,9 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
           aria-label={theme === 'dark' ? 'Switch to Warm Paper light theme' : 'Switch to Evening Chai dark theme'}
           title={theme === 'dark' ? 'Warm Paper (Light)' : 'Evening Chai (Dark)'}
         >
-          {theme === 'dark' ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}
+          <span key={theme} className="theme-icon-enter" aria-hidden="true">
+            {theme === 'dark' ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}
+          </span>
         </button>
       </div>
     </header>
