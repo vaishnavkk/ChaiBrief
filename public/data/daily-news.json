@@ -1,115 +1,27 @@
 {
-  "updatedAt": "2026-12-23T13:10:10.640Z",
+  "updatedAt": "2026-12-24T06:37:47.958Z",
   "items": [
     {
-      "id": "rss-3f1afc4b6d",
+      "id": "rss-d80aa8ac89",
       "kind": "brief",
       "topic": "News",
       "exam": "ALL",
-      "title": "APPCB and AP-Genco discuss ways to protect environment at power plants",
-      "body": "They see need to adopt advanced technologies to control air emissions from power plants, ensure effective utilisation of fly ash, and treat and reuse wastewater",
+      "title": "Customs officials seize 10 kg of cocaine in Thoothukudi; one detained",
+      "body": "Customs officials conducted a search at Inigo Nagar in Thoothukudi and seized the drug, which had been concealed beneath fishing nets",
       "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/appcb-and-ap-genco-discuss-ways-to-protect-environment-at-power-plants/article71848836.ece",
-      "date": "23 Dec"
+      "sourceUrl": "https://www.thehindu.com/news/national/tamil-nadu/customs-officials-seize-10-kg-of-cocaine-in-thoothukudi-one-detained/article71851546.ece",
+      "date": "24 Dec"
     },
     {
-      "id": "rss-9b276e6e36",
+      "id": "rss-16c54077ca",
       "kind": "brief",
       "topic": "News",
       "exam": "SSC",
-      "title": "Crude oil imports fall 6.2%, but import bill surges 54%",
-      "body": "The contrasting trends reflect the sharp increase in crude prices and changing procurement patterns amid geopolitical disruptions in West Asia, according to experts.",
+      "title": "GST Bills will reduce compliance costs, further ease of doing business: Sitharaman",
+      "body": "Finance Minister says Bills will provide certainty; provisions entail removing GST officers’ power to arrest, raising the prosecution threshold to ₹5 crore, and abolishing tax notices if the sum involved is below…",
       "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/crude-oil-imports-fall-62-but-import-bill-surges-54/article71846386.ece",
-      "date": "22 Dec"
-    },
-    {
-      "id": "rss-0d7eebfa32",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Ancient turtle species discovered in Gokak in Belagavi was ‘lucky accident’, say scientists",
-      "body": "The study published in ‘Journal of Vertebrate Paleontology’ says ‘Gokakelys eos’ most likely lived during a time of extraordinary geological upheaval about 66 million years ago",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/news/national/karnataka/ancient-turtle-species-discovered-in-gokak-in-belagavi-in-lucky-accident/article71847841.ece",
+      "sourceUrl": "https://www.thehindu.com/news/national/gst-bills-will-reduce-compliance-costs-further-ease-of-doing-business-sitharaman/article71850171.ece",
       "date": "23 Dec"
-    },
-    {
-      "id": "rss-20150acec4",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Russian strikes kill at least 10 in Ukraine on eve of Christmas ceasefire",
-      "body": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-      "date": "23 Dec"
-    },
-    {
-      "id": "rss-afe4937d63",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
-      "body": "Mr. Udhayanidhi, referring to CM Vijay driving an official car with Ms. Cuthbert in the front seat recently, made a suggestive remark that drew widespread criticism",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/tamil-nadu/udhayanidhi-stalin-expresses-regret-over-double-entendre-remark-against-cm-vijay-mla-tharahai-cuthbert/article71848235.ece",
-      "date": "23 Dec"
-    },
-    {
-      "id": "rss-a82d4c3bff",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Bank loan write-offs fell to five-year low of ₹1.36 lakh crore in 2025-26 even as recoveries rose",
-      "body": "Data presented to Parliament shows that public sector banks are leading this improvement in both declining write-offs and increasing recoveries",
-      "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/bank-loan-write-offs-fell-to-five-year-low-of-136-lakh-crore-in-2025-26-even-as-recoveries-rose/article71844204.ece",
-      "date": "22 Dec"
-    },
-    {
-      "id": "rss-a9d644620c",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "ZSI scientists discover new species of Indo-Burmese pangolin",
-      "body": "The study was based on genetic analyses of specimens that confirmed that the Indo-Burmese pangolin diverged from the Chinese pangolin around 3.4 million years ago",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
-      "date": "23 Dec"
-    },
-    {
-      "id": "rss-db5bcdb9cf",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Kenya declares itself free of Ebola after 42 days with no new cases",
-      "body": "Kenya has had a total of nine cases and two deaths, all linked to the first infection.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
-      "date": "23 Dec"
-    },
-    {
-      "id": "rss-cc2146ea29",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Parliament Winter Session Day 3 LIVE updates: NCT Bill passed in Lok Sabha",
-      "body": "The GST Bill is back in the Lok Sabha fpr discussion after changes like removal of the arrest provision",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/parliament-winter-session-lok-sabha-rajya-sabha-live-updates-december-23-2026/article71847610.ece",
-      "date": "23 Dec"
-    },
-    {
-      "id": "rss-0c15f8393a",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Four projects approved under ₹37,500-crore coal gasification scheme",
-      "body": "The current ₹37,500 crore incentive package – approved in May this year – received nine applications till date across two sixty-day rolling application windows.",
-      "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/four-projects-approved-under-37500-crore-coal-gasification-scheme/article71842420.ece",
-      "date": "21 Dec"
     },
     {
       "id": "rss-6f5134981b",
@@ -120,18 +32,106 @@
       "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
       "source": "The Hindu Science",
       "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-edf0583c36",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+      "body": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-d038d83a2b",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Winter Session of Parliament Day 4 LIVE updates: Lok Sabha adjourned till noon amid Opposition protests; Question Hour disrupted",
+      "body": "Opposition MPs protest over Rahul Gandhi being stopped from visiting blast-hit coal mine in West Bengal",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/winter-session-of-parliament-day-4-live-updates-december-24-2026/article71851324.ece",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-36c04643c5",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "PM Surya Ghar covers 75 lakh households; subsidy payout tops ₹39,522 crore",
+      "body": "The MNRE minister informed that 1 lakh installations are being facilitated every five days.",
+      "source": "The Hindu Economy",
+      "sourceUrl": "https://www.thehindu.com/business/Industry/pm-surya-ghar-covers-75-lakh-households-subsidy-payout-tops-39522-crore/article71849851.ece",
       "date": "23 Dec"
     },
     {
-      "id": "rss-5f88ea5f3b",
+      "id": "rss-14e032b974",
       "kind": "brief",
-      "topic": "Defence",
-      "exam": "AFCAT",
-      "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
-      "body": "In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Could the Bank of Maharashtra have thwarted the cyber-attack?",
+      "body": "While the police investigation will take time to unravel the modus in full, the episode raises questions about how banking security is implemented and whether this specific attack could have been prevented",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-0a48f773fe",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "US and China agree to extend trade truce by six months",
+      "body": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
       "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-3a24e304f4",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Bengal mine blast: BJP workers sprinkle Ganga water on road after Rahul Gandhi’s visit to Asansol",
+      "body": "The unusual gesture came amid a political confrontation during Mr. Gandhi’s visit to the blast-hit Chinakuri coal mine, where he was scheduled to meet families of the victims and take stock of the situation",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/west-bengal/bengal-mine-blast-bjp-workers-sprinkle-ganga-water-on-road-after-rahul-gandhis-visit-to-asansol/article71851749.ece",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-1fb30d3e41",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Coal stocks at thermal plants rise to 25.1 MT: MoS Coal",
+      "body": "The figures represent replenishing inventory for a specific period and exclude coal stocks at pitheads and in transit.",
+      "source": "The Hindu Economy",
+      "sourceUrl": "https://www.thehindu.com/business/Economy/coal-stocks-at-thermal-plants-rise-to-251-mt-mos-coal/article71849197.ece",
       "date": "23 Dec"
+    },
+    {
+      "id": "rss-379756a6bf",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Fossil of ancient turtle species discovered in Gokak in Belagavi was ‘lucky accident’, say scientists",
+      "body": "The study published in ‘Journal of Vertebrate Paleontology’ says ‘Gokakelys eos’ most likely lived during a time of extraordinary geological upheaval about 66 million years ago",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/news/national/karnataka/ancient-turtle-species-discovered-in-gokak-in-belagavi-in-lucky-accident/article71847841.ece",
+      "date": "23 Dec"
+    },
+    {
+      "id": "rss-85d0060224",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Singapore bus driver shot dead by police after dramatic expressway chase",
+      "body": "Police say 45 vehicles were damaged and 21 people were treated for non-life threatening injuries.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+      "date": "24 Dec"
     }
   ]
 }
