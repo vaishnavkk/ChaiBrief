@@ -74,7 +74,7 @@ export function SprintSummary({
       <div className="feed-card sprint-summary-card">
         <div className="sprint-summary-head">
           <span className="pill-tag pill-tag--topic">
-            {isPracticeRun ? 'Practice Complete' : 'Quiz Complete'}
+            {isPracticeRun ? 'Practice Complete' : 'Arena Complete'}
           </span>
           <h2 className="sprint-hero-score tabular-nums">
             {result.score} / {result.total}
@@ -168,7 +168,7 @@ export function SprintSummary({
         {missedItems.length > 0 ? (
           <div className="missed-section">
             <p className="missed-heading">
-              Added to <strong>You → Review</strong> ({missedItems.length})
+              Added to <strong>You → To Review</strong> ({missedItems.length})
             </p>
             <ul className="missed-list">
               {missedItems.map((item) => {

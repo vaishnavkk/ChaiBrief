@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Coffee, Moon, Sun, WifiOff } from 'lucide-react';
+import { Coffee, RefreshCw, WifiOff } from 'lucide-react';
 import { hapticTap } from '../utils/haptics';
 
 interface TopBarProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  refreshing?: boolean;
+  onRefresh?: () => void;
 }
 
-export function TopBar({ theme, onToggleTheme }: TopBarProps) {
+export function TopBar({ refreshing = false, onRefresh }: TopBarProps) {
   const [isOffline, setIsOffline] = useState<boolean>(() => !navigator.onLine);
 
   useEffect(() => {
@@ -39,20 +39,26 @@ export function TopBar({ theme, onToggleTheme }: TopBarProps) {
             </span>
           )}
 
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={() => {
-              hapticTap();
-              onToggleTheme();
-            }}
-            aria-label={theme === 'dark' ? 'Switch to Warm Paper light theme' : 'Switch to Evening Chai dark theme'}
-            title={theme === 'dark' ? 'Warm Paper (Light)' : 'Evening Chai (Dark)'}
-          >
-            <span key={theme} className="theme-icon-enter" aria-hidden="true">
-              {theme === 'dark' ? <Sun size={18} strokeWidth={2} /> : <Moon size={18} strokeWidth={2} />}
-            </span>
-          </button>
+          {onRefresh && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => {
+                hapticTap();
+                onRefresh();
+              }}
+              disabled={refreshing}
+              aria-label="Refresh latest news"
+              title="Refresh news"
+            >
+              <RefreshCw
+                size={16}
+                strokeWidth={2.1}
+                className={refreshing ? 'spin-icon' : undefined}
+                aria-hidden="true"
+              />
+            </button>
+          )}
         </div>
       </header>
     </div>

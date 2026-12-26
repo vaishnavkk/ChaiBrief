@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:42:08.231Z",
+  "updatedAt": "2026-12-26T16:00:05.840Z",
   "items": [
     {
       "id": "rss-8b493aae1e",
@@ -39,6 +39,31 @@
       "imageUrl": "https://th-i.thgim.com/public/incoming/3yo2y/article71840590.ece/alternates/LANDSCAPE_1200/6607_17_10_2024_20_0_22_5_17_10_SUPERMOONLUCKNOW_E.JPG",
       "date": "24 Dec",
       "publishedAt": "2026-12-24T03:43:50.000Z"
+    },
+    {
+      "id": "rss-459eb0f7ce",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Thematic illuminations greet visitors at Mananchira Grounds in Kozhikode",
+      "body": "The display was launched on December 24, and it will continue till January 3, 2027.",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/kerala/thematic-illuminations-greet-visitors-at-mananchira-grounds-in-kozhikode/article71859746.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/2nu6x0/article71859925.ece/alternates/LANDSCAPE_1200/80692_26_12_2026_20_20_41_3_27TVKZMANANCHIRA2.JPG",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T15:55:34.000Z"
+    },
+    {
+      "id": "rss-e1338926f3",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Weavers seek clarity on govt. decision on saree procurement for Annan Seer scheme",
+      "body": "Weavers question the need for a tender process when the government can directly procure saris and dhotis from them",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/cities/Coimbatore/weavers-seek-clarity-on-govt-decision-on-saree-procurement-for-annan-seer-scheme/article71859467.ece",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T15:41:38.000Z"
     },
     {
       "id": "rss-2f10fee5bb",

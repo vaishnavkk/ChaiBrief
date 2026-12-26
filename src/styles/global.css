@@ -72,6 +72,12 @@ input:focus-visible {
   overflow-x: clip;
 }
 
+.app-shell--snap {
+  height: 100dvh;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
 .app-main {
   flex: 1;
   width: 100%;
@@ -80,9 +86,20 @@ input:focus-visible {
   padding: var(--space-3) var(--space-4) var(--space-6);
 }
 
+.app-main--snap {
+  max-width: none;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 @media (min-width: 720px) {
   .app-main {
     padding: var(--space-4) var(--space-6) var(--space-8);
+  }
+
+  .app-main--snap {
+    padding: 0;
   }
 }
 
@@ -228,6 +245,12 @@ input:focus-visible {
   z-index: 25;
   padding: max(10px, env(safe-area-inset-top, 0px)) var(--space-4) 8px;
   pointer-events: none;
+}
+
+.app-shell--snap .top-bar-outer {
+  position: fixed;
+  left: 0;
+  right: 0;
 }
 
 @media (min-width: 720px) {
@@ -477,6 +500,80 @@ input:focus-visible {
   margin: 0 auto;
 }
 
+/* Full-Screen Vertical Snap-Scroll Feed */
+.feed-snap-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.floating-filter-bar {
+  position: fixed;
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  z-index: 22;
+  max-width: var(--shell-max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  pointer-events: none;
+}
+
+.floating-filter-bar .filter-bar-wrap {
+  margin-bottom: 0;
+  pointer-events: auto;
+}
+
+.floating-filter-bar .filter-bar-wrap::after {
+  display: none;
+}
+
+.floating-filter-bar .filter-bar {
+  padding: 2px 2px 6px;
+}
+
+@media (min-width: 720px) {
+  .floating-filter-bar {
+    top: 80px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.feed-snap-scroller {
+  height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.feed-snap-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.snap-page {
+  height: 100dvh;
+  min-height: 100dvh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(120px + env(safe-area-inset-top, 0px)) var(--space-4) calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 720px) {
+  .snap-page {
+    padding: 132px var(--space-6) 98px;
+  }
+}
+
 /* Glassy Editorial Feed Card */
 .feed-card {
   background: var(--glass-bg);
@@ -492,8 +589,89 @@ input:focus-visible {
   transition: transform var(--dur-spring) var(--ease-spring-soft);
 }
 
+.feed-card--snap {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  padding: 12px;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 26px;
+}
+
+@media (min-width: 720px) {
+  .feed-card--snap {
+    max-width: 520px;
+    padding: 16px;
+    gap: 12px;
+  }
+}
+
+.card-content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.card-content-body::-webkit-scrollbar {
+  display: none;
+}
+
+.card-body--clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.85rem;
+  line-height: 1.44;
+}
+
+.feed-card--snap .card-title {
+  font-size: 1.16rem;
+  line-height: 1.24;
+}
+
+.feed-card--snap.feed-card--brief .card-title {
+  font-size: 1.28rem;
+}
+
+.feed-card--snap .quiz-block {
+  padding-top: 8px;
+  gap: 7px;
+}
+
+.feed-card--snap .quiz-question {
+  font-size: 0.86rem;
+  margin-bottom: 2px;
+}
+
+.feed-card--snap .quiz-options {
+  gap: 6px;
+}
+
+.feed-card--snap .option-btn {
+  min-height: 40px;
+  padding: 7px 10px;
+  font-size: 0.84rem;
+}
+
+.feed-card--snap .card-actions {
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.feed-card--snap .action-btn {
+  min-height: 36px;
+  font-size: 0.76rem;
+}
+
 @media (hover: hover) {
-  .feed-card:hover {
+  .feed-card:not(.feed-card--snap):hover {
     transform: translateY(-2px);
   }
 }
@@ -507,10 +685,31 @@ input:focus-visible {
   overflow: hidden;
   background-color: var(--bg-subtle);
   border: 1px solid var(--glass-border-outer);
+  flex-shrink: 0;
 }
 
 .card-media--quiz {
   aspect-ratio: 16 / 7;
+}
+
+.feed-card--snap .card-media--hero {
+  aspect-ratio: 16 / 9;
+  max-height: 204px;
+}
+
+.feed-card--snap .card-media--quiz {
+  height: 92px;
+  aspect-ratio: auto;
+}
+
+@media (min-width: 720px) {
+  .feed-card--snap .card-media--hero {
+    max-height: 248px;
+  }
+
+  .feed-card--snap .card-media--quiz {
+    height: 132px;
+  }
 }
 
 .card-media-img {
@@ -519,6 +718,42 @@ input:focus-visible {
   object-fit: cover;
   display: block;
   transition: transform 520ms var(--ease-spring-soft);
+}
+
+.card-media-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pill-tag--glass,
+.card-date--glass {
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #261C15;
+  box-shadow: 0 4px 14px -4px rgba(38, 28, 21, 0.22);
+}
+
+.card-date--glass {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .pill-tag--glass,
+[data-theme="dark"] .card-date--glass {
+  background: rgba(32, 26, 22, 0.74);
+  border-color: rgba(255, 244, 230, 0.2);
+  color: #F3ECE1;
 }
 
 @media (hover: hover) {

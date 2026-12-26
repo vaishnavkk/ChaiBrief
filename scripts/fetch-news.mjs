@@ -130,21 +130,21 @@ function makeStableId(title, source) {
 }
 
 function extractImageUrl(block) {
-  const mediaMatch = block.match(/<media:(?:content|thumbnail)\b[^>]*\burl=["'](https?:\/\/[^"']+)["']/i);
+  const mediaMatch = block.match(/<media:(?:content|thumbnail)\b[^>]*\burl=["'](https:\/\/[^"']+)["']/i);
   if (mediaMatch) return decodeEntities(mediaMatch[1]);
 
   const enclosureMatch = block.match(
-    /<enclosure\b[^>]*\btype=["']image\/[^"']*["'][^>]*\burl=["'](https?:\/\/[^"']+)["']/i,
+    /<enclosure\b[^>]*\btype=["']image\/[^"']*["'][^>]*\burl=["'](https:\/\/[^"']+)["']/i,
   );
   if (enclosureMatch) return decodeEntities(enclosureMatch[1]);
 
   const enclosureRevMatch = block.match(
-    /<enclosure\b[^>]*\burl=["'](https?:\/\/[^"']+)["'][^>]*\btype=["']image\/[^"']*["']/i,
+    /<enclosure\b[^>]*\burl=["'](https:\/\/[^"']+)["'][^>]*\btype=["']image\/[^"']*["']/i,
   );
   if (enclosureRevMatch) return decodeEntities(enclosureRevMatch[1]);
 
   const rawContent = `${extractTag(block, 'content:encoded')} ${extractTag(block, 'description')}`;
-  const imgMatch = unwrapCdata(rawContent).match(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/i);
+  const imgMatch = unwrapCdata(rawContent).match(/<img\b[^>]*\bsrc=["'](https:\/\/[^"']+)["']/i);
   if (imgMatch) return decodeEntities(imgMatch[1]);
 
   return undefined;

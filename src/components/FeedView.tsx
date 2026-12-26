@@ -1,8 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
-import { PullToRefresh } from './PullToRefresh';
 
 const QUIZ_TOPIC_ORDER: TopicTag[] = ['Defence', 'Static GK', 'Reasoning', 'English', 'News'];
 
@@ -49,7 +48,6 @@ interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
-  onRefresh: () => Promise<void>;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
@@ -61,7 +59,6 @@ export function FeedView({
   deck,
   state,
   boostedCardIds,
-  onRefresh,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
@@ -70,6 +67,11 @@ export function FeedView({
 }: FeedViewProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
   const [initialWeights] = useState<Record<TopicTag, number>>(() => ({ ...state.topicWeights }));
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    scrollerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [filter]);
 
   const items = useMemo(() => {
     if (filter !== 'All') {
@@ -79,15 +81,17 @@ export function FeedView({
   }, [deck, filter, initialWeights]);
 
   return (
-    <section className="view-enter" aria-label="Study feed">
-      <FilterBar selected={filter} onSelect={setFilter} />
+    <section className="feed-snap-shell view-enter" aria-label="Study feed">
+      <div className="floating-filter-bar">
+        <FilterBar selected={filter} onSelect={setFilter} />
+      </div>
 
-      <PullToRefresh onRefresh={onRefresh}>
-        <div key={filter} className="card-grid card-grid--stagger">
-          {items.map((item) => (
+      <div ref={scrollerRef} key={filter} className="feed-snap-scroller">
+        {items.map((item) => (
+          <div key={item.id} className="snap-page">
             <FeedCard
-              key={item.id}
               item={item}
+              variant="snap"
               showImages={state.showImages}
               selectedOption={state.answered[item.id]}
               isBookmarked={state.bookmarks.includes(item.id)}
@@ -99,9 +103,9 @@ export function FeedView({
               onBoostTopic={onBoostTopic}
               onShareBrief={onShareBrief}
             />
-          ))}
-        </div>
-      </PullToRefresh>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

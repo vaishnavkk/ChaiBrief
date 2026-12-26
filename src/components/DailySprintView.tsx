@@ -133,8 +133,8 @@ export function DailySprintView({
   const progressRatio = total > 0 ? (currentIndex + (isLocked ? 1 : 0)) / total : 0;
 
   return (
-    <section className="view-enter focus-column sprint-shell" aria-label="Morning Quiz and leaderboard">
-      <div className="segmented-control daily-top-switcher" role="tablist" aria-label="Quiz sections">
+    <section className="view-enter focus-column sprint-shell" aria-label="Arena and leaderboard">
+      <div className="segmented-control daily-top-switcher" role="tablist" aria-label="Arena sections">
         <span
           className="segment-thumb"
           aria-hidden="true"
@@ -147,7 +147,7 @@ export function DailySprintView({
           className={`segment-btn${dailyTab === 'quiz' ? ' segment-btn--active' : ''}`}
           onClick={() => setDailyTab('quiz')}
         >
-          <span>Today’s Quiz</span>
+          <span>Today’s Arena</span>
         </button>
         <button
           type="button"
@@ -232,7 +232,7 @@ export function DailySprintView({
                 <div className="card-badges">
                   <span className="pill-tag pill-tag--topic">{currentItem.topic}</span>
                 </div>
-                <span className="card-date">{isPracticeRun ? 'Practice' : 'Morning Quiz'}</span>
+                <span className="card-date">{isPracticeRun ? 'Practice' : 'Arena'}</span>
               </div>
 
               <h2 className="card-title">{currentItem.title}</h2>
@@ -291,7 +291,7 @@ export function DailySprintView({
                 onClick={handleNext}
                 disabled={!isLocked}
               >
-                <span>{isLast ? 'Finish Quiz' : 'Next Question'}</span>
+                <span>{isLast ? 'Finish Arena' : 'Next Question'}</span>
                 <ArrowRight size={16} strokeWidth={2.2} />
               </button>
             </article>

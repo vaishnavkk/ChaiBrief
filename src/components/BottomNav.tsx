@@ -1,11 +1,11 @@
-import { Newspaper, Sparkles, User } from 'lucide-react';
+import { Layers, Trophy, User } from 'lucide-react';
 import { hapticTap } from '../utils/haptics';
 
-export type NavTab = 'feed' | 'quiz' | 'you';
+export type NavTab = 'feed' | 'arena' | 'you';
 
 const TAB_INDEX: Record<NavTab, number> = {
   feed: 0,
-  quiz: 1,
+  arena: 1,
   you: 2,
 };
 
@@ -25,7 +25,15 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
         typeof window !== 'undefined' &&
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      const behavior: ScrollBehavior = reducedMotion ? 'auto' : 'smooth';
+      if (tab === 'feed') {
+        const scroller = document.querySelector('.feed-snap-scroller');
+        if (scroller) {
+          scroller.scrollTo({ top: 0, behavior });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior });
       return;
     }
     onSelectTab(tab);
@@ -47,21 +55,21 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
           aria-current={activeTab === 'feed' ? 'page' : undefined}
         >
           <span className="nav-icon-wrap">
-            <Newspaper size={20} strokeWidth={activeTab === 'feed' ? 2.25 : 1.9} />
+            <Layers size={20} strokeWidth={activeTab === 'feed' ? 2.25 : 1.9} />
           </span>
           <span>Feed</span>
         </button>
 
         <button
           type="button"
-          className={`nav-item${activeTab === 'quiz' ? ' nav-item--active' : ''}`}
-          onClick={() => handleTabPress('quiz')}
-          aria-current={activeTab === 'quiz' ? 'page' : undefined}
+          className={`nav-item${activeTab === 'arena' ? ' nav-item--active' : ''}`}
+          onClick={() => handleTabPress('arena')}
+          aria-current={activeTab === 'arena' ? 'page' : undefined}
         >
           <span className="nav-icon-wrap">
-            <Sparkles size={20} strokeWidth={activeTab === 'quiz' ? 2.25 : 1.9} />
+            <Trophy size={20} strokeWidth={activeTab === 'arena' ? 2.25 : 1.9} />
           </span>
-          <span>Quiz</span>
+          <span>Arena</span>
         </button>
 
         <button

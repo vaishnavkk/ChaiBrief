@@ -17,15 +17,15 @@ import { hapticTap } from '../utils/haptics';
 import { STAGE_DAYS } from '../utils/storage';
 import { FeedCard } from './FeedCard';
 
-type ProfileTab = 'saved' | 'review' | 'settings';
+type YouTab = 'saved' | 'review' | 'settings';
 
-const TAB_INDEX: Record<ProfileTab, number> = {
+const TAB_INDEX: Record<YouTab, number> = {
   saved: 0,
   review: 1,
   settings: 2,
 };
 
-interface ProfileViewProps {
+interface YouViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
@@ -43,7 +43,7 @@ interface ProfileViewProps {
   onResetProgress: () => void;
 }
 
-export function ProfileView({
+export function YouView({
   deck,
   state,
   boostedCardIds,
@@ -59,8 +59,8 @@ export function ProfileView({
   onSetNickname,
   onRefreshNews,
   onResetProgress,
-}: ProfileViewProps) {
-  const [subTab, setSubTab] = useState<ProfileTab>('saved');
+}: YouViewProps) {
+  const [subTab, setSubTab] = useState<YouTab>('saved');
   const [draftName, setDraftName] = useState(state.nickname);
   const [refreshing, setRefreshing] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -103,7 +103,7 @@ export function ProfileView({
   };
 
   return (
-    <section className="view-enter focus-column card-stack" aria-label="Profile, saved feed, and settings">
+    <section className="view-enter focus-column card-stack" aria-label="You — Saved, To Review, and Settings">
       <div className="feed-card profile-hero">
         <div className="profile-top">
           <span className="profile-avatar" aria-hidden="true">
@@ -111,7 +111,7 @@ export function ProfileView({
           </span>
           <div className="profile-meta">
             <h2 className="profile-name">{state.nickname || 'Guest Reader'}</h2>
-            <p className="profile-subtitle">Saved feed, gentle review, and preferences</p>
+            <p className="profile-subtitle">Saved feed, review queue, and preferences</p>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ export function ProfileView({
             setSubTab('review');
           }}
         >
-          <span>Review</span>
+          <span>To Review</span>
         </button>
 
         <button
@@ -212,7 +212,7 @@ export function ProfileView({
 
       {subTab === 'review' && (
         <div key="review" className="card-stack panel-enter">
-          <p className="review-helper">Cards you marked to revisit or missed in quizzes</p>
+          <p className="review-helper">Cards you marked to revisit or missed in Arena</p>
           {fuzzyItems.length === 0 ? (
             <div className="empty-state">
               <span className="empty-icon" aria-hidden="true">
@@ -283,7 +283,7 @@ export function ProfileView({
               type="button"
               role="switch"
               aria-checked={state.theme === 'dark'}
-              aria-label="Toggle dark theme"
+              aria-label="Toggle dark appearance"
               className={`glass-switch${state.theme === 'dark' ? ' glass-switch--on' : ''}`}
               onClick={() => {
                 hapticTap();
@@ -321,7 +321,7 @@ export function ProfileView({
             <div className="settings-row-info">
               <span className="settings-row-label">
                 <Vibrate size={16} strokeWidth={2.1} />
-                <span>Touch feedback</span>
+                <span>Haptic Feedback</span>
               </span>
               <p className="settings-row-desc">Subtle vibration on taps and quiz checks</p>
             </div>
@@ -329,7 +329,7 @@ export function ProfileView({
               type="button"
               role="switch"
               aria-checked={state.hapticsEnabled}
-              aria-label="Toggle touch feedback"
+              aria-label="Toggle haptic feedback"
               className={`glass-switch${state.hapticsEnabled ? ' glass-switch--on' : ''}`}
               onClick={() => {
                 onToggleHaptics();
@@ -343,9 +343,9 @@ export function ProfileView({
             <div className="settings-row-info">
               <span className="settings-row-label">
                 <User size={16} strokeWidth={2.1} />
-                <span>Display nickname</span>
+                <span>Nickname</span>
               </span>
-              <p className="settings-row-desc">Shown on the shared leaderboard (2–18 characters)</p>
+              <p className="settings-row-desc">Shown on the Arena leaderboard (2–18 characters)</p>
             </div>
             <div className="join-board-form">
               <input
@@ -355,7 +355,7 @@ export function ProfileView({
                 onChange={(e) => setDraftName(e.target.value)}
                 placeholder="Your nickname"
                 maxLength={18}
-                aria-label="Display nickname"
+                aria-label="Leaderboard nickname"
                 autoComplete="nickname"
               />
               <button
@@ -373,9 +373,9 @@ export function ProfileView({
             <div className="settings-row-info">
               <span className="settings-row-label">
                 <RefreshCw size={16} strokeWidth={2.1} />
-                <span>News brief</span>
+                <span>Refresh news</span>
               </span>
-              <p className="settings-row-desc">Pull the latest headlines now</p>
+              <p className="settings-row-desc">Fetch the latest headlines silently</p>
             </div>
             <button
               type="button"

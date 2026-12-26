@@ -3,9 +3,9 @@ import { BottomNav, type NavTab } from './components/BottomNav';
 import { DailySprintView } from './components/DailySprintView';
 import { FeedView } from './components/FeedView';
 import { InstallBanner } from './components/InstallBanner';
-import { ProfileView } from './components/ProfileView';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
+import { YouView } from './components/YouView';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
 import { hapticTap, setHapticsEnabled } from './utils/haptics';
@@ -32,6 +32,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('feed');
   const [boostedCardIds, setBoostedCardIds] = useState<string[]>([]);
   const [newsPayload, setNewsPayload] = useState<NewsPayload | null>(() => loadCachedNews());
+  const [refreshingNews, setRefreshingNews] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
@@ -66,18 +67,24 @@ export function App() {
   }, []);
 
   const handleRefreshNews = useCallback(async () => {
+    if (refreshingNews) return;
     if (!navigator.onLine) {
       showToast('Offline — showing saved briefs');
       return;
     }
-    const fresh = await fetchLatestNews();
-    if (fresh) {
-      setNewsPayload(fresh);
-      showToast('Feed updated');
-    } else {
-      showToast('Already up to date');
+    setRefreshingNews(true);
+    try {
+      const fresh = await fetchLatestNews();
+      if (fresh) {
+        setNewsPayload(fresh);
+        showToast('Feed updated');
+      } else {
+        showToast('Already up to date');
+      }
+    } finally {
+      window.setTimeout(() => setRefreshingNews(false), 320);
     }
-  }, [showToast]);
+  }, [refreshingNews, showToast]);
 
   useEffect(() => {
     let active = true;
@@ -242,61 +249,64 @@ export function App() {
   );
 
   return (
-    <div className="app-shell">
-      <TopBar theme={state.theme} onToggleTheme={handleToggleTheme} />
-      <InstallBanner />
+    <div className={`app-shell${activeTab === 'feed' ? ' app-shell--snap' : ''}`}>
+      <TopBar refreshing={refreshingNews} onRefresh={() => void handleRefreshNews()} />
 
-      <main className="app-main">
-        {activeTab === 'feed' && (
+      {activeTab === 'feed' ? (
+        <main className="app-main app-main--snap">
           <FeedView
             deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
-            onRefresh={handleRefreshNews}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
             onBoostTopic={handleBoostTopic}
             onShareBrief={(item) => void handleShareBrief(item)}
           />
-        )}
+        </main>
+      ) : (
+        <>
+          <InstallBanner />
+          <main className="app-main">
+            {activeTab === 'arena' && (
+              <DailySprintView
+                deck={mergedDeck}
+                showImages={state.showImages}
+                dailyHistory={state.dailyHistory}
+                streak={state.streak}
+                playerId={state.playerId}
+                nickname={state.nickname}
+                submittedDates={state.submittedDates}
+                onCompleteSprint={handleCompleteSprint}
+                onSetNickname={handleSetNickname}
+                onMarkDateSubmitted={handleMarkDateSubmitted}
+                onBackToFeed={() => setActiveTab('feed')}
+              />
+            )}
 
-        {activeTab === 'quiz' && (
-          <DailySprintView
-            deck={mergedDeck}
-            showImages={state.showImages}
-            dailyHistory={state.dailyHistory}
-            streak={state.streak}
-            playerId={state.playerId}
-            nickname={state.nickname}
-            submittedDates={state.submittedDates}
-            onCompleteSprint={handleCompleteSprint}
-            onSetNickname={handleSetNickname}
-            onMarkDateSubmitted={handleMarkDateSubmitted}
-            onBackToFeed={() => setActiveTab('feed')}
-          />
-        )}
-
-        {activeTab === 'you' && (
-          <ProfileView
-            deck={mergedDeck}
-            state={state}
-            boostedCardIds={boostedCardIds}
-            onAnswer={handleAnswer}
-            onToggleBookmark={handleToggleBookmark}
-            onMarkFuzzy={handleMarkFuzzy}
-            onAdvanceFuzzy={handleAdvanceFuzzy}
-            onBoostTopic={handleBoostTopic}
-            onShareBrief={(item) => void handleShareBrief(item)}
-            onToggleTheme={handleToggleTheme}
-            onToggleImages={handleToggleImages}
-            onToggleHaptics={handleToggleHaptics}
-            onSetNickname={handleSetNickname}
-            onRefreshNews={handleRefreshNews}
-            onResetProgress={handleResetProgress}
-          />
-        )}
-      </main>
+            {activeTab === 'you' && (
+              <YouView
+                deck={mergedDeck}
+                state={state}
+                boostedCardIds={boostedCardIds}
+                onAnswer={handleAnswer}
+                onToggleBookmark={handleToggleBookmark}
+                onMarkFuzzy={handleMarkFuzzy}
+                onAdvanceFuzzy={handleAdvanceFuzzy}
+                onBoostTopic={handleBoostTopic}
+                onShareBrief={(item) => void handleShareBrief(item)}
+                onToggleTheme={handleToggleTheme}
+                onToggleImages={handleToggleImages}
+                onToggleHaptics={handleToggleHaptics}
+                onSetNickname={handleSetNickname}
+                onRefreshNews={handleRefreshNews}
+                onResetProgress={handleResetProgress}
+              />
+            )}
+          </main>
+        </>
+      )}
 
       <Toast message={toastMessage} visible={toastVisible} />
       <BottomNav activeTab={activeTab} fuzzyCount={fuzzyCount} onSelectTab={setActiveTab} />

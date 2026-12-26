@@ -21,18 +21,21 @@ You MUST read and follow every rule in this file on every prompt.
      - Every interactive control added in this run updates state and persists across reload via `localStorage`.
 - If ANY check fails, fix it and re-run before reporting done. Report exact commands run and real pass/fail output.
 
-## 3. Anti-"AI Slop" Visual Identity (Warm Chai & Editorial Paper)
-- FORBIDDEN: Purple/indigo/neon gradients, glassmorphism (`backdrop-filter: blur`) on cards, pure `#000000` backgrounds, emojis as UI icons (use `lucide-react` SVG icons only), or plain default Inter everywhere.
+## 3. Anti-"AI Slop" Visual Identity (Warm Chai & Apple Liquid Glass)
+- REQUIRED: **Apple Liquid Glass** surfaces (`backdrop-filter: blur(22px) saturate(180%)`, translucent warm light/dark tints, crisp `1px solid` luminous specular borders, soft layered depth) on floating pills, bottom capsule dock, and card overlays.
+- FORBIDDEN: Purple/indigo/neon gradients, pure `#000000` backgrounds, emojis as UI icons (use `lucide-react` SVG icons only), or plain default Inter everywhere.
 - REQUIRED PALETTE (`src/styles/tokens.css`):
   - Light (Default "Warm Paper"): `--bg-page: #F6F1E7`, `--bg-card: #FFFDF8`, `--bg-subtle: #EDE4D3`, `--text-primary: #261C15`, `--text-secondary: #6B5B4E`, `--accent-primary: #B4532A`, `--accent-soft: #F3DFD3`, `--status-correct: #2E6F4E`, `--status-wrong: #B43B3B`, `--border-hairline: #E2D7C5`.
   - Dark ("Evening Chai"): `--bg-page: #191512`, `--bg-card: #231D18`, `--bg-subtle: #2F2720`, `--text-primary: #F3ECE1`, `--text-secondary: #B7A99A`, `--accent-primary: #D9774A`, `--border-hairline: #382F27`.
 - TYPOGRAPHY: Headings `'Newsreader', Georgia, serif`; UI/body `'Plus Jakarta Sans', system-ui, sans-serif`; counters/timers `font-variant-numeric: tabular-nums`.
 
-## 4. Smooth 60fps Motion & Zero-Jitter Contract
+## 4. Smooth 60fps Motion & Spring Physics Contract
 - ONLY animate GPU-composited properties: `transform` and `opacity`.
 - NEVER animate `height`, `width`, `top`, `left`, `margin`, `padding`, or `box-shadow`.
-- Curves: `180ms cubic-bezier(0.22, 1, 0.36, 1)` for UI states, `240ms cubic-bezier(0.22, 1, 0.36, 1)` for reveals/tabs, `transform: scale(0.985)` (`100ms ease-out`) on `:active`.
-- Use CSS Grid row transition (`grid-template-rows: 0fr -> 1fr`) for expanding quiz explanations so sibling cards never jump.
+- Curves:
+  - Spring curve: `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` for pills, active tab indicator, toggles, and card press rebounds (`transform: scale(0.96)` on `:active`).
+  - Smooth curve: `--ease-calm: cubic-bezier(0.22, 1, 0.36, 1)` for full-screen scroll reveals and accordions.
+- Use CSS Grid row transition (`grid-template-rows: 0fr -> 1fr`) for expanding quiz explanations so sibling elements never jump.
 - Respect `@media (prefers-reduced-motion: reduce)` and ensure rapid taps never lock UI state.
 
 ## 5. Git Commit Protocol

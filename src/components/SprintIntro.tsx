@@ -27,7 +27,7 @@ export function SprintIntro({
       : 0;
 
   return (
-    <section className="view-enter sprint-shell" aria-label="Morning Quiz intro">
+    <section className="view-enter sprint-shell" aria-label="Arena intro">
       <div className="feed-card sprint-intro-card">
         {showImages && (
           <div className="card-media card-media--quiz">
@@ -41,17 +41,17 @@ export function SprintIntro({
         )}
 
         <div className="card-meta-row">
-          <span className="pill-tag pill-tag--topic">Morning Quiz · {dateLabel}</span>
+          <span className="pill-tag pill-tag--topic">Arena · {dateLabel}</span>
           <span className="card-date">{totalQuestions} questions</span>
         </div>
 
         <h2 className="sprint-intro-title">
-          {officialToday ? 'Today’s quiz is done' : 'Your calm daily quiz'}
+          {officialToday ? 'Today’s Arena is done' : 'Your daily 10-question Arena'}
         </h2>
         <p className="card-body">
           {officialToday
             ? 'Official score saved for today. Run a warm-up anytime — practice tries won’t overwrite your record.'
-            : 'Same fresh mix for everyone today. Answer at your pace; any missed cards move to You → Review.'}
+            : 'Same fresh mix for everyone today. Answer at your pace; any missed cards move to You → To Review.'}
         </p>
 
         <div className="sprint-streak-row">
@@ -91,7 +91,7 @@ export function SprintIntro({
           disabled={totalQuestions === 0}
         >
           {officialToday ? <RotateCcw size={16} strokeWidth={2.2} /> : <Play size={16} strokeWidth={2.2} />}
-          <span>{officialToday ? 'Practice Again' : 'Start Morning Quiz'}</span>
+          <span>{officialToday ? 'Practice Again' : 'Enter Today’s Arena'}</span>
         </button>
       </div>
     </section>
