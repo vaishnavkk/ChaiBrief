@@ -22,6 +22,18 @@ export function getYesterdayKey(dateKey: string): string {
   return `${yy}-${mm}-${dd}`;
 }
 
+function generatePlayerId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function normalizeNickname(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/\s+/g, ' ').trim().slice(0, 18);
+}
+
 export function createDefaultState(): UserState {
   return {
     theme: 'light',
@@ -43,6 +55,9 @@ export function createDefaultState(): UserState {
       best: 0,
       lastCompletedDate: null,
     },
+    playerId: generatePlayerId(),
+    nickname: '',
+    submittedDates: [],
   };
 }
 
@@ -65,6 +80,10 @@ export function loadState(): UserState {
     const parsed = JSON.parse(raw) as Partial<UserState>;
     const today = getTodayKey();
     const isSameDay = parsed.lastReadDate === today;
+    const playerId =
+      typeof parsed.playerId === 'string' && parsed.playerId.trim().length > 0
+        ? parsed.playerId.trim()
+        : fallback.playerId;
 
     return {
       theme: parsed.theme === 'dark' ? 'dark' : 'light',
@@ -83,6 +102,11 @@ export function loadState(): UserState {
           ? (parsed.dailyHistory as Record<string, DailyResult>)
           : {},
       streak: normalizeStreak(parsed.streak),
+      playerId,
+      nickname: normalizeNickname(parsed.nickname),
+      submittedDates: Array.isArray(parsed.submittedDates)
+        ? parsed.submittedDates.filter((d) => typeof d === 'string')
+        : [],
     };
   } catch {
     return fallback;
@@ -221,4 +245,29 @@ export function recordDailySprint(state: UserState, result: DailyResult): UserSt
       lastCompletedDate: result.date,
     },
   };
+}
+
+export function setNickname(state: UserState, name: string): UserState {
+  return {
+    ...state,
+    nickname: normalizeNickname(name),
+  };
+}
+
+export function markDateSubmitted(state: UserState, dateKey: string): UserState {
+  if (state.submittedDates.includes(dateKey)) return state;
+  return {
+    ...state,
+    submittedDates: [...state.submittedDates, dateKey],
+  };
+}
+
+export function getDaysAgoKey(dateKey: string, daysAgo: number): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  if (!y || !m || !d) return dateKey;
+  const dt = new Date(y, m - 1, d - daysAgo);
+  const yy = dt.getFullYear();
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
 }

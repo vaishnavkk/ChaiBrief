@@ -11,10 +11,12 @@ import {
   advanceFuzzy,
   boostTopic,
   loadState,
+  markDateSubmitted,
   markFuzzy,
   recordAnswer,
   recordDailySprint,
   saveState,
+  setNickname,
   toggleBookmark,
 } from './utils/storage';
 
@@ -92,6 +94,14 @@ export function App() {
     setState((prev) => recordDailySprint(prev, result));
   }, []);
 
+  const handleSetNickname = useCallback((name: string) => {
+    setState((prev) => setNickname(prev, name));
+  }, []);
+
+  const handleMarkDateSubmitted = useCallback((dateKey: string) => {
+    setState((prev) => markDateSubmitted(prev, dateKey));
+  }, []);
+
   const fuzzyCount = useMemo(
     () => mergedDeck.filter((item) => Boolean(state.fuzzy[item.id])).length,
     [mergedDeck, state.fuzzy],
@@ -123,7 +133,12 @@ export function App() {
             deck={mergedDeck}
             dailyHistory={state.dailyHistory}
             streak={state.streak}
+            playerId={state.playerId}
+            nickname={state.nickname}
+            submittedDates={state.submittedDates}
             onCompleteSprint={handleCompleteSprint}
+            onSetNickname={handleSetNickname}
+            onMarkDateSubmitted={handleMarkDateSubmitted}
             onBackToFeed={() => setActiveTab('feed')}
           />
         )}

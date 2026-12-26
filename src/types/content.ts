@@ -50,4 +50,7 @@ export interface UserState {
   lastReadDate: string;
   dailyHistory: Record<string, DailyResult>;
   streak: StreakState;
+  playerId: string;
+  nickname: string;
+  submittedDates: string[];
 }

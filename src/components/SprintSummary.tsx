@@ -1,12 +1,18 @@
-import { ArrowLeft, Award, CheckCircle2, Flame, RotateCcw } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { ArrowLeft, Award, CheckCircle2, Flame, RotateCcw, Send, Trophy } from 'lucide-react';
 import type { DailyResult, FeedItem, StreakState } from '../types/content';
 import { formatDuration } from '../utils/dailySeed';
+import { isLeaderboardConfigured } from '../utils/leaderboardApi';
 
 interface SprintSummaryProps {
   result: DailyResult;
   sprintDeck: FeedItem[];
   streak: StreakState;
   isPracticeRun: boolean;
+  nickname: string;
+  isAlreadySubmitted: boolean;
+  onSubmitScore: (nickname: string) => Promise<{ ok: boolean; error?: string }>;
+  onViewBoard: () => void;
   onPracticeAgain: () => void;
   onBackToFeed: () => void;
 }
@@ -16,14 +22,53 @@ export function SprintSummary({
   sprintDeck,
   streak,
   isPracticeRun,
+  nickname,
+  isAlreadySubmitted,
+  onSubmitScore,
+  onViewBoard,
   onPracticeAgain,
   onBackToFeed,
 }: SprintSummaryProps) {
+  const [draftName, setDraftName] = useState(nickname);
+  const [isOffline, setIsOffline] = useState<boolean>(() => !navigator.onLine);
+  const [posting, setPosting] = useState(false);
+  const [postError, setPostError] = useState<string | null>(null);
+  const configured = isLeaderboardConfigured();
+
+  useEffect(() => {
+    setDraftName(nickname);
+  }, [nickname]);
+
+  useEffect(() => {
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
   const accuracy = result.total > 0 ? Math.round((result.score / result.total) * 100) : 0;
   const missedItems = sprintDeck.filter((item) => result.missedIds.includes(item.id));
+  const cleanedName = draftName.replace(/\s+/g, ' ').trim();
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (cleanedName.length < 2 || cleanedName.length > 18) {
+      setPostError('Enter a nickname between 2 and 18 characters.');
+      return;
+    }
+    setPosting(true);
+    setPostError(null);
+    const res = await onSubmitScore(cleanedName);
+    setPosting(false);
+    if (!res.ok) setPostError(res.error || 'Could not post score. Please try again.');
+  };
 
   return (
-    <section className="view-enter sprint-shell" aria-label="Daily sprint summary">
+    <section className="panel-enter sprint-shell" aria-label="Daily sprint summary">
       <div className="feed-card sprint-summary-card">
         <div className="sprint-summary-head">
           <span className="pill-tag pill-tag--topic">
@@ -63,6 +108,60 @@ export function SprintSummary({
             <strong className="sprint-metric-value tabular-nums">{streak.best}d</strong>
           </div>
         </div>
+
+        {!isPracticeRun && (
+          <div className="join-board-card">
+            <div className="join-board-head">
+              <Trophy size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>Join Today’s Board</span>
+            </div>
+
+            {isAlreadySubmitted ? (
+              <div className="posted-confirmation">
+                <span className="posted-copy">
+                  <CheckCircle2 size={16} strokeWidth={2.2} aria-hidden="true" />
+                  <span>Posted as <strong>{nickname || cleanedName}</strong></span>
+                </span>
+                <button type="button" className="btn-secondary btn-compact" onClick={onViewBoard}>
+                  View Board
+                </button>
+              </div>
+            ) : !configured ? (
+              <p className="join-board-note">
+                Community leaderboard isn’t connected in this build yet — your score and streak are saved on this device.
+              </p>
+            ) : isOffline ? (
+              <p className="join-board-note">
+                You’re offline right now. Reconnect later to post today’s score.
+              </p>
+            ) : (
+              <form className="join-board-form" onSubmit={(e) => void handleSubmit(e)}>
+                <input
+                  type="text"
+                  className="nickname-input"
+                  value={draftName}
+                  onChange={(e) => {
+                    setDraftName(e.target.value);
+                    if (postError) setPostError(null);
+                  }}
+                  placeholder="Your nickname (2–18 chars)"
+                  maxLength={18}
+                  aria-label="Nickname for daily leaderboard"
+                  autoComplete="nickname"
+                />
+                <button
+                  type="submit"
+                  className="btn-primary btn-compact"
+                  disabled={posting || cleanedName.length < 2}
+                >
+                  <Send size={14} strokeWidth={2.2} />
+                  <span>{posting ? 'Posting…' : 'Post Score'}</span>
+                </button>
+                {postError && <p className="join-board-error">{postError}</p>}
+              </form>
+            )}
+          </div>
+        )}
 
         {missedItems.length > 0 ? (
           <div className="missed-section">
