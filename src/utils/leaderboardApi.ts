@@ -1,4 +1,7 @@
-const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL?.trim() || '').replace(/\/+$/, '');
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL?.trim() || '')
+  .replace(/\/+$/, '')
+  .replace(/\/rest\/v1$/i, '')
+  .replace(/\/+$/, '');
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || '';
 const REQUEST_TIMEOUT_MS = 8000;
 
