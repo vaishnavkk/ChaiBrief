@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-25T06:51:09.676Z",
+  "updatedAt": "2026-12-26T06:32:30.882Z",
   "items": [
     {
-      "id": "rss-a9c9a94d12",
+      "id": "rss-55217cf19f",
       "kind": "brief",
       "topic": "News",
-      "exam": "SSC",
-      "title": "Banking cyberattacks mount as BoI, CSB Bank report security breaches",
-      "body": "BoI has temporarily suspended fund transfers and beneficiary addition facilities across its retail and corporate internet banking platforms. A detailed assessment is under way",
+      "exam": "ALL",
+      "title": "Meghalaya mine blast: ‘How many more before government wakes up?’ asks Rahul Gandhi",
+      "body": "At least eight workers, all from Assam, were killed in the explosion at a coal mine in Meghalaya’s East Jaintia Hills district, while several other people are feared trapped",
       "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/business/banking-cyberattacks-mount-as-boi-csb-bank-report-security-breaches/article71853812.ece",
-      "date": "25 Dec"
+      "sourceUrl": "https://www.thehindu.com/news/national/rahul-gandhi-slams-government-over-meghalaya-coal-mine-tragedy-and-calls-for-accountability/article71858490.ece",
+      "date": "26 Dec"
     },
     {
-      "id": "rss-c7e364fbd0",
+      "id": "rss-7abeaa659c",
       "kind": "brief",
       "topic": "News",
       "exam": "SSC",
-      "title": "SEBI’s disclosure rollback: Ease of investment at the cost of market transparency?",
-      "body": "At its 216th Board meeting, SEBI scrapped the Additional Disclosure Framework (ADF) for foreign portfolio investors, introduced in August 2023, after the Adani-Hindenburg controversy",
+      "title": "OMCs stare at ₹1.4 lakh crore funding need in FY27 as oil volatility, capex boost debt: CareEdge Ratings",
+      "body": "OMC profitability is also expected to moderate in FY27 from the near-record levels of FY26, as volatile crude prices, pressure on margins, LPG under-recoveries and higher logistics costs weigh on earnings",
       "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/sebis-disclosure-rollback-ease-of-investment-at-the-cost-of-market-transparency/article71855539.ece",
+      "sourceUrl": "https://www.thehindu.com/business/Industry/indian-oil-marketing-companies-funding-requirement/article71857305.ece",
       "date": "25 Dec"
     },
     {
@@ -35,26 +35,70 @@
       "date": "24 Dec"
     },
     {
-      "id": "rss-bb63fb1abc",
+      "id": "rss-ab449261cc",
       "kind": "brief",
       "topic": "News",
       "exam": "ALL",
-      "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
-      "body": "The pontiff's comments come as a 48-hour Christmas ceasefire between Russia and Ukraine appears to be largely holding.",
+      "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
+      "body": "A number of other people were rescued from the facility in the southern Santa Catarina state, officials say.",
       "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+      "date": "26 Dec"
+    },
+    {
+      "id": "rss-0cbc64420e",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Belagavi to host State-level scientific conference on Decemeber 28-29",
+      "body": "The event marks the birth anniversary of Rashtrakavi Kuvempu as well as Rationalist Day.",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/karnataka/belagavi-to-host-state-level-scientific-conference-on-decemeber-28-29/article71856864.ece",
+      "date": "26 Dec"
+    },
+    {
+      "id": "rss-c7e364fbd0",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "SEBI’s disclosure rollback: Ease of investment at the cost of market transparency?",
+      "body": "At its 216th Board meeting, SEBI scrapped the Additional Disclosure Framework (ADF) for foreign portfolio investors, introduced in August 2023, after the Adani-Hindenburg controversy",
+      "source": "The Hindu Economy",
+      "sourceUrl": "https://www.thehindu.com/business/Economy/sebis-disclosure-rollback-ease-of-investment-at-the-cost-of-market-transparency/article71855539.ece",
       "date": "25 Dec"
     },
     {
-      "id": "rss-528b9b3a64",
+      "id": "rss-df924926e1",
       "kind": "brief",
       "topic": "News",
       "exam": "ALL",
-      "title": "MGNREGA left in disarray in Uttar Pradesh, CM must answer: Congress",
-      "body": "Poor labourers do not need empty propaganda but require the right to work, and demanded that Chief Minister Yogi Adityanath answer these questions raised in the CAG report, says Congress",
+      "title": "Which are India’s earthworms? Lack of DNA data leaves them unmapped",
+      "body": "Knowing which species of earthworms are present on farmland could help experts say which tillage and crop residue management practices could encourage them to alleviate water scarcity or a lack of soil nutrients",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/which-are-indias-earthworms-lack-of-dna-data-leaves-them-unmapped/article71851517.ece",
+      "date": "24 Dec"
+    },
+    {
+      "id": "rss-eef4a094a3",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Japan's defence minister admits communication failures in soldier's death",
+      "body": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+      "date": "26 Dec"
+    },
+    {
+      "id": "rss-6386dfe9b2",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "FIR against rehab centre operator, 2 employees for assaulting minor autistic boy in UP's Ballia",
+      "body": "The mother alleged that the centre operator and the two employees subjected her son to cruel treatment and physical and mental harassment under the pretext of providing treatment and therapy",
       "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/uttar-pradesh/mgnrega-left-in-disarray-in-uttar-pradesh-cm-must-answer-congress/article71855777.ece",
-      "date": "25 Dec"
+      "sourceUrl": "https://www.thehindu.com/news/national/uttar-pradesh/fir-against-rehab-centre-operator-2-employees-for-assaulting-minor-autistic-boy-in-ups-ballia/article71858478.ece",
+      "date": "26 Dec"
     },
     {
       "id": "rss-98426e19fb",
@@ -79,59 +123,15 @@
       "date": "24 Dec"
     },
     {
-      "id": "rss-72880756dd",
+      "id": "rss-80f9d4e4fd",
       "kind": "brief",
       "topic": "News",
       "exam": "ALL",
-      "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
-      "body": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+      "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+      "body": "At least 11 people were reported injured, and water supply cut to the entire eastern part of Ukraine's capital.",
       "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
-      "date": "25 Dec"
-    },
-    {
-      "id": "rss-01f5fd4a66",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Fresh snowfall in Kashmir hits Srinagar airport operations; brings road, rail traffic to halt",
-      "body": "Due to heavy snowfall and the adverse weather conditions, most of the scheduled flight operations to and from the Srinagar airport for the day have been cancelled, the officials said",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/jammu-and-kashmir/fresh-snowfall-in-kashmir-hits-srinagar-airport-operations/article71855733.ece",
-      "date": "25 Dec"
-    },
-    {
-      "id": "rss-7a835d5268",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Food inflation broadens as price pressures spread across states: RBI",
-      "body": "Headline CPI inflation remains above the upper tolerance level of 6% for the second consecutive month.",
-      "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/food-inflation-broadens-as-price-pressures-spread-across-states-rbi/article71854070.ece",
-      "date": "24 Dec"
-    },
-    {
-      "id": "rss-14e032b974",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Could the Bank of Maharashtra have thwarted the cyber-attack?",
-      "body": "While the police investigation will take time to unravel the modus in full, the episode raises questions about how banking security is implemented and whether this specific attack could have been prevented",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/could-the-bank-of-maharashtra-have-thwarted-the-cyber-attack/article71851284.ece",
-      "date": "24 Dec"
-    },
-    {
-      "id": "rss-a6a28bffff",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
-      "body": "Sheikh Hasina insists she will return, in spite of being sentenced to death after she was found guilty of crimes against humanity.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
-      "date": "25 Dec"
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "date": "26 Dec"
     }
   ]
 }
