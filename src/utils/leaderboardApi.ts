@@ -52,12 +52,37 @@ export interface FetchBoardResult<T> {
   error?: string;
 }
 
-function buildHeaders(extra?: Record<string, string>): Record<string, string> {
-  return {
+function getHeaders(extra?: Record<string, string>): Record<string, string> {
+  const headers: Record<string, string> = {
     apikey: SUPABASE_KEY,
-    Authorization: `Bearer ${SUPABASE_KEY}`,
     ...extra,
   };
+  if (SUPABASE_KEY.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${SUPABASE_KEY}`;
+  }
+  return headers;
+}
+
+async function logSupabaseError(action: string, response: Response): Promise<void> {
+  try {
+    const raw = (await response.text()).trim();
+    if (!raw) {
+      console.warn(`[ChaiBrief leaderboard] ${action} failed (HTTP ${response.status})`);
+      return;
+    }
+    try {
+      const parsed = JSON.parse(raw) as { message?: string; hint?: string; code?: string };
+      console.warn(
+        `[ChaiBrief leaderboard] ${action} failed (HTTP ${response.status}):`,
+        parsed.message || raw,
+        parsed.hint ? `(${parsed.hint})` : '',
+      );
+    } catch {
+      console.warn(`[ChaiBrief leaderboard] ${action} failed (HTTP ${response.status}):`, raw);
+    }
+  } catch {
+    console.warn(`[ChaiBrief leaderboard] ${action} failed (HTTP ${response.status})`);
+  }
 }
 
 async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
@@ -83,7 +108,7 @@ export async function submitDailyScore(input: SubmitScoreInput): Promise<SubmitS
   try {
     const response = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/daily_scores`, {
       method: 'POST',
-      headers: buildHeaders({
+      headers: getHeaders({
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       }),
@@ -103,6 +128,7 @@ export async function submitDailyScore(input: SubmitScoreInput): Promise<SubmitS
     }
 
     if (!response.ok) {
+      await logSupabaseError('submitDailyScore', response);
       return { ok: false, error: `Could not post score (HTTP ${response.status}).` };
     }
 
@@ -144,9 +170,10 @@ export async function fetchTodayLeaderboard(
       `${SUPABASE_URL}/rest/v1/daily_scores` +
       `?date_key=eq.${encodeURIComponent(dateKey)}` +
       `&order=score.desc,duration_sec.asc,created_at.asc&limit=30`;
-    const response = await fetchWithTimeout(url, { headers: buildHeaders() });
+    const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
     if (!response.ok) {
+      await logSupabaseError('fetchTodayLeaderboard', response);
       return { ok: false, rows: [], error: `Could not load board (HTTP ${response.status}).` };
     }
 
@@ -175,9 +202,10 @@ export async function fetchWeeklyLeaderboard(
       `${SUPABASE_URL}/rest/v1/daily_scores` +
       `?date_key=gte.${encodeURIComponent(sinceDateKey)}` +
       `&order=date_key.desc,score.desc,duration_sec.asc&limit=200`;
-    const response = await fetchWithTimeout(url, { headers: buildHeaders() });
+    const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
     if (!response.ok) {
+      await logSupabaseError('fetchWeeklyLeaderboard', response);
       return { ok: false, rows: [], error: `Could not load weekly board (HTTP ${response.status}).` };
     }
 
