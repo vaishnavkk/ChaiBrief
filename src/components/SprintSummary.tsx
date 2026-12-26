@@ -74,7 +74,7 @@ export function SprintSummary({
       <div className="feed-card sprint-summary-card">
         <div className="sprint-summary-head">
           <span className="pill-tag pill-tag--topic">
-            {isPracticeRun ? 'Practice Complete' : 'Sprint Complete'}
+            {isPracticeRun ? 'Practice Complete' : 'Quiz Complete'}
           </span>
           <h2 className="sprint-hero-score tabular-nums">
             {result.score} / {result.total}
@@ -83,7 +83,7 @@ export function SprintSummary({
             {isPracticeRun
               ? 'Warm-up logged. Your official score for today remains untouched.'
               : accuracy >= 80
-                ? 'Sharp commute session — strong recall across today’s mix.'
+                ? 'Sharp session — strong recall across today’s mix.'
                 : 'Steady progress. Missed items are queued for gentle revision.'}
           </p>
         </div>
@@ -148,7 +148,7 @@ export function SprintSummary({
                   }}
                   placeholder="Your nickname (2–18 chars)"
                   maxLength={18}
-                  aria-label="Nickname for daily leaderboard"
+                  aria-label="Nickname for leaderboard"
                   autoComplete="nickname"
                 />
                 <button
@@ -168,7 +168,7 @@ export function SprintSummary({
         {missedItems.length > 0 ? (
           <div className="missed-section">
             <p className="missed-heading">
-              Added to <strong>Revise → To Review</strong> ({missedItems.length})
+              Added to <strong>You → Review</strong> ({missedItems.length})
             </p>
             <ul className="missed-list">
               {missedItems.map((item) => {

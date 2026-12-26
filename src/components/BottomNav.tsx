@@ -1,12 +1,12 @@
-import { BookmarkCheck, Newspaper, Zap } from 'lucide-react';
+import { Newspaper, Sparkles, User } from 'lucide-react';
 import { hapticTap } from '../utils/haptics';
 
-export type NavTab = 'feed' | 'daily' | 'revise';
+export type NavTab = 'feed' | 'quiz' | 'you';
 
 const TAB_INDEX: Record<NavTab, number> = {
   feed: 0,
-  daily: 1,
-  revise: 2,
+  quiz: 1,
+  you: 2,
 };
 
 interface BottomNavProps {
@@ -32,55 +32,55 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
   };
 
   return (
-    <nav className="bottom-nav" aria-label="Primary navigation">
-      <div
-        className="nav-indicator"
-        aria-hidden="true"
-        style={{ transform: `translateX(${activeIdx * 100}%)` }}
-      >
-        <span className="nav-indicator-pill" />
-      </div>
+    <div className="bottom-nav-outer">
+      <nav className="bottom-nav" aria-label="Primary navigation">
+        <div
+          className="nav-indicator"
+          aria-hidden="true"
+          style={{ transform: `translateX(${activeIdx * 100}%)` }}
+        />
 
-      <button
-        type="button"
-        className={`nav-item${activeTab === 'feed' ? ' nav-item--active' : ''}`}
-        onClick={() => handleTabPress('feed')}
-        aria-current={activeTab === 'feed' ? 'page' : undefined}
-      >
-        <span className="nav-icon-wrap">
-          <Newspaper size={20} strokeWidth={activeTab === 'feed' ? 2.2 : 1.9} />
-        </span>
-        <span>Feed</span>
-      </button>
+        <button
+          type="button"
+          className={`nav-item${activeTab === 'feed' ? ' nav-item--active' : ''}`}
+          onClick={() => handleTabPress('feed')}
+          aria-current={activeTab === 'feed' ? 'page' : undefined}
+        >
+          <span className="nav-icon-wrap">
+            <Newspaper size={20} strokeWidth={activeTab === 'feed' ? 2.25 : 1.9} />
+          </span>
+          <span>Feed</span>
+        </button>
 
-      <button
-        type="button"
-        className={`nav-item${activeTab === 'daily' ? ' nav-item--active' : ''}`}
-        onClick={() => handleTabPress('daily')}
-        aria-current={activeTab === 'daily' ? 'page' : undefined}
-      >
-        <span className="nav-icon-wrap">
-          <Zap size={20} strokeWidth={activeTab === 'daily' ? 2.2 : 1.9} />
-        </span>
-        <span>Daily 10</span>
-      </button>
+        <button
+          type="button"
+          className={`nav-item${activeTab === 'quiz' ? ' nav-item--active' : ''}`}
+          onClick={() => handleTabPress('quiz')}
+          aria-current={activeTab === 'quiz' ? 'page' : undefined}
+        >
+          <span className="nav-icon-wrap">
+            <Sparkles size={20} strokeWidth={activeTab === 'quiz' ? 2.25 : 1.9} />
+          </span>
+          <span>Quiz</span>
+        </button>
 
-      <button
-        type="button"
-        className={`nav-item${activeTab === 'revise' ? ' nav-item--active' : ''}`}
-        onClick={() => handleTabPress('revise')}
-        aria-current={activeTab === 'revise' ? 'page' : undefined}
-      >
-        <span className="nav-icon-wrap">
-          <BookmarkCheck size={20} strokeWidth={activeTab === 'revise' ? 2.2 : 1.9} />
-          {fuzzyCount > 0 && (
-            <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} cards to review`}>
-              {fuzzyCount > 99 ? '99+' : fuzzyCount}
-            </span>
-          )}
-        </span>
-        <span>Revise</span>
-      </button>
-    </nav>
+        <button
+          type="button"
+          className={`nav-item${activeTab === 'you' ? ' nav-item--active' : ''}`}
+          onClick={() => handleTabPress('you')}
+          aria-current={activeTab === 'you' ? 'page' : undefined}
+        >
+          <span className="nav-icon-wrap">
+            <User size={20} strokeWidth={activeTab === 'you' ? 2.25 : 1.9} />
+            {fuzzyCount > 0 && (
+              <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} cards to review`}>
+                {fuzzyCount > 99 ? '99+' : fuzzyCount}
+              </span>
+            )}
+          </span>
+          <span>You</span>
+        </button>
+      </nav>
+    </div>
   );
 }

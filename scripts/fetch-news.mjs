@@ -129,6 +129,27 @@ function makeStableId(title, source) {
   return `rss-${hash}`;
 }
 
+function extractImageUrl(block) {
+  const mediaMatch = block.match(/<media:(?:content|thumbnail)\b[^>]*\burl=["'](https?:\/\/[^"']+)["']/i);
+  if (mediaMatch) return decodeEntities(mediaMatch[1]);
+
+  const enclosureMatch = block.match(
+    /<enclosure\b[^>]*\btype=["']image\/[^"']*["'][^>]*\burl=["'](https?:\/\/[^"']+)["']/i,
+  );
+  if (enclosureMatch) return decodeEntities(enclosureMatch[1]);
+
+  const enclosureRevMatch = block.match(
+    /<enclosure\b[^>]*\burl=["'](https?:\/\/[^"']+)["'][^>]*\btype=["']image\/[^"']*["']/i,
+  );
+  if (enclosureRevMatch) return decodeEntities(enclosureRevMatch[1]);
+
+  const rawContent = `${extractTag(block, 'content:encoded')} ${extractTag(block, 'description')}`;
+  const imgMatch = unwrapCdata(rawContent).match(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["']/i);
+  if (imgMatch) return decodeEntities(imgMatch[1]);
+
+  return undefined;
+}
+
 function parseFeedXml(xml, source) {
   const items = [];
   let droppedNoise = 0;
@@ -140,6 +161,7 @@ function parseFeedXml(xml, source) {
     const description = cleanText(extractTag(block, 'description'));
     const link = cleanText(extractTag(block, 'link'));
     const pubDate = cleanText(extractTag(block, 'pubDate'));
+    const imageUrl = extractImageUrl(block);
 
     if (!title || title.length < 10) continue;
     if (source !== 'PIB India' && description.length < 30) continue;
@@ -172,6 +194,7 @@ function parseFeedXml(xml, source) {
         body,
         source,
         ...(safeUrl ? { sourceUrl: safeUrl } : {}),
+        ...(imageUrl ? { imageUrl } : {}),
         date: label,
         publishedAt,
       },

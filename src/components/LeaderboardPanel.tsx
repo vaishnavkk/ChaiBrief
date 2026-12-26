@@ -80,7 +80,7 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
     <div className="board-shell panel-enter">
       <div className="board-head-row">
         <span className="section-caption tabular-nums">
-          {boardTab === 'today' ? `Daily 10 · ${formatShortDate(todayKey)}` : 'Last 7 days'}
+          {boardTab === 'today' ? `Morning Quiz · ${formatShortDate(todayKey)}` : 'Last 7 days'}
         </span>
         <button
           type="button"
@@ -147,7 +147,7 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
               <Trophy size={22} strokeWidth={2} />
             </span>
             <h3 className="empty-title">No scores posted yet today</h3>
-            <p className="empty-copy">Finish Today’s Sprint and claim the first spot on the board.</p>
+            <p className="empty-copy">Finish Today’s Quiz and claim the first spot on the board.</p>
           </div>
         ) : (
           <ol key="today-list" className="board-list panel-enter" aria-label="Today's top scores">

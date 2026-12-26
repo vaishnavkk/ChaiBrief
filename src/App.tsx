@@ -3,15 +3,17 @@ import { BottomNav, type NavTab } from './components/BottomNav';
 import { DailySprintView } from './components/DailySprintView';
 import { FeedView } from './components/FeedView';
 import { InstallBanner } from './components/InstallBanner';
-import { ReviseView } from './components/ReviseView';
+import { ProfileView } from './components/ProfileView';
 import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
+import { hapticTap, setHapticsEnabled } from './utils/haptics';
 import { fetchLatestNews, loadCachedNews, type NewsPayload } from './utils/newsLoader';
 import {
   advanceFuzzy,
   boostTopic,
+  createDefaultState,
   loadState,
   markDateSubmitted,
   recordAnswer,
@@ -40,6 +42,10 @@ export function App() {
   }, [state]);
 
   useEffect(() => {
+    setHapticsEnabled(state.hapticsEnabled);
+  }, [state.hapticsEnabled]);
+
+  useEffect(() => {
     return () => {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -58,6 +64,20 @@ export function App() {
       toastTimerRef.current = null;
     }, TOAST_DURATION_MS);
   }, []);
+
+  const handleRefreshNews = useCallback(async () => {
+    if (!navigator.onLine) {
+      showToast('Offline — showing saved briefs');
+      return;
+    }
+    const fresh = await fetchLatestNews();
+    if (fresh) {
+      setNewsPayload(fresh);
+      showToast('Feed updated');
+    } else {
+      showToast('Already up to date');
+    }
+  }, [showToast]);
 
   useEffect(() => {
     let active = true;
@@ -98,6 +118,35 @@ export function App() {
     }));
   }, []);
 
+  const handleToggleImages = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      showImages: !prev.showImages,
+    }));
+  }, []);
+
+  const handleToggleHaptics = useCallback(() => {
+    const next = !stateRef.current.hapticsEnabled;
+    setHapticsEnabled(next);
+    if (next) hapticTap();
+    setState((prev) => ({
+      ...prev,
+      hapticsEnabled: next,
+    }));
+  }, []);
+
+  const handleResetProgress = useCallback(() => {
+    setState((prev) => ({
+      ...createDefaultState(),
+      theme: prev.theme,
+      showImages: prev.showImages,
+      hapticsEnabled: prev.hapticsEnabled,
+      playerId: prev.playerId,
+    }));
+    setBoostedCardIds([]);
+    showToast('Progress cleared');
+  }, [showToast]);
+
   const handleAnswer = useCallback((item: FeedItem, optionIndex: number) => {
     setState((prev) => recordAnswer(prev, item, optionIndex));
   }, []);
@@ -137,9 +186,13 @@ export function App() {
     setState((prev) => recordDailySprint(prev, result));
   }, []);
 
-  const handleSetNickname = useCallback((name: string) => {
-    setState((prev) => setNickname(prev, name));
-  }, []);
+  const handleSetNickname = useCallback(
+    (name: string) => {
+      setState((prev) => setNickname(prev, name));
+      showToast('Nickname saved');
+    },
+    [showToast],
+  );
 
   const handleMarkDateSubmitted = useCallback((dateKey: string) => {
     setState((prev) => markDateSubmitted(prev, dateKey));
@@ -147,7 +200,7 @@ export function App() {
 
   const handleShareBrief = useCallback(
     async (item: FeedItem) => {
-      const text = `${item.title}\n\n${item.body}\n\n— via ChaiBrief (${item.source || 'Daily Brief'})\nhttps://vaishnavkk.github.io/ChaiBrief/`;
+      const text = `${item.title}\n\n${item.body}\n\n— via ChaiBrief (${item.source || 'Brief'})\nhttps://vaishnavkk.github.io/ChaiBrief/`;
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         try {
           await navigator.share({ title: item.title, text });
@@ -199,7 +252,7 @@ export function App() {
             deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
-            newsUpdatedAt={newsPayload?.updatedAt ?? null}
+            onRefresh={handleRefreshNews}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
@@ -208,9 +261,10 @@ export function App() {
           />
         )}
 
-        {activeTab === 'daily' && (
+        {activeTab === 'quiz' && (
           <DailySprintView
             deck={mergedDeck}
+            showImages={state.showImages}
             dailyHistory={state.dailyHistory}
             streak={state.streak}
             playerId={state.playerId}
@@ -223,8 +277,8 @@ export function App() {
           />
         )}
 
-        {activeTab === 'revise' && (
-          <ReviseView
+        {activeTab === 'you' && (
+          <ProfileView
             deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
@@ -234,6 +288,12 @@ export function App() {
             onAdvanceFuzzy={handleAdvanceFuzzy}
             onBoostTopic={handleBoostTopic}
             onShareBrief={(item) => void handleShareBrief(item)}
+            onToggleTheme={handleToggleTheme}
+            onToggleImages={handleToggleImages}
+            onToggleHaptics={handleToggleHaptics}
+            onSetNickname={handleSetNickname}
+            onRefreshNews={handleRefreshNews}
+            onResetProgress={handleResetProgress}
           />
         )}
       </main>

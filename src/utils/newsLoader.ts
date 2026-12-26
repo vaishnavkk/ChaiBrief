@@ -61,10 +61,3 @@ export async function fetchLatestNews(): Promise<NewsPayload | null> {
     return null;
   }
 }
-
-export function formatSyncStamp(isoDate: string): string {
-  const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) return 'Fresh brief';
-  const label = parsed.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
-  return `Fresh brief · Updated ${label}`;
-}

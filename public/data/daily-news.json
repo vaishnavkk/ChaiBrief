@@ -1,17 +1,95 @@
 {
-  "updatedAt": "2026-12-26T06:39:18.413Z",
+  "updatedAt": "2026-12-26T15:42:08.231Z",
   "items": [
     {
-      "id": "rss-472d5d16c2",
+      "id": "rss-8b493aae1e",
       "kind": "brief",
       "topic": "Defence",
       "exam": "AFCAT",
-      "title": "Gaganyaan mission: ISRO completes important milestone ensuring safety of Crew Module after its splashdown in sea waters",
-      "body": "The ISRO has developed the Crew Module Uprighting System to ensure the upright position of the Crew Module after its splashdown in sea waters, which is one of the important crew safety requirements for the Gaganyaan…",
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "body": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6630/live/dca7bb10-012e-11f2-b23c-992667df8a33.jpg",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T13:50:26.000Z"
+    },
+    {
+      "id": "rss-6fb7289730",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Japan's defence minister admits failures over soldier's death",
+      "body": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5af8/live/7bf06a30-010e-11f2-854d-b36a61839c45.jpg",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T05:10:00.000Z"
+    },
+    {
+      "id": "rss-6f5134981b",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
+      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
       "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/news/cities/bangalore/gaganyaan-mission-isro-completes-important-milestone-ensuring-safety-of-crew-module-after-its-splashdown-in-seawaters/article71840065.ece",
-      "date": "21 Dec",
-      "publishedAt": "2026-12-21T13:26:58.000Z"
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/3yo2y/article71840590.ece/alternates/LANDSCAPE_1200/6607_17_10_2024_20_0_22_5_17_10_SUPERMOONLUCKNOW_E.JPG",
+      "date": "24 Dec",
+      "publishedAt": "2026-12-24T03:43:50.000Z"
+    },
+    {
+      "id": "rss-2f10fee5bb",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Stop feigning ignorance about encroachment, Assam CM tells officials",
+      "body": "Himanta Biswa Sarma flags ‘economic aggression’ on government land while asserting Mission Basundhara 4.0 is not about demography",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/assam/stop-feigning-ignorance-about-encroachment-assam-cm-tells-officials/article71859405.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/se2clq/article71859821.ece/alternates/LANDSCAPE_1200/20261226388L.jpg",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T15:27:46.000Z"
+    },
+    {
+      "id": "rss-ec5c222319",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "‘Sanjeevani’ will help safeguard health of every citizen, asserts Andhra Pradesh Chief Minister Chandrababu Naidu",
+      "body": "The scheme will be implemented across the State from January 23, 2027, says the Chief Minister; NDA government providing good governance by striking a balance between development and welfare, he says",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/sanjeevani-will-help-safeguard-health-of-every-citizen-asserts-andhra-pradesh-chief-minister-chandrababu-naidu/article71859496.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/trlo5v/article71859810.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-26%20at%202.12.20%20PM.jpeg",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T15:24:48.000Z"
+    },
+    {
+      "id": "rss-091f561c20",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Government committed to supporting sportspersons, says Minister",
+      "body": "Inaugurating a national-level archery championship, Mandipalli Ramprasad Reddy says it is a matter of pride for Amaravati to host a prestigious national-level sporting event",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/government-committed-to-supporting-sportspersons-says-minister/article71859650.ece",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T15:03:27.000Z"
+    },
+    {
+      "id": "rss-5e8cff3d4e",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "National-wide campaign on ‘Road Safety and Safe Driving’ reaches Vijayawada",
+      "body": "The 2-lakh-kilometre bike yatra launched by Diwakar Reddy of Karnataka began on November 1, 2023 and has covered 1.43 lakh kilometres in 24 States and six Union Territories so far",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/andhra-pradesh/national-wide-campaign-on-road-safety-and-safe-driving-reaches-vijayawada/article71859243.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/a9iqfw/article71859698.ece/alternates/LANDSCAPE_1200/10215_26_12_2026_20_6_23_2_IMG_20261226_WA0086.JPG",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T14:49:01.000Z"
     },
     {
       "id": "rss-3ed9dd15a8",
@@ -72,18 +150,6 @@
       "sourceUrl": "https://www.thehindu.com/news/national/drdo-successfully-completes-deep-dive-trials-of-indigenous-autonomous-underwater-vehicle-in-arabian-sea/article71856358.ece",
       "date": "26 Dec",
       "publishedAt": "2026-12-26T02:01:31.000Z"
-    },
-    {
-      "id": "rss-6f5134981b",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
-      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
-      "date": "24 Dec",
-      "publishedAt": "2026-12-24T03:43:50.000Z"
     },
     {
       "id": "rss-c7e364fbd0",

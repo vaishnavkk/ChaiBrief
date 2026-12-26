@@ -37,6 +37,8 @@ function normalizeNickname(raw: unknown): string {
 export function createDefaultState(): UserState {
   return {
     theme: 'light',
+    showImages: true,
+    hapticsEnabled: true,
     bookmarks: [],
     fuzzy: {},
     answered: {},
@@ -87,6 +89,8 @@ export function loadState(): UserState {
 
     return {
       theme: parsed.theme === 'dark' ? 'dark' : 'light',
+      showImages: typeof parsed.showImages === 'boolean' ? parsed.showImages : true,
+      hapticsEnabled: typeof parsed.hapticsEnabled === 'boolean' ? parsed.hapticsEnabled : true,
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.filter((id) => typeof id === 'string') : [],
       fuzzy: parsed.fuzzy && typeof parsed.fuzzy === 'object' ? (parsed.fuzzy as Record<string, FuzzyEntry>) : {},
       answered:

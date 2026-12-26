@@ -1,4 +1,11 @@
+let hapticsEnabled = true;
+
+export function setHapticsEnabled(enabled: boolean): void {
+  hapticsEnabled = enabled;
+}
+
 function vibrate(pattern: number | number[]): void {
+  if (!hapticsEnabled) return;
   if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') {
     return;
   }

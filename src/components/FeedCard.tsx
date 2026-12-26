@@ -1,11 +1,14 @@
+import { useEffect, useState } from 'react';
 import { Bookmark, Check, ExternalLink, RotateCcw, Share2, ThumbsUp, X } from 'lucide-react';
 import type { FeedItem, TopicTag } from '../types/content';
+import { getCardImage, getFallbackCardImage } from '../utils/cardImage';
 import { hapticSoftError, hapticSuccess, hapticTap } from '../utils/haptics';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
 
 interface FeedCardProps {
   item: FeedItem;
+  showImages?: boolean;
   selectedOption?: number;
   isBookmarked: boolean;
   isFuzzy: boolean;
@@ -19,6 +22,7 @@ interface FeedCardProps {
 
 export function FeedCard({
   item,
+  showImages = true,
   selectedOption,
   isBookmarked,
   isFuzzy,
@@ -31,9 +35,31 @@ export function FeedCard({
 }: FeedCardProps) {
   const hasAnswered = typeof selectedOption === 'number';
   const hasQuiz = Array.isArray(item.options) && item.options.length === 4 && Boolean(item.question);
+  const [imgSrc, setImgSrc] = useState(() => getCardImage(item));
+
+  useEffect(() => {
+    setImgSrc(getCardImage(item));
+  }, [item]);
 
   return (
     <article className="feed-card" aria-labelledby={`card-title-${item.id}`}>
+      {showImages && (
+        <div className={`card-media${hasQuiz ? ' card-media--quiz' : ''}`}>
+          <img
+            src={imgSrc}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy={/^https?:\/\//i.test(imgSrc) ? 'no-referrer' : undefined}
+            className="card-media-img"
+            onError={() => {
+              const fallback = getFallbackCardImage(item);
+              if (imgSrc !== fallback) setImgSrc(fallback);
+            }}
+          />
+        </div>
+      )}
+
       <div className="card-meta-row">
         <div className="card-badges">
           <span className="pill-tag pill-tag--topic">{item.topic}</span>

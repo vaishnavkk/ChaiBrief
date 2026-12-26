@@ -13,6 +13,7 @@ export interface FeedItem {
   body: string;
   source?: string;
   sourceUrl?: string;
+  imageUrl?: string;
   date: string;
   publishedAt?: string;
   question?: string;
@@ -43,6 +44,8 @@ export interface StreakState {
 
 export interface UserState {
   theme: 'light' | 'dark';
+  showImages: boolean;
+  hapticsEnabled: boolean;
   bookmarks: string[];
   fuzzy: Record<string, FuzzyEntry>;
   answered: Record<string, number>;

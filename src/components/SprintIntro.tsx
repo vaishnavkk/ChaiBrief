@@ -1,10 +1,12 @@
 import { Award, Flame, Play, RotateCcw } from 'lucide-react';
 import type { DailyResult, StreakState } from '../types/content';
+import { QUIZ_INTRO_IMAGE } from '../utils/cardImage';
 import { formatDuration, formatShortDate } from '../utils/dailySeed';
 
 interface SprintIntroProps {
   todayKey: string;
   totalQuestions: number;
+  showImages?: boolean;
   officialToday?: DailyResult;
   streak: StreakState;
   onStart: () => void;
@@ -13,6 +15,7 @@ interface SprintIntroProps {
 export function SprintIntro({
   todayKey,
   totalQuestions,
+  showImages = true,
   officialToday,
   streak,
   onStart,
@@ -24,20 +27,31 @@ export function SprintIntro({
       : 0;
 
   return (
-    <section className="view-enter sprint-shell" aria-label="Daily 10 sprint intro">
+    <section className="view-enter sprint-shell" aria-label="Morning Quiz intro">
       <div className="feed-card sprint-intro-card">
+        {showImages && (
+          <div className="card-media card-media--quiz">
+            <img
+              src={QUIZ_INTRO_IMAGE}
+              alt=""
+              loading="eager"
+              className="card-media-img"
+            />
+          </div>
+        )}
+
         <div className="card-meta-row">
-          <span className="pill-tag pill-tag--topic">Daily 10 · {dateLabel}</span>
+          <span className="pill-tag pill-tag--topic">Morning Quiz · {dateLabel}</span>
           <span className="card-date">{totalQuestions} questions</span>
         </div>
 
         <h2 className="sprint-intro-title">
-          {officialToday ? 'Today’s sprint is done' : 'Your calm commute drill'}
+          {officialToday ? 'Today’s quiz is done' : 'Your calm daily quiz'}
         </h2>
         <p className="card-body">
           {officialToday
             ? 'Official score saved for today. Run a warm-up anytime — practice tries won’t overwrite your record.'
-            : 'Same 10 questions for everyone today. Answer at your pace; any missed cards go straight to Revise → To Review.'}
+            : 'Same fresh mix for everyone today. Answer at your pace; any missed cards move to You → Review.'}
         </p>
 
         <div className="sprint-streak-row">
@@ -77,7 +91,7 @@ export function SprintIntro({
           disabled={totalQuestions === 0}
         >
           {officialToday ? <RotateCcw size={16} strokeWidth={2.2} /> : <Play size={16} strokeWidth={2.2} />}
-          <span>{officialToday ? 'Practice Again' : 'Start Today’s 10'}</span>
+          <span>{officialToday ? 'Practice Again' : 'Start Morning Quiz'}</span>
         </button>
       </div>
     </section>

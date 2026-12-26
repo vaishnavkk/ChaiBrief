@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
-import { formatSyncStamp } from '../utils/newsLoader';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
+import { PullToRefresh } from './PullToRefresh';
 
 const QUIZ_TOPIC_ORDER: TopicTag[] = ['Defence', 'Static GK', 'Reasoning', 'English', 'News'];
 
@@ -14,7 +13,6 @@ function interleaveFeed(deck: FeedItem[], weights: Record<TopicTag, number>): Fe
     .sort((a, b) => (b.weight !== a.weight ? b.weight - a.weight : a.index - b.index))
     .map((entry) => entry.card);
 
-  // Round-robin quizzes across topics (prioritizing higher boosted weights) for varied scroll rhythm.
   const orderedTopics = [...QUIZ_TOPIC_ORDER].sort(
     (a, b) => (weights[b] ?? 0) - (weights[a] ?? 0),
   );
@@ -30,7 +28,6 @@ function interleaveFeed(deck: FeedItem[], weights: Record<TopicTag, number>): Fe
     }
   }
 
-  // Natural 2 news -> 1 quiz rhythm.
   const merged: FeedItem[] = [];
   let bi = 0;
   let qi = 0;
@@ -52,7 +49,7 @@ interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
-  newsUpdatedAt?: string | null;
+  onRefresh: () => Promise<void>;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
@@ -64,7 +61,7 @@ export function FeedView({
   deck,
   state,
   boostedCardIds,
-  newsUpdatedAt,
+  onRefresh,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
@@ -72,7 +69,6 @@ export function FeedView({
   onShareBrief,
 }: FeedViewProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
-  // Snapshot topic weights at session mount so tapping "More like this" won't jump cards mid-scroll.
   const [initialWeights] = useState<Record<TopicTag, number>>(() => ({ ...state.topicWeights }));
 
   const items = useMemo(() => {
@@ -86,37 +82,26 @@ export function FeedView({
     <section className="view-enter" aria-label="Study feed">
       <FilterBar selected={filter} onSelect={setFilter} />
 
-      <div className="feed-intro">
-        <p className="feed-intro-text">
-          {filter === 'All' ? 'Your warm morning mix of news & quick checks' : `${filter} essentials`}
-        </p>
-        <span className="feed-count tabular-nums">{items.length} cards</span>
-      </div>
-
-      {newsUpdatedAt && (
-        <p className="sync-stamp">
-          <RefreshCw size={12} strokeWidth={2} aria-hidden="true" />
-          <span>{formatSyncStamp(newsUpdatedAt)}</span>
-        </p>
-      )}
-
-      <div key={filter} className="card-stack card-stack--stagger">
-        {items.map((item) => (
-          <FeedCard
-            key={item.id}
-            item={item}
-            selectedOption={state.answered[item.id]}
-            isBookmarked={state.bookmarks.includes(item.id)}
-            isFuzzy={Boolean(state.fuzzy[item.id])}
-            isBoosted={boostedCardIds.includes(item.id)}
-            onAnswer={onAnswer}
-            onToggleBookmark={onToggleBookmark}
-            onMarkFuzzy={onMarkFuzzy}
-            onBoostTopic={onBoostTopic}
-            onShareBrief={onShareBrief}
-          />
-        ))}
-      </div>
+      <PullToRefresh onRefresh={onRefresh}>
+        <div key={filter} className="card-grid card-grid--stagger">
+          {items.map((item) => (
+            <FeedCard
+              key={item.id}
+              item={item}
+              showImages={state.showImages}
+              selectedOption={state.answered[item.id]}
+              isBookmarked={state.bookmarks.includes(item.id)}
+              isFuzzy={Boolean(state.fuzzy[item.id])}
+              isBoosted={boostedCardIds.includes(item.id)}
+              onAnswer={onAnswer}
+              onToggleBookmark={onToggleBookmark}
+              onMarkFuzzy={onMarkFuzzy}
+              onBoostTopic={onBoostTopic}
+              onShareBrief={onShareBrief}
+            />
+          ))}
+        </div>
+      </PullToRefresh>
     </section>
   );
 }

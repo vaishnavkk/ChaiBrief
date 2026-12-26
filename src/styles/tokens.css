@@ -13,6 +13,25 @@
   --status-wrong-soft: #F7E5E5;
   --border-hairline: #E2D7C5;
 
+  /* Apple Liquid Glass Surfaces (Warm Editorial Edition) */
+  --glass-bg: rgba(255, 253, 248, 0.62);
+  --glass-bg-strong: rgba(255, 253, 248, 0.78);
+  --glass-bg-subtle: rgba(237, 228, 211, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-border-outer: rgba(138, 108, 82, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(160, 125, 92, 0.06);
+  --glass-shadow: 0 10px 30px -12px rgba(68, 42, 22, 0.11), 0 2px 6px rgba(68, 42, 22, 0.04);
+  --glass-shadow-float: 0 18px 42px -12px rgba(68, 42, 22, 0.18), 0 4px 12px rgba(68, 42, 22, 0.06);
+  --glass-blur: blur(22px) saturate(165%);
+
+  /* Warm Ambient Mesh Backdrop */
+  --ambient-bg:
+    radial-gradient(62% 48% at 10% 8%, rgba(233, 178, 134, 0.36) 0%, transparent 65%),
+    radial-gradient(50% 42% at 92% 16%, rgba(182, 207, 189, 0.30) 0%, transparent 62%),
+    radial-gradient(58% 50% at 78% 88%, rgba(226, 176, 148, 0.32) 0%, transparent 65%),
+    radial-gradient(48% 46% at 18% 84%, rgba(235, 218, 188, 0.45) 0%, transparent 60%),
+    linear-gradient(160deg, #F8F3EA 0%, #F2EBDD 52%, #EFE5D4 100%);
+
   /* Typography */
   --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -27,19 +46,24 @@
   --space-8: 32px;
 
   /* Radii */
-  --radius-card: 16px;
-  --radius-control: 12px;
+  --radius-card: 22px;
+  --radius-media: 15px;
+  --radius-control: 14px;
   --radius-pill: 999px;
 
-  /* Motion */
+  /* Motion (Silky + Bouncy Spring Curves) */
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 180ms;
-  --dur-med: 240ms;
-  --dur-press: 100ms;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-med: 300ms;
+  --dur-spring: 420ms;
+  --dur-press: 120ms;
 
   /* Layout */
-  --shell-max-width: 480px;
-  --nav-height: 68px;
+  --shell-max-width: 1120px;
+  --focus-max-width: 640px;
+  --nav-height: 66px;
 }
 
 [data-theme="dark"] {
@@ -56,6 +80,23 @@
   --status-wrong: #DE6B6B;
   --status-wrong-soft: #382020;
   --border-hairline: #382F27;
+
+  /* Dark Liquid Glass Surfaces */
+  --glass-bg: rgba(38, 31, 26, 0.60);
+  --glass-bg-strong: rgba(42, 34, 28, 0.78);
+  --glass-bg-subtle: rgba(54, 45, 37, 0.56);
+  --glass-border: rgba(255, 244, 230, 0.14);
+  --glass-border-outer: rgba(0, 0, 0, 0.32);
+  --glass-highlight: inset 0 1px 0 rgba(255, 245, 232, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+  --glass-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --glass-shadow-float: 0 20px 46px -12px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.28);
+
+  --ambient-bg:
+    radial-gradient(60% 46% at 12% 10%, rgba(164, 92, 54, 0.20) 0%, transparent 65%),
+    radial-gradient(48% 42% at 88% 14%, rgba(62, 108, 84, 0.18) 0%, transparent 62%),
+    radial-gradient(56% 48% at 76% 88%, rgba(145, 88, 56, 0.18) 0%, transparent 65%),
+    radial-gradient(44% 44% at 18% 82%, rgba(86, 66, 48, 0.26) 0%, transparent 60%),
+    linear-gradient(160deg, #1A1512 0%, #171310 52%, #1D1814 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

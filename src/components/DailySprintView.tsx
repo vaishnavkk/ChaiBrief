@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Clock, X } from 'lucide-react';
 import type { DailyResult, FeedItem, StreakState } from '../types/content';
+import { getCardImage, getFallbackCardImage } from '../utils/cardImage';
 import { formatDuration, getDailySprintDeck } from '../utils/dailySeed';
 import { hapticSoftError, hapticSuccess } from '../utils/haptics';
 import { submitDailyScore } from '../utils/leaderboardApi';
@@ -10,11 +11,12 @@ import { SprintIntro } from './SprintIntro';
 import { SprintSummary } from './SprintSummary';
 
 type SprintPhase = 'intro' | 'active' | 'summary';
-type DailyTab = 'sprint' | 'board';
+type DailyTab = 'quiz' | 'board';
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
 
 interface DailySprintViewProps {
   deck: FeedItem[];
+  showImages: boolean;
   dailyHistory: Record<string, DailyResult>;
   streak: StreakState;
   playerId: string;
@@ -28,6 +30,7 @@ interface DailySprintViewProps {
 
 export function DailySprintView({
   deck,
+  showImages,
   dailyHistory,
   streak,
   playerId,
@@ -42,7 +45,7 @@ export function DailySprintView({
   const sprintDeck = useMemo(() => getDailySprintDeck(deck, todayKey, 10), [deck, todayKey]);
   const officialToday = dailyHistory[todayKey];
 
-  const [dailyTab, setDailyTab] = useState<DailyTab>('sprint');
+  const [dailyTab, setDailyTab] = useState<DailyTab>('quiz');
   const [phase, setPhase] = useState<SprintPhase>('intro');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
@@ -53,7 +56,7 @@ export function DailySprintView({
   const startedAtRef = useRef<number>(0);
 
   useEffect(() => {
-    if (phase !== 'active' || dailyTab !== 'sprint') return undefined;
+    if (phase !== 'active' || dailyTab !== 'quiz') return undefined;
     const timer = window.setInterval(() => {
       setElapsedSec(Math.floor((Date.now() - startedAtRef.current) / 1000));
     }, 500);
@@ -68,7 +71,7 @@ export function DailySprintView({
     setElapsedSec(0);
     startedAtRef.current = Date.now();
     setPhase('active');
-    setDailyTab('sprint');
+    setDailyTab('quiz');
   };
 
   const currentItem = sprintDeck[currentIndex];
@@ -110,7 +113,7 @@ export function DailySprintView({
   };
 
   const handlePostScore = async (chosenName: string) => {
-    if (!lastResult) return { ok: false, error: 'No completed sprint to post.' };
+    if (!lastResult) return { ok: false, error: 'No completed quiz to post.' };
     const res = await submitDailyScore({
       dateKey: lastResult.date,
       playerId,
@@ -130,8 +133,8 @@ export function DailySprintView({
   const progressRatio = total > 0 ? (currentIndex + (isLocked ? 1 : 0)) / total : 0;
 
   return (
-    <section className="view-enter sprint-shell" aria-label="Daily 10 and leaderboard">
-      <div className="segmented-control daily-top-switcher" role="tablist" aria-label="Daily sections">
+    <section className="view-enter focus-column sprint-shell" aria-label="Morning Quiz and leaderboard">
+      <div className="segmented-control daily-top-switcher" role="tablist" aria-label="Quiz sections">
         <span
           className="segment-thumb"
           aria-hidden="true"
@@ -140,11 +143,11 @@ export function DailySprintView({
         <button
           type="button"
           role="tab"
-          aria-selected={dailyTab === 'sprint'}
-          className={`segment-btn${dailyTab === 'sprint' ? ' segment-btn--active' : ''}`}
-          onClick={() => setDailyTab('sprint')}
+          aria-selected={dailyTab === 'quiz'}
+          className={`segment-btn${dailyTab === 'quiz' ? ' segment-btn--active' : ''}`}
+          onClick={() => setDailyTab('quiz')}
         >
-          <span>Today’s Sprint</span>
+          <span>Today’s Quiz</span>
         </button>
         <button
           type="button"
@@ -176,6 +179,7 @@ export function DailySprintView({
         <SprintIntro
           todayKey={todayKey}
           totalQuestions={total}
+          showImages={showImages}
           officialToday={officialToday}
           streak={streak}
           onStart={startSprint}
@@ -204,11 +208,31 @@ export function DailySprintView({
 
           {currentItem && currentItem.options && (
             <article className="feed-card card-step-enter" key={currentItem.id}>
+              {showImages && (
+                <div className="card-media card-media--quiz">
+                  <img
+                    src={getCardImage(currentItem)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy={/^https?:\/\//i.test(getCardImage(currentItem)) ? 'no-referrer' : undefined}
+                    className="card-media-img"
+                    onError={(event) => {
+                      const img = event.currentTarget;
+                      const fallback = getFallbackCardImage(currentItem);
+                      if (img.getAttribute('src') !== fallback) {
+                        img.src = fallback;
+                      }
+                    }}
+                  />
+                </div>
+              )}
+
               <div className="card-meta-row">
                 <div className="card-badges">
                   <span className="pill-tag pill-tag--topic">{currentItem.topic}</span>
                 </div>
-                <span className="card-date">{isPracticeRun ? 'Practice' : 'Daily 10'}</span>
+                <span className="card-date">{isPracticeRun ? 'Practice' : 'Morning Quiz'}</span>
               </div>
 
               <h2 className="card-title">{currentItem.title}</h2>
@@ -267,7 +291,7 @@ export function DailySprintView({
                 onClick={handleNext}
                 disabled={!isLocked}
               >
-                <span>{isLast ? 'Finish Sprint' : 'Next Question'}</span>
+                <span>{isLast ? 'Finish Quiz' : 'Next Question'}</span>
                 <ArrowRight size={16} strokeWidth={2.2} />
               </button>
             </article>
