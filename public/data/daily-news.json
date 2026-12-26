@@ -1,6 +1,102 @@
 {
-  "updatedAt": "2026-12-26T06:32:30.882Z",
+  "updatedAt": "2026-12-26T06:39:18.413Z",
   "items": [
+    {
+      "id": "rss-472d5d16c2",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Gaganyaan mission: ISRO completes important milestone ensuring safety of Crew Module after its splashdown in sea waters",
+      "body": "The ISRO has developed the Crew Module Uprighting System to ensure the upright position of the Crew Module after its splashdown in sea waters, which is one of the important crew safety requirements for the Gaganyaan…",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/news/cities/bangalore/gaganyaan-mission-isro-completes-important-milestone-ensuring-safety-of-crew-module-after-its-splashdown-in-seawaters/article71840065.ece",
+      "date": "21 Dec",
+      "publishedAt": "2026-12-21T13:26:58.000Z"
+    },
+    {
+      "id": "rss-3ed9dd15a8",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Congress takes organisation beyond block level in Haryana for the first time",
+      "body": "Explaining the new organisational arrangement, Rao Narender Singh told The Hindu that a “mandal” would comprise around 10 to 15 booths, with a “mandal” president appointed for each such unit",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/haryana/congress-takes-organisation-beyond-block-level-in-haryana-for-the-first-time/article71856768.ece",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T00:11:02.000Z"
+    },
+    {
+      "id": "rss-3af745d0db",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Cabinet approves revamped model bilateral investment treaty to boost foreign investment",
+      "body": "The revamped BIT will replace an older version approved by the Union Cabinet headed by Prime Minister Narendra Modi in 2015",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/business/cabinet-approves-revamped-model-bilateral-investment-treaty-to-boost-foreign-investment/article71857377.ece",
+      "date": "25 Dec",
+      "publishedAt": "2026-12-25T17:36:19.000Z"
+    },
+    {
+      "id": "rss-42a62f9c53",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "AFT denies bail to IAF officer accused of feigning headache, disobeying orders during Operation Sindoor",
+      "body": "Squadron Leader Saharsh Sandesh, who was commissioned as a fighter pilot but was posted as an Operations Officer with No. 2411 Squadron, has been in close arrest since September 8, 2026",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/aft-denies-bail-to-iaf-officer-accused-of-feigning-headache-disobeying-orders-during-operation-sindoor/article71858390.ece",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T06:00:46.000Z"
+    },
+    {
+      "id": "rss-eef4a094a3",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Japan's defence minister admits communication failures in soldier's death",
+      "body": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T05:10:00.000Z"
+    },
+    {
+      "id": "rss-a4a7d39e80",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "DRDO successfully completes deep-dive trials of indigenous autonomous underwater vehicle in Arabian Sea",
+      "body": "According to the Ministry of Defence, the three-day trials, conducted in December 2026, saw the HEAUV undertake multiple dives, demonstrating its autonomous navigation, guidance and control systems, along with an…",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/drdo-successfully-completes-deep-dive-trials-of-indigenous-autonomous-underwater-vehicle-in-arabian-sea/article71856358.ece",
+      "date": "26 Dec",
+      "publishedAt": "2026-12-26T02:01:31.000Z"
+    },
+    {
+      "id": "rss-6f5134981b",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
+      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
+      "date": "24 Dec",
+      "publishedAt": "2026-12-24T03:43:50.000Z"
+    },
+    {
+      "id": "rss-c7e364fbd0",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "SEBI’s disclosure rollback: Ease of investment at the cost of market transparency?",
+      "body": "At its 216th Board meeting, SEBI scrapped the Additional Disclosure Framework (ADF) for foreign portfolio investors, introduced in August 2023, after the Adani-Hindenburg controversy",
+      "source": "The Hindu Economy",
+      "sourceUrl": "https://www.thehindu.com/business/Economy/sebis-disclosure-rollback-ease-of-investment-at-the-cost-of-market-transparency/article71855539.ece",
+      "date": "25 Dec",
+      "publishedAt": "2026-12-25T03:30:35.000Z"
+    },
     {
       "id": "rss-55217cf19f",
       "kind": "brief",
@@ -57,17 +153,6 @@
       "date": "26 Dec"
     },
     {
-      "id": "rss-c7e364fbd0",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "SEBI’s disclosure rollback: Ease of investment at the cost of market transparency?",
-      "body": "At its 216th Board meeting, SEBI scrapped the Additional Disclosure Framework (ADF) for foreign portfolio investors, introduced in August 2023, after the Adani-Hindenburg controversy",
-      "source": "The Hindu Economy",
-      "sourceUrl": "https://www.thehindu.com/business/Economy/sebis-disclosure-rollback-ease-of-investment-at-the-cost-of-market-transparency/article71855539.ece",
-      "date": "25 Dec"
-    },
-    {
       "id": "rss-df924926e1",
       "kind": "brief",
       "topic": "News",
@@ -77,17 +162,6 @@
       "source": "The Hindu Science",
       "sourceUrl": "https://www.thehindu.com/sci-tech/science/which-are-indias-earthworms-lack-of-dna-data-leaves-them-unmapped/article71851517.ece",
       "date": "24 Dec"
-    },
-    {
-      "id": "rss-eef4a094a3",
-      "kind": "brief",
-      "topic": "Defence",
-      "exam": "AFCAT",
-      "title": "Japan's defence minister admits communication failures in soldier's death",
-      "body": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
-      "date": "26 Dec"
     },
     {
       "id": "rss-6386dfe9b2",
@@ -109,17 +183,6 @@
       "body": "The three Bills, along with last year’s GST 2.0 rate cuts, have made rates and processes ‘completely simplified’, says Finance Minister Nirmala Sitharaman; she says the revamped GST regime has averted cascading or…",
       "source": "The Hindu Economy",
       "sourceUrl": "https://www.thehindu.com/business/Economy/lok-sabha-passes-gst-law-amendments-to-scrap-arrest-powers-of-tax-officers-raise-prosecution-threshold/article71852529.ece",
-      "date": "24 Dec"
-    },
-    {
-      "id": "rss-6f5134981b",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
-      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
       "date": "24 Dec"
     },
     {

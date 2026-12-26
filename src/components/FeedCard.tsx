@@ -1,4 +1,4 @@
-import { Bookmark, Check, ExternalLink, RotateCcw, ThumbsUp, X } from 'lucide-react';
+import { Bookmark, Check, ExternalLink, RotateCcw, Share2, ThumbsUp, X } from 'lucide-react';
 import type { FeedItem, TopicTag } from '../types/content';
 import { hapticSoftError, hapticSuccess, hapticTap } from '../utils/haptics';
 
@@ -14,6 +14,7 @@ interface FeedCardProps {
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
+  onShareBrief?: (item: FeedItem) => void;
 }
 
 export function FeedCard({
@@ -26,6 +27,7 @@ export function FeedCard({
   onToggleBookmark,
   onMarkFuzzy,
   onBoostTopic,
+  onShareBrief,
 }: FeedCardProps) {
   const hasAnswered = typeof selectedOption === 'number';
   const hasQuiz = Array.isArray(item.options) && item.options.length === 4 && Boolean(item.question);
@@ -47,20 +49,36 @@ export function FeedCard({
 
       <p className="card-body">{item.body}</p>
 
-      {(item.source || item.sourceUrl) && (
+      {(item.source || item.sourceUrl || (item.kind === 'brief' && onShareBrief)) && (
         <div className="card-source-row">
-          {item.source && <p className="card-source">{item.source}</p>}
-          {item.sourceUrl && (
-            <a
-              className="source-link"
-              href={item.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Read</span>
-              <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
-            </a>
-          )}
+          {item.source ? <p className="card-source">{item.source}</p> : <span />}
+          <div className="card-source-actions">
+            {item.kind === 'brief' && onShareBrief && (
+              <button
+                type="button"
+                className="source-share-btn"
+                onClick={() => {
+                  hapticTap();
+                  onShareBrief(item);
+                }}
+                aria-label={`Share ${item.title}`}
+              >
+                <Share2 size={12} strokeWidth={2} aria-hidden="true" />
+                <span>Share</span>
+              </button>
+            )}
+            {item.sourceUrl && (
+              <a
+                className="source-link"
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Read</span>
+                <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
       )}
 

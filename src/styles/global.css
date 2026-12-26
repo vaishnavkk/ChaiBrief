@@ -1273,6 +1273,34 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+.card-source-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.source-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-press) ease-out, opacity var(--dur-fast) var(--ease-calm);
+}
+
+.source-share-btn:hover {
+  color: var(--text-primary);
+  opacity: 0.88;
+}
+
+.source-share-btn:active {
+  transform: scale(0.97);
+}
+
 /* Daily Leaderboard & Join Board */
 .daily-top-switcher {
   margin-bottom: var(--space-1);

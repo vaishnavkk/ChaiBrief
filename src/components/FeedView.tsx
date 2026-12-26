@@ -57,6 +57,7 @@ interface FeedViewProps {
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
+  onShareBrief?: (item: FeedItem) => void;
 }
 
 export function FeedView({
@@ -68,6 +69,7 @@ export function FeedView({
   onToggleBookmark,
   onMarkFuzzy,
   onBoostTopic,
+  onShareBrief,
 }: FeedViewProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
   // Snapshot topic weights at session mount so tapping "More like this" won't jump cards mid-scroll.
@@ -111,6 +113,7 @@ export function FeedView({
             onToggleBookmark={onToggleBookmark}
             onMarkFuzzy={onMarkFuzzy}
             onBoostTopic={onBoostTopic}
+            onShareBrief={onShareBrief}
           />
         ))}
       </div>

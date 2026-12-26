@@ -15,6 +15,7 @@ interface ReviseViewProps {
   onMarkFuzzy: (id: string) => void;
   onAdvanceFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
+  onShareBrief?: (item: FeedItem) => void;
 }
 
 export function ReviseView({
@@ -26,6 +27,7 @@ export function ReviseView({
   onMarkFuzzy,
   onAdvanceFuzzy,
   onBoostTopic,
+  onShareBrief,
 }: ReviseViewProps) {
   const [subTab, setSubTab] = useState<ReviseTab>('fuzzy');
 
@@ -117,6 +119,7 @@ export function ReviseView({
                     onToggleBookmark={onToggleBookmark}
                     onMarkFuzzy={onMarkFuzzy}
                     onBoostTopic={onBoostTopic}
+                    onShareBrief={onShareBrief}
                   />
                 </div>
               );
@@ -150,6 +153,7 @@ export function ReviseView({
                 onToggleBookmark={onToggleBookmark}
                 onMarkFuzzy={onMarkFuzzy}
                 onBoostTopic={onBoostTopic}
+                onShareBrief={onShareBrief}
               />
             ))
           )}

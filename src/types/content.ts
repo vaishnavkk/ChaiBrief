@@ -14,6 +14,7 @@ export interface FeedItem {
   source?: string;
   sourceUrl?: string;
   date: string;
+  publishedAt?: string;
   question?: string;
   options?: [string, string, string, string];
   answerIndex?: number;

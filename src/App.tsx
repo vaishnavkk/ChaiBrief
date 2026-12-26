@@ -145,6 +145,44 @@ export function App() {
     setState((prev) => markDateSubmitted(prev, dateKey));
   }, []);
 
+  const handleShareBrief = useCallback(
+    async (item: FeedItem) => {
+      const text = `${item.title}\n\n${item.body}\n\n— via ChaiBrief (${item.source || 'Daily Brief'})\nhttps://vaishnavkk.github.io/ChaiBrief/`;
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: item.title, text });
+          return;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') return;
+        }
+      }
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast('Copied brief');
+          return;
+        }
+      } catch {
+        // Fallback below if clipboard API is blocked.
+      }
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+        showToast('Copied brief');
+      } catch {
+        showToast('Could not copy brief');
+      }
+    },
+    [showToast],
+  );
+
   const fuzzyCount = useMemo(
     () => mergedDeck.filter((item) => Boolean(state.fuzzy[item.id])).length,
     [mergedDeck, state.fuzzy],
@@ -166,6 +204,7 @@ export function App() {
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
             onBoostTopic={handleBoostTopic}
+            onShareBrief={(item) => void handleShareBrief(item)}
           />
         )}
 
@@ -194,6 +233,7 @@ export function App() {
             onMarkFuzzy={handleMarkFuzzy}
             onAdvanceFuzzy={handleAdvanceFuzzy}
             onBoostTopic={handleBoostTopic}
+            onShareBrief={(item) => void handleShareBrief(item)}
           />
         )}
       </main>
