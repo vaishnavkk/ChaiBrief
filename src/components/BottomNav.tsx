@@ -60,7 +60,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
         <span className="nav-icon-wrap">
           <BookmarkCheck size={20} strokeWidth={activeTab === 'revise' ? 2.2 : 1.9} />
           {fuzzyCount > 0 && (
-            <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} fuzzy cards`}>
+            <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} cards to review`}>
               {fuzzyCount > 99 ? '99+' : fuzzyCount}
             </span>
           )}

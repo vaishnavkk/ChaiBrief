@@ -21,13 +21,13 @@ export interface LeaderboardRow {
   created_at: string;
 }
 
-export interface StreakLeaderRow {
+export interface WeeklyLeaderRow {
   playerId: string;
   nickname: string;
-  streak: number;
   totalScore: number;
+  totalPossible: number;
+  daysPlayed: number;
   avgDurationSec: number;
-  daysActive: number;
 }
 
 export interface SubmitScoreInput {
@@ -163,9 +163,9 @@ export async function fetchTodayLeaderboard(
   }
 }
 
-export async function fetchStreakLeaders(
+export async function fetchWeeklyLeaderboard(
   sinceDateKey: string,
-): Promise<FetchBoardResult<StreakLeaderRow>> {
+): Promise<FetchBoardResult<WeeklyLeaderRow>> {
   if (!isLeaderboardConfigured()) {
     return { ok: false, rows: [], error: 'Leaderboard is not configured yet.' };
   }
@@ -174,11 +174,11 @@ export async function fetchStreakLeaders(
     const url =
       `${SUPABASE_URL}/rest/v1/daily_scores` +
       `?date_key=gte.${encodeURIComponent(sinceDateKey)}` +
-      `&order=streak.desc,score.desc,duration_sec.asc&limit=120`;
+      `&order=date_key.desc,score.desc,duration_sec.asc&limit=200`;
     const response = await fetchWithTimeout(url, { headers: buildHeaders() });
 
     if (!response.ok) {
-      return { ok: false, rows: [], error: `Could not load streaks (HTTP ${response.status}).` };
+      return { ok: false, rows: [], error: `Could not load weekly board (HTTP ${response.status}).` };
     }
 
     const data: unknown = await response.json();
@@ -190,10 +190,9 @@ export async function fetchStreakLeaders(
         playerId: string;
         nickname: string;
         latestKey: string;
-        streak: number;
         totalScore: number;
+        totalPossible: number;
         totalDuration: number;
-        count: number;
         dates: Set<string>;
       }
     >();
@@ -201,43 +200,49 @@ export async function fetchStreakLeaders(
     for (const row of rawRows) {
       const existing = grouped.get(row.player_id);
       const rowKey = `${row.date_key}#${row.created_at}`;
+
       if (!existing) {
         grouped.set(row.player_id, {
           playerId: row.player_id,
           nickname: row.nickname,
           latestKey: rowKey,
-          streak: row.streak,
           totalScore: row.score,
+          totalPossible: row.total,
           totalDuration: row.duration_sec,
-          count: 1,
           dates: new Set([row.date_key]),
         });
-      } else {
-        existing.dates.add(row.date_key);
-        existing.streak = Math.max(existing.streak, row.streak);
-        existing.totalScore += row.score;
-        existing.totalDuration += row.duration_sec;
-        existing.count += 1;
-        if (rowKey > existing.latestKey) {
-          existing.latestKey = rowKey;
-          existing.nickname = row.nickname;
-        }
+        continue;
       }
+
+      if (rowKey > existing.latestKey) {
+        existing.latestKey = rowKey;
+        existing.nickname = row.nickname;
+      }
+
+      // Count at most 1 row per date_key per player (query already orders best score & fastest time first).
+      if (existing.dates.has(row.date_key)) continue;
+      existing.dates.add(row.date_key);
+      existing.totalScore += row.score;
+      existing.totalPossible += row.total;
+      existing.totalDuration += row.duration_sec;
     }
 
-    const leaders: StreakLeaderRow[] = Array.from(grouped.values())
-      .map((entry) => ({
-        playerId: entry.playerId,
-        nickname: entry.nickname,
-        streak: entry.streak,
-        totalScore: entry.totalScore,
-        avgDurationSec: Math.round(entry.totalDuration / Math.max(1, entry.count)),
-        daysActive: entry.dates.size,
-      }))
+    const leaders: WeeklyLeaderRow[] = Array.from(grouped.values())
+      .map((entry) => {
+        const daysPlayed = entry.dates.size;
+        return {
+          playerId: entry.playerId,
+          nickname: entry.nickname,
+          totalScore: entry.totalScore,
+          totalPossible: entry.totalPossible,
+          daysPlayed,
+          avgDurationSec: Math.round(entry.totalDuration / Math.max(1, daysPlayed)),
+        };
+      })
       .sort((a, b) => {
-        if (b.streak !== a.streak) return b.streak - a.streak;
         if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
-        return a.avgDurationSec - b.avgDurationSec;
+        if (a.avgDurationSec !== b.avgDurationSec) return a.avgDurationSec - b.avgDurationSec;
+        return b.daysPlayed - a.daysPlayed;
       })
       .slice(0, 20);
 

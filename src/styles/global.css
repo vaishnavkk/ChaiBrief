@@ -601,6 +601,12 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.review-helper {
+  margin: -4px 2px 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
 .segmented-control {
   position: relative;
   display: grid;
@@ -794,6 +800,8 @@ button:focus-visible {
   font-weight: 600;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Bottom Navigation */

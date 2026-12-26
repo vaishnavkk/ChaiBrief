@@ -37,7 +37,7 @@ export function SprintIntro({
         <p className="card-body">
           {officialToday
             ? 'Official score saved for today. Run a warm-up anytime — practice tries won’t overwrite your record.'
-            : 'Same 10 questions for every aspirant today. Answer at your pace; any missed cards go straight to Revise → Fuzzy.'}
+            : 'Same 10 questions for everyone today. Answer at your pace; any missed cards go straight to Revise → To Review.'}
         </p>
 
         <div className="sprint-streak-row">

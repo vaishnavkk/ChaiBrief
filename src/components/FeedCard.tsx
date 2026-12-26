@@ -34,7 +34,6 @@ export function FeedCard({
       <div className="card-meta-row">
         <div className="card-badges">
           <span className="pill-tag pill-tag--topic">{item.topic}</span>
-          <span className="pill-tag pill-tag--exam">{item.exam}</span>
         </div>
         <span className="card-date">{item.date}</span>
       </div>
@@ -138,7 +137,7 @@ export function FeedCard({
           aria-pressed={isFuzzy}
         >
           <RotateCcw size={15} strokeWidth={2} />
-          <span>{isFuzzy ? 'In Fuzzy' : 'Fuzzy'}</span>
+          <span>{isFuzzy ? 'In Review' : 'Review'}</span>
         </button>
 
         <button

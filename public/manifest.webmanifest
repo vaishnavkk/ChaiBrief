@@ -1,7 +1,7 @@
 {
   "name": "ChaiBrief — Daily Commute Prep",
   "short_name": "ChaiBrief",
-  "description": "Warm, calm mobile-first GK, current affairs, and commute drill PWA for SSC, RRB, and AFCAT aspirants.",
+  "description": "Warm, calm mobile-first news briefs and quick daily quizzes for your morning commute.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

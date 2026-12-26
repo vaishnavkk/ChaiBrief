@@ -203,7 +203,6 @@ export function DailySprintView({
               <div className="card-meta-row">
                 <div className="card-badges">
                   <span className="pill-tag pill-tag--topic">{currentItem.topic}</span>
-                  <span className="pill-tag pill-tag--exam">{currentItem.exam}</span>
                 </div>
                 <span className="card-date">{isPracticeRun ? 'Practice' : 'Daily 10'}</span>
               </div>

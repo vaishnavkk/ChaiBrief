@@ -166,7 +166,7 @@ export function SprintSummary({
         {missedItems.length > 0 ? (
           <div className="missed-section">
             <p className="missed-heading">
-              Added to <strong>Revise → Fuzzy</strong> ({missedItems.length})
+              Added to <strong>Revise → To Review</strong> ({missedItems.length})
             </p>
             <ul className="missed-list">
               {missedItems.map((item) => {

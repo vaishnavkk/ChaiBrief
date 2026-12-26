@@ -40,7 +40,7 @@ export function ReviseView({
       <div className="revise-header">
         <h2 className="section-heading">Revise Queue</h2>
         <span className="section-caption tabular-nums">
-          {subTab === 'fuzzy' ? `${fuzzyItems.length} in rotation` : `${savedItems.length} saved`}
+          {subTab === 'fuzzy' ? `${fuzzyItems.length} to review` : `${savedItems.length} saved`}
         </span>
       </div>
 
@@ -57,7 +57,7 @@ export function ReviseView({
           className={`segment-btn${subTab === 'fuzzy' ? ' segment-btn--active' : ''}`}
           onClick={() => setSubTab('fuzzy')}
         >
-          <span>Fuzzy Queue</span>
+          <span>To Review</span>
           <span className="segment-count">{fuzzyItems.length}</span>
         </button>
 
@@ -75,6 +75,7 @@ export function ReviseView({
 
       {subTab === 'fuzzy' && (
         <div key="fuzzy" className="card-stack panel-enter">
+          <p className="review-helper">Cards you marked to revisit or missed in quizzes</p>
           {fuzzyItems.length === 0 ? (
             <div className="empty-state">
               <span className="empty-icon" aria-hidden="true">
@@ -82,7 +83,7 @@ export function ReviseView({
               </span>
               <h3 className="empty-title">All caught up for now</h3>
               <p className="empty-copy">
-                Cards you mark Fuzzy or miss in the Feed land here on a calm 1d, 3d, 7d revision rhythm.
+                Cards you mark to review or miss in quizzes land here on a calm 1d, 3d, 7d rhythm.
               </p>
             </div>
           ) : (
@@ -95,7 +96,7 @@ export function ReviseView({
                 <div key={item.id} className="card-stack">
                   <div className="fuzzy-meta-strip">
                     <span className="fuzzy-stage-label">
-                      Interval <span className="stage-pill">{intervalLabel}</span>
+                      Next: <span className="stage-pill">{intervalLabel}</span>
                     </span>
                     <button
                       type="button"

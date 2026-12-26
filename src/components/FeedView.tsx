@@ -86,7 +86,7 @@ export function FeedView({
 
       <div className="feed-intro">
         <p className="feed-intro-text">
-          {filter === 'All' ? 'Warm morning mix for SSC, RRB & AFCAT' : `${filter} essentials`}
+          {filter === 'All' ? 'Your warm morning mix of news & quick checks' : `${filter} essentials`}
         </p>
         <span className="feed-count tabular-nums">{items.length} cards</span>
       </div>

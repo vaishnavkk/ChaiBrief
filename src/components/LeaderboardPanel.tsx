@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Clock, Flame, RefreshCw, Trophy, WifiOff } from 'lucide-react';
+import { Calendar, Clock, RefreshCw, Trophy, WifiOff } from 'lucide-react';
 import { formatDuration, formatShortDate } from '../utils/dailySeed';
 import {
-  fetchStreakLeaders,
   fetchTodayLeaderboard,
+  fetchWeeklyLeaderboard,
   isLeaderboardConfigured,
   type LeaderboardRow,
-  type StreakLeaderRow,
+  type WeeklyLeaderRow,
 } from '../utils/leaderboardApi';
 import { getDaysAgoKey } from '../utils/storage';
 
-type BoardTab = 'today' | 'streaks';
+type BoardTab = 'today' | 'week';
 
 interface LeaderboardPanelProps {
   playerId: string;
@@ -22,7 +22,7 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
   const [boardTab, setBoardTab] = useState<BoardTab>('today');
   const [isOffline, setIsOffline] = useState<boolean>(() => !navigator.onLine);
   const [todayRows, setTodayRows] = useState<LeaderboardRow[]>([]);
-  const [streakRows, setStreakRows] = useState<StreakLeaderRow[]>([]);
+  const [weeklyRows, setWeeklyRows] = useState<WeeklyLeaderRow[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,9 +48,9 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
         else setError(res.error || 'Could not load today’s board.');
       } else {
         const sinceKey = getDaysAgoKey(todayKey, 6);
-        const res = await fetchStreakLeaders(sinceKey);
-        if (res.ok) setStreakRows(res.rows);
-        else setError(res.error || 'Could not load streak leaders.');
+        const res = await fetchWeeklyLeaderboard(sinceKey);
+        if (res.ok) setWeeklyRows(res.rows);
+        else setError(res.error || 'Could not load this week’s board.');
       }
       setLoading(false);
     },
@@ -98,7 +98,7 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
         <span
           className="segment-thumb"
           aria-hidden="true"
-          style={{ transform: `translateX(${boardTab === 'streaks' ? '100%' : '0%'})` }}
+          style={{ transform: `translateX(${boardTab === 'week' ? '100%' : '0%'})` }}
         />
         <button
           type="button"
@@ -112,11 +112,11 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
         <button
           type="button"
           role="tab"
-          aria-selected={boardTab === 'streaks'}
-          className={`segment-btn${boardTab === 'streaks' ? ' segment-btn--active' : ''}`}
-          onClick={() => setBoardTab('streaks')}
+          aria-selected={boardTab === 'week'}
+          className={`segment-btn${boardTab === 'week' ? ' segment-btn--active' : ''}`}
+          onClick={() => setBoardTab('week')}
         >
-          <span>Streak Leaders</span>
+          <span>This Week</span>
         </button>
       </div>
 
@@ -126,11 +126,11 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
             <WifiOff size={20} strokeWidth={2} />
           </span>
           <h3 className="empty-title">You’re offline</h3>
-          <p className="empty-copy">Reconnect to see today’s rankings and active streaks.</p>
+          <p className="empty-copy">Reconnect to see today’s rankings and this week’s board.</p>
         </div>
       ) : loading ? (
         <div className="feed-card board-status-card" role="status">
-          <p className="empty-copy">Loading {boardTab === 'today' ? 'today’s board' : 'streak leaders'}…</p>
+          <p className="empty-copy">Loading {boardTab === 'today' ? 'today’s board' : 'this week’s board'}…</p>
         </div>
       ) : error ? (
         <div className="empty-state">
@@ -176,17 +176,17 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
             })}
           </ol>
         )
-      ) : streakRows.length === 0 ? (
+      ) : weeklyRows.length === 0 ? (
         <div className="empty-state">
           <span className="empty-icon" aria-hidden="true">
-            <Flame size={22} strokeWidth={2} />
+            <Calendar size={22} strokeWidth={2} />
           </span>
-          <h3 className="empty-title">No streak leaders yet</h3>
-          <p className="empty-copy">Complete daily sprints this week to climb the streak chart.</p>
+          <h3 className="empty-title">No weekly scores yet</h3>
+          <p className="empty-copy">Complete daily sprints this week to climb the weekly board.</p>
         </div>
       ) : (
-        <ol key="streak-list" className="board-list panel-enter" aria-label="Streak leaders">
-          {streakRows.map((row, idx) => {
+        <ol key="weekly-list" className="board-list panel-enter" aria-label="This week's top scores">
+          {weeklyRows.map((row, idx) => {
             const isYou = row.playerId === playerId;
             return (
               <li key={row.playerId} className={`board-row${isYou ? ' board-row--you' : ''}`}>
@@ -198,11 +198,14 @@ export function LeaderboardPanel({ playerId, todayKey }: LeaderboardPanelProps) 
                   {isYou && <span className="board-you-tag">You</span>}
                 </div>
                 <div className="board-stats tabular-nums">
-                  <strong className="board-score board-score--streak">
-                    <Flame size={12} strokeWidth={2.3} aria-hidden="true" />
-                    {row.streak}d
+                  <strong className="board-score">
+                    {row.totalScore}/{row.totalPossible}
                   </strong>
-                  <span className="board-sub">{row.daysActive}d this wk</span>
+                  <span className="board-sub">
+                    <Calendar size={11} strokeWidth={2} aria-hidden="true" />
+                    {row.daysPlayed}d · <Clock size={11} strokeWidth={2} aria-hidden="true" />
+                    avg {formatDuration(row.avgDurationSec)}
+                  </span>
                 </div>
               </li>
             );
