@@ -1,5 +1,6 @@
 import { Bookmark, Check, ExternalLink, RotateCcw, ThumbsUp, X } from 'lucide-react';
 import type { FeedItem, TopicTag } from '../types/content';
+import { hapticSoftError, hapticSuccess, hapticTap } from '../utils/haptics';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
 
@@ -83,7 +84,11 @@ export function FeedCard({
                   key={`${item.id}-opt-${idx}`}
                   type="button"
                   className={`option-btn${stateClass}`}
-                  onClick={() => onAnswer(item, idx)}
+                  onClick={() => {
+                    if (idx === item.answerIndex) hapticSuccess();
+                    else hapticSoftError();
+                    onAnswer(item, idx);
+                  }}
                   aria-pressed={isSelectedChoice}
                 >
                   <span className="option-key">{OPTION_KEYS[idx]}</span>
@@ -123,7 +128,10 @@ export function FeedCard({
         <button
           type="button"
           className={`action-btn${isBookmarked ? ' action-btn--active' : ''}`}
-          onClick={() => onToggleBookmark(item.id)}
+          onClick={() => {
+            hapticTap();
+            onToggleBookmark(item.id);
+          }}
           aria-pressed={isBookmarked}
         >
           <Bookmark size={15} strokeWidth={2} fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -133,7 +141,10 @@ export function FeedCard({
         <button
           type="button"
           className={`action-btn${isFuzzy ? ' action-btn--fuzzy-active' : ''}`}
-          onClick={() => onMarkFuzzy(item.id)}
+          onClick={() => {
+            hapticTap();
+            onMarkFuzzy(item.id);
+          }}
           aria-pressed={isFuzzy}
         >
           <RotateCcw size={15} strokeWidth={2} />
@@ -143,7 +154,10 @@ export function FeedCard({
         <button
           type="button"
           className={`action-btn${isBoosted ? ' action-btn--boosted' : ''}`}
-          onClick={() => onBoostTopic(item.topic, item.id)}
+          onClick={() => {
+            hapticTap();
+            onBoostTopic(item.topic, item.id);
+          }}
           aria-pressed={isBoosted}
         >
           <ThumbsUp size={15} strokeWidth={2} fill={isBoosted ? 'currentColor' : 'none'} />

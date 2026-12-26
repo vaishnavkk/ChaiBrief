@@ -153,6 +153,19 @@ export function markFuzzy(state: UserState, id: string): UserState {
   };
 }
 
+export function toggleFuzzy(state: UserState, id: string): UserState {
+  if (state.fuzzy[id]) {
+    const nextFuzzy = { ...state.fuzzy };
+    delete nextFuzzy[id];
+    return {
+      ...state,
+      fuzzy: nextFuzzy,
+      ...addReadToday(state, id),
+    };
+  }
+  return markFuzzy(state, id);
+}
+
 export function advanceFuzzy(state: UserState, id: string): UserState {
   const current = state.fuzzy[id];
   if (!current) return state;

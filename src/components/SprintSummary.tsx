@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowLeft, Award, CheckCircle2, Flame, RotateCcw, Send, Trophy } from 'lucide-react';
 import type { DailyResult, FeedItem, StreakState } from '../types/content';
 import { formatDuration } from '../utils/dailySeed';
+import { hapticSuccess } from '../utils/haptics';
 import { isLeaderboardConfigured } from '../utils/leaderboardApi';
 
 interface SprintSummaryProps {
@@ -64,7 +65,8 @@ export function SprintSummary({
     setPostError(null);
     const res = await onSubmitScore(cleanedName);
     setPosting(false);
-    if (!res.ok) setPostError(res.error || 'Could not post score. Please try again.');
+    if (res.ok) hapticSuccess();
+    else setPostError(res.error || 'Could not post score. Please try again.');
   };
 
   return (

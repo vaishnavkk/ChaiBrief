@@ -11,6 +11,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  overscroll-behavior-y: contain;
   scroll-behavior: smooth;
 }
 
@@ -20,6 +21,14 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   overflow-x: clip;
+  overscroll-behavior-y: contain;
+}
+
+button,
+a,
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button {
@@ -29,10 +38,10 @@ button {
   border: none;
   cursor: pointer;
   padding: 0;
-  -webkit-tap-highlight-color: transparent;
 }
 
-button:focus-visible {
+button:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
@@ -812,13 +821,13 @@ button:focus-visible {
   transform: translateX(-50%);
   width: 100%;
   max-width: var(--shell-max-width);
-  height: var(--nav-height);
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
   z-index: 30;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background-color: var(--bg-card);
   border-top: 1px solid var(--border-hairline);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 500px) {
@@ -1520,4 +1529,103 @@ button:focus-visible {
   gap: 6px;
   font-size: 0.84rem;
   color: var(--status-correct);
+}
+
+/* PWA Install Strip */
+.install-banner {
+  margin: var(--space-3) var(--space-4) 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.install-banner-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.install-banner-text {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.install-banner-btn {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  color: #FFFDF8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: transform var(--dur-press) ease-out, opacity var(--dur-fast) var(--ease-calm);
+}
+
+.install-banner-btn:active {
+  transform: scale(0.97);
+}
+
+.install-banner-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-press) ease-out, opacity var(--dur-fast) var(--ease-calm);
+}
+
+.install-banner-close:active {
+  transform: scale(0.94);
+}
+
+/* Micro-Toast (GPU-composited) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 12px);
+  z-index: 40;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: var(--bg-card);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  will-change: transform, opacity;
+  transition: transform var(--dur-fast) var(--ease-calm), opacity var(--dur-fast) var(--ease-calm);
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+[data-theme="dark"] .toast {
+  background-color: #352B23;
+  color: #F3ECE1;
+  border: 1px solid #4A3D32;
 }

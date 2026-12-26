@@ -1,4 +1,5 @@
 import type { TopicTag } from '../types/content';
+import { hapticTap } from '../utils/haptics';
 
 export type FilterOption = 'All' | TopicTag;
 
@@ -22,7 +23,10 @@ export function FilterBar({ selected, onSelect }: FilterBarProps) {
               role="tab"
               aria-selected={isActive}
               className={`filter-pill${isActive ? ' filter-pill--active' : ''}`}
-              onClick={() => onSelect(option)}
+              onClick={() => {
+                hapticTap();
+                onSelect(option);
+              }}
             >
               {option}
             </button>

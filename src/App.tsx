@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BottomNav, type NavTab } from './components/BottomNav';
 import { DailySprintView } from './components/DailySprintView';
 import { FeedView } from './components/FeedView';
+import { InstallBanner } from './components/InstallBanner';
 import { ReviseView } from './components/ReviseView';
+import { Toast } from './components/Toast';
 import { TopBar } from './components/TopBar';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
@@ -12,23 +14,50 @@ import {
   boostTopic,
   loadState,
   markDateSubmitted,
-  markFuzzy,
   recordAnswer,
   recordDailySprint,
   saveState,
   setNickname,
   toggleBookmark,
+  toggleFuzzy,
 } from './utils/storage';
+
+const TOAST_DURATION_MS = 1800;
 
 export function App() {
   const [state, setState] = useState<UserState>(() => loadState());
+  const stateRef = useRef<UserState>(state);
   const [activeTab, setActiveTab] = useState<NavTab>('feed');
   const [boostedCardIds, setBoostedCardIds] = useState<string[]>([]);
   const [newsPayload, setNewsPayload] = useState<NewsPayload | null>(() => loadCachedNews());
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastVisible, setToastVisible] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    stateRef.current = state;
     saveState(state);
   }, [state]);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
+  const showToast = useCallback((message: string) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToastMessage(message);
+    setToastVisible(true);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastVisible(false);
+      toastTimerRef.current = null;
+    }, TOAST_DURATION_MS);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -73,22 +102,36 @@ export function App() {
     setState((prev) => recordAnswer(prev, item, optionIndex));
   }, []);
 
-  const handleToggleBookmark = useCallback((id: string) => {
-    setState((prev) => toggleBookmark(prev, id));
-  }, []);
+  const handleToggleBookmark = useCallback(
+    (id: string) => {
+      const wasSaved = stateRef.current.bookmarks.includes(id);
+      setState((prev) => toggleBookmark(prev, id));
+      showToast(wasSaved ? 'Removed from Saved' : 'Saved');
+    },
+    [showToast],
+  );
 
-  const handleMarkFuzzy = useCallback((id: string) => {
-    setState((prev) => markFuzzy(prev, id));
-  }, []);
+  const handleMarkFuzzy = useCallback(
+    (id: string) => {
+      const wasInReview = Boolean(stateRef.current.fuzzy[id]);
+      setState((prev) => toggleFuzzy(prev, id));
+      showToast(wasInReview ? 'Removed from Review' : 'Added to Review');
+    },
+    [showToast],
+  );
 
   const handleAdvanceFuzzy = useCallback((id: string) => {
     setState((prev) => advanceFuzzy(prev, id));
   }, []);
 
-  const handleBoostTopic = useCallback((topic: TopicTag, id: string) => {
-    setState((prev) => boostTopic(prev, topic));
-    setBoostedCardIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
-  }, []);
+  const handleBoostTopic = useCallback(
+    (topic: TopicTag, id: string) => {
+      setState((prev) => boostTopic(prev, topic));
+      setBoostedCardIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      showToast(`Showing more ${topic}`);
+    },
+    [showToast],
+  );
 
   const handleCompleteSprint = useCallback((result: DailyResult) => {
     setState((prev) => recordDailySprint(prev, result));
@@ -109,10 +152,8 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <TopBar
-        theme={state.theme}
-        onToggleTheme={handleToggleTheme}
-      />
+      <TopBar theme={state.theme} onToggleTheme={handleToggleTheme} />
+      <InstallBanner />
 
       <main className="app-main">
         {activeTab === 'feed' && (
@@ -157,6 +198,7 @@ export function App() {
         )}
       </main>
 
+      <Toast message={toastMessage} visible={toastVisible} />
       <BottomNav activeTab={activeTab} fuzzyCount={fuzzyCount} onSelectTab={setActiveTab} />
     </div>
   );

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, Clock, X } from 'lucide-react';
 import type { DailyResult, FeedItem, StreakState } from '../types/content';
 import { formatDuration, getDailySprintDeck } from '../utils/dailySeed';
+import { hapticSoftError, hapticSuccess } from '../utils/haptics';
 import { submitDailyScore } from '../utils/leaderboardApi';
 import { getTodayKey } from '../utils/storage';
 import { LeaderboardPanel } from './LeaderboardPanel';
@@ -77,6 +78,8 @@ export function DailySprintView({
 
   const handleSelectOption = (optionIndex: number) => {
     if (isLocked || !currentItem) return;
+    if (optionIndex === currentItem.answerIndex) hapticSuccess();
+    else hapticSoftError();
     setSelectedOption(optionIndex);
     setAnswers((prev) => ({ ...prev, [currentItem.id]: optionIndex }));
   };
@@ -99,6 +102,7 @@ export function DailySprintView({
       else missedIds.push(item.id);
     }
 
+    hapticSuccess();
     const result: DailyResult = { date: todayKey, score, total, durationSec, missedIds };
     onCompleteSprint(result);
     setLastResult(result);

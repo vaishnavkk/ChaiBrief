@@ -1,4 +1,5 @@
 import { BookmarkCheck, Newspaper, Zap } from 'lucide-react';
+import { hapticTap } from '../utils/haptics';
 
 export type NavTab = 'feed' | 'daily' | 'revise';
 
@@ -17,6 +18,19 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps) {
   const activeIdx = TAB_INDEX[activeTab];
 
+  const handleTabPress = (tab: NavTab) => {
+    hapticTap();
+    if (tab === activeTab) {
+      const reducedMotion =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
+    onSelectTab(tab);
+  };
+
   return (
     <nav className="bottom-nav" aria-label="Primary navigation">
       <div
@@ -30,7 +44,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
       <button
         type="button"
         className={`nav-item${activeTab === 'feed' ? ' nav-item--active' : ''}`}
-        onClick={() => onSelectTab('feed')}
+        onClick={() => handleTabPress('feed')}
         aria-current={activeTab === 'feed' ? 'page' : undefined}
       >
         <span className="nav-icon-wrap">
@@ -42,7 +56,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
       <button
         type="button"
         className={`nav-item${activeTab === 'daily' ? ' nav-item--active' : ''}`}
-        onClick={() => onSelectTab('daily')}
+        onClick={() => handleTabPress('daily')}
         aria-current={activeTab === 'daily' ? 'page' : undefined}
       >
         <span className="nav-icon-wrap">
@@ -54,7 +68,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
       <button
         type="button"
         className={`nav-item${activeTab === 'revise' ? ' nav-item--active' : ''}`}
-        onClick={() => onSelectTab('revise')}
+        onClick={() => handleTabPress('revise')}
         aria-current={activeTab === 'revise' ? 'page' : undefined}
       >
         <span className="nav-icon-wrap">
