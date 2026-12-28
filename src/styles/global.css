@@ -2237,3 +2237,173 @@ input:focus-visible {
   color: #F3ECE1;
   border: 1px solid rgba(255, 244, 230, 0.18);
 }
+
+/* Figma Redesign: Bare Arena Top Spacing & Inline You Wordmark Header */
+.app-shell--bare {
+  padding-top: max(18px, env(safe-area-inset-top, 0px));
+}
+
+.top-bar-inline {
+  width: 100%;
+  max-width: var(--focus-max-width);
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top, 0px)) var(--space-4) 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 720px) {
+  .top-bar-inline {
+    padding: 24px var(--space-6) 8px;
+  }
+}
+
+/* Auto-Hiding Immersive Chrome (GPU-composited transform & opacity only) */
+.floating-filter-bar {
+  top: max(14px, env(safe-area-inset-top, 0px));
+  transform: translateY(0);
+  opacity: 1;
+  will-change: transform, opacity;
+  transition: transform var(--dur-spring) var(--ease-calm), opacity var(--dur-med) var(--ease-calm);
+}
+
+.floating-filter-bar--hidden {
+  transform: translateY(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-filter-bar--hidden .filter-bar-wrap {
+  pointer-events: none;
+}
+
+.bottom-nav-outer {
+  transform: translateY(0);
+  opacity: 1;
+  will-change: transform, opacity;
+  transition: transform var(--dur-spring) var(--ease-calm), opacity var(--dur-med) var(--ease-calm);
+}
+
+.bottom-nav-outer--hidden {
+  transform: translateY(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bottom-nav {
+  background: rgba(255, 253, 248, 0.56);
+  border-color: rgba(255, 255, 255, 0.66);
+  box-shadow: var(--glass-highlight), 0 18px 36px -12px rgba(68, 42, 22, 0.16), 0 4px 12px rgba(68, 42, 22, 0.06);
+}
+
+[data-theme="dark"] .bottom-nav {
+  background: rgba(42, 34, 28, 0.60);
+  border-color: rgba(255, 244, 230, 0.18);
+  box-shadow: var(--glass-highlight), 0 20px 44px -12px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Mobile Full-Bleed Editorial Snap Cards (matches Figma 375x812 redesign) */
+@media (max-width: 719px) {
+  .snap-page {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .feed-card--snap {
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    gap: 0;
+    background: var(--bg-page);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .feed-card--snap .card-media {
+    border-radius: 0;
+    border: none;
+    flex: 1 1 auto;
+    min-height: 168px;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  .feed-card--snap.feed-card--brief .card-media {
+    min-height: 240px;
+    max-height: 48dvh;
+  }
+
+  .feed-card--snap.feed-card--quiz .card-media {
+    height: auto;
+    min-height: 170px;
+    max-height: 44dvh;
+  }
+
+  .feed-card--snap .card-media-overlay {
+    top: auto;
+    bottom: 14px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .feed-card--snap .card-content-body {
+    flex: 0 0 auto;
+    padding: 18px 20px 10px;
+    gap: 11px;
+    max-height: 62dvh;
+  }
+
+  .feed-card--snap.feed-card--brief .card-title {
+    font-size: 1.44rem;
+    line-height: 1.22;
+  }
+
+  .feed-card--snap.feed-card--quiz .card-title {
+    font-size: 1.28rem;
+    line-height: 1.24;
+  }
+
+  .feed-card--snap .card-body {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+
+  .feed-card--snap .card-body--clamp {
+    font-size: 0.88rem;
+    line-height: 1.44;
+  }
+
+  .feed-card--snap .card-actions {
+    margin: 0 20px;
+    padding: 10px 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+  }
+
+  .feed-card--snap .card-meta-row {
+    padding: calc(64px + env(safe-area-inset-top, 0px)) 20px 0;
+  }
+}
+
+@media (min-width: 720px) {
+  .floating-filter-bar {
+    top: 22px;
+  }
+
+  .snap-page {
+    padding: 78px var(--space-6) 98px;
+  }
+
+  .feed-card--snap .card-media-overlay {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+}
+

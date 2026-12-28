@@ -48,6 +48,8 @@ interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
+  chromeHidden?: boolean;
+  onChromeHiddenChange?: (hidden: boolean) => void;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
@@ -59,6 +61,8 @@ export function FeedView({
   deck,
   state,
   boostedCardIds,
+  chromeHidden = false,
+  onChromeHiddenChange,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
@@ -68,10 +72,41 @@ export function FeedView({
   const [filter, setFilter] = useState<FilterOption>('All');
   const [initialWeights] = useState<Record<TopicTag, number>>(() => ({ ...state.topicWeights }));
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const lastScrollTopRef = useRef(0);
+  const chromeHiddenRef = useRef(chromeHidden);
+
+  useEffect(() => {
+    chromeHiddenRef.current = chromeHidden;
+  }, [chromeHidden]);
 
   useEffect(() => {
     scrollerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
-  }, [filter]);
+    lastScrollTopRef.current = 0;
+    onChromeHiddenChange?.(false);
+  }, [filter, onChromeHiddenChange]);
+
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (!el || !onChromeHiddenChange) return;
+    const top = el.scrollTop;
+    const delta = top - lastScrollTopRef.current;
+    lastScrollTopRef.current = top;
+
+    if (top <= 40) {
+      if (chromeHiddenRef.current) onChromeHiddenChange(false);
+    } else if (delta > 14 && !chromeHiddenRef.current) {
+      onChromeHiddenChange(true);
+    } else if (delta < -14 && chromeHiddenRef.current) {
+      onChromeHiddenChange(false);
+    }
+  };
+
+  const handleCanvasClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!onChromeHiddenChange) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, input, [role="tab"], [role="button"]')) return;
+    onChromeHiddenChange(!chromeHiddenRef.current);
+  };
 
   const items = useMemo(() => {
     if (filter !== 'All') {
@@ -82,11 +117,20 @@ export function FeedView({
 
   return (
     <section className="feed-snap-shell view-enter" aria-label="Study feed">
-      <div className="floating-filter-bar">
+      <div
+        className={`floating-filter-bar${chromeHidden ? ' floating-filter-bar--hidden' : ''}`}
+        aria-hidden={chromeHidden || undefined}
+      >
         <FilterBar selected={filter} onSelect={setFilter} />
       </div>
 
-      <div ref={scrollerRef} key={filter} className="feed-snap-scroller">
+      <div
+        ref={scrollerRef}
+        key={filter}
+        className="feed-snap-scroller"
+        onScroll={handleScroll}
+        onClick={handleCanvasClick}
+      >
         {items.map((item) => (
           <div key={item.id} className="snap-page">
             <FeedCard

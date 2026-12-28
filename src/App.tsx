@@ -35,7 +35,12 @@ export function App() {
   const [refreshingNews, setRefreshingNews] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastVisible, setToastVisible] = useState(false);
+  const [chromeHidden, setChromeHidden] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setChromeHidden(false);
+  }, [activeTab]);
 
   useEffect(() => {
     stateRef.current = state;
@@ -249,15 +254,15 @@ export function App() {
   );
 
   return (
-    <div className={`app-shell${activeTab === 'feed' ? ' app-shell--snap' : ''}`}>
-      <TopBar refreshing={refreshingNews} onRefresh={() => void handleRefreshNews()} />
-
+    <div className={`app-shell${activeTab === 'feed' ? ' app-shell--snap' : ''}${activeTab === 'arena' ? ' app-shell--bare' : ''}`}>
       {activeTab === 'feed' ? (
         <main className="app-main app-main--snap">
           <FeedView
             deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
+            chromeHidden={chromeHidden}
+            onChromeHiddenChange={setChromeHidden}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
@@ -267,6 +272,13 @@ export function App() {
         </main>
       ) : (
         <>
+          {activeTab === 'you' && (
+            <TopBar
+              variant="inline"
+              refreshing={refreshingNews}
+              onRefresh={() => void handleRefreshNews()}
+            />
+          )}
           <InstallBanner />
           <main className="app-main">
             {activeTab === 'arena' && (
@@ -309,7 +321,12 @@ export function App() {
       )}
 
       <Toast message={toastMessage} visible={toastVisible} />
-      <BottomNav activeTab={activeTab} fuzzyCount={fuzzyCount} onSelectTab={setActiveTab} />
+      <BottomNav
+        activeTab={activeTab}
+        fuzzyCount={fuzzyCount}
+        hidden={activeTab === 'feed' && chromeHidden}
+        onSelectTab={setActiveTab}
+      />
     </div>
   );
 }

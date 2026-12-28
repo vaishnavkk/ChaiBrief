@@ -12,10 +12,11 @@ const TAB_INDEX: Record<NavTab, number> = {
 interface BottomNavProps {
   activeTab: NavTab;
   fuzzyCount: number;
+  hidden?: boolean;
   onSelectTab: (tab: NavTab) => void;
 }
 
-export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps) {
+export function BottomNav({ activeTab, fuzzyCount, hidden = false, onSelectTab }: BottomNavProps) {
   const activeIdx = TAB_INDEX[activeTab];
 
   const handleTabPress = (tab: NavTab) => {
@@ -40,7 +41,7 @@ export function BottomNav({ activeTab, fuzzyCount, onSelectTab }: BottomNavProps
   };
 
   return (
-    <div className="bottom-nav-outer">
+    <div className={`bottom-nav-outer${hidden ? ' bottom-nav-outer--hidden' : ''}`} aria-hidden={hidden || undefined}>
       <nav className="bottom-nav" aria-label="Primary navigation">
         <div
           className="nav-indicator"
