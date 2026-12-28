@@ -1,6 +1,96 @@
 {
-  "updatedAt": "2026-12-27T06:22:57.313Z",
+  "updatedAt": "2026-12-28T07:17:56.037Z",
   "items": [
+    {
+      "id": "rss-75e588464a",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+      "body": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4a14/live/40acc630-01e5-11f2-b488-ff1f5519e1dd.jpg",
+      "date": "27 Dec",
+      "publishedAt": "2026-12-27T12:01:12.000Z"
+    },
+    {
+      "id": "rss-6f5134981b",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
+      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/3yo2y/article71840590.ece/alternates/LANDSCAPE_1200/6607_17_10_2024_20_0_22_5_17_10_SUPERMOONLUCKNOW_E.JPG",
+      "date": "24 Dec",
+      "publishedAt": "2026-12-24T03:43:50.000Z"
+    },
+    {
+      "id": "rss-e31578d29e",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Winter Session of Parliament Day 5 LIVE: Discussion on tribal issues underway in Lok Sabha",
+      "body": "Nitin Gadkari brings up National Highways Amendment Bill, Congress objects",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/parliament-winter-session-lok-sabha-rajya-sabha-live-updates-congress-bjp-tribal-rights-narendra-modi-rahul-gandhi/article71863791.ece",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T07:07:15.000Z"
+    },
+    {
+      "id": "rss-7183f0935d",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "body": "Donald Trump said the bill would damage the US relationship with China, but that he would still allow it to move forward without his signature.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/200f/live/e2ddc060-0241-11f2-8b00-e3013bf1b2ff.jpg",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T07:07:03.000Z"
+    },
+    {
+      "id": "rss-90dd2dff97",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "CPI(M) blames Keralam govt for TDB president’s death; Congress terms charges ‘political bankruptcy’",
+      "body": "CPI(M) leaders Kadakampally Surendran and V N Vasavan, both former Devaswom Ministers, allege that K. Jayakumar was under a lot of pressure from State govt which blamed him for the problems during Sabarimala pilgrimage…",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/kerala/cpim-blames-keralam-govt-for-tdb-presidents-death-congress-terms-charges-political-bankruptcy/article71864267.ece",
+      "imageUrl": "https://th-i.thgim.com/public/news/national/kerala/r5h49v/article71864279.ece/alternates/LANDSCAPE_1200/K%20Jayakumar%20IAS.jpg",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T07:05:01.000Z"
+    },
+    {
+      "id": "rss-5103461cfc",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "PM Modi interacts with Bal Puraskar winners, urges them to learn about Sahibzadas' sacrifice",
+      "body": "Addressing the children, PM Modi stressed the importance of commemorating 'Veer Bal Diwas' on December 26",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/pm-modi-interacts-with-bal-puraskar-winners-urges-them-to-learn-about-sahibzadas-sacrifice/article71864218.ece",
+      "imageUrl": "https://th-i.thgim.com/public/news/national/1zzmn2/article71864262.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-28%20122136.png",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T06:58:34.000Z"
+    },
+    {
+      "id": "rss-014e44235d",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "Sheikh Hasina enters Petrapole land port, attempting to cross into Bangladesh two years after fleeing to India",
+      "body": "The former Prime Minister said she would return to Bangladesh whatever punishment awaited her",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/sheikh-hasina-returns-to-bangladesh-border-petrapole-december-28-2026/article71864186.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/etrjmn/article71864200.ece/alternates/LANDSCAPE_1200/2026-12-28T061305Z_2122109963_RC2TGPA7AZTQ_RTRMADP_3_BANGLADESH-POLITICS-HASINA.JPG",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T06:57:40.000Z"
+    },
     {
       "id": "rss-8b493aae1e",
       "kind": "brief",
@@ -26,19 +116,6 @@
       "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5af8/live/7bf06a30-010e-11f2-854d-b36a61839c45.jpg",
       "date": "26 Dec",
       "publishedAt": "2026-12-26T05:10:00.000Z"
-    },
-    {
-      "id": "rss-6f5134981b",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
-      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
-      "imageUrl": "https://th-i.thgim.com/public/incoming/3yo2y/article71840590.ece/alternates/LANDSCAPE_1200/6607_17_10_2024_20_0_22_5_17_10_SUPERMOONLUCKNOW_E.JPG",
-      "date": "24 Dec",
-      "publishedAt": "2026-12-24T03:43:50.000Z"
     },
     {
       "id": "rss-e2cfa73211",
