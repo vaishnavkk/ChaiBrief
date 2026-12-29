@@ -324,7 +324,6 @@ export function App() {
       <BottomNav
         activeTab={activeTab}
         fuzzyCount={fuzzyCount}
-        hidden={activeTab === 'feed' && chromeHidden}
         onSelectTab={setActiveTab}
       />
     </div>

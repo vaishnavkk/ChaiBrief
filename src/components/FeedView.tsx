@@ -74,18 +74,25 @@ export function FeedView({
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const lastScrollTopRef = useRef(0);
   const chromeHiddenRef = useRef(chromeHidden);
+  const scrollReadyRef = useRef(false);
 
   useEffect(() => {
     chromeHiddenRef.current = chromeHidden;
   }, [chromeHidden]);
 
   useEffect(() => {
-    scrollerRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+    scrollReadyRef.current = false;
+    if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
     lastScrollTopRef.current = 0;
     onChromeHiddenChange?.(false);
+    const id = window.setTimeout(() => {
+      scrollReadyRef.current = true;
+    }, 220);
+    return () => window.clearTimeout(id);
   }, [filter, onChromeHiddenChange]);
 
   const handleScroll = () => {
+    if (!scrollReadyRef.current) return;
     const el = scrollerRef.current;
     if (!el || !onChromeHiddenChange) return;
     const top = el.scrollTop;

@@ -2293,13 +2293,13 @@ input:focus-visible {
 }
 
 .bottom-nav {
-  background: rgba(255, 253, 248, 0.56);
-  border-color: rgba(255, 255, 255, 0.66);
+  background: rgba(255, 253, 248, 0.82);
+  border-color: rgba(255, 255, 255, 0.72);
   box-shadow: var(--glass-highlight), 0 18px 36px -12px rgba(68, 42, 22, 0.16), 0 4px 12px rgba(68, 42, 22, 0.06);
 }
 
 [data-theme="dark"] .bottom-nav {
-  background: rgba(42, 34, 28, 0.60);
+  background: rgba(42, 34, 28, 0.84);
   border-color: rgba(255, 244, 230, 0.18);
   box-shadow: var(--glass-highlight), 0 20px 44px -12px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.28);
 }
@@ -2327,7 +2327,7 @@ input:focus-visible {
   }
 
   .feed-card--snap .card-media {
-    border-radius: 0;
+    border-radius: 0 0 28px 28px;
     border: none;
     flex: 1 1 auto;
     min-height: 168px;
@@ -2336,28 +2336,28 @@ input:focus-visible {
   }
 
   .feed-card--snap.feed-card--brief .card-media {
-    min-height: 240px;
-    max-height: 48dvh;
+    min-height: 200px;
+    max-height: 36dvh;
   }
 
   .feed-card--snap.feed-card--quiz .card-media {
     height: auto;
-    min-height: 170px;
-    max-height: 44dvh;
+    min-height: 168px;
+    max-height: 39dvh;
   }
 
   .feed-card--snap .card-media-overlay {
     top: auto;
-    bottom: 14px;
-    left: 16px;
-    right: 16px;
+    bottom: 19px;
+    left: 20px;
+    right: 20px;
   }
 
   .feed-card--snap .card-content-body {
     flex: 0 0 auto;
     padding: 18px 20px 10px;
-    gap: 11px;
-    max-height: 62dvh;
+    gap: 12px;
+    max-height: 64dvh;
   }
 
   .feed-card--snap.feed-card--brief .card-title {
@@ -2372,7 +2372,7 @@ input:focus-visible {
 
   .feed-card--snap .card-body {
     font-size: 0.94rem;
-    line-height: 1.5;
+    line-height: 1.52;
   }
 
   .feed-card--snap .card-body--clamp {
@@ -2382,7 +2382,7 @@ input:focus-visible {
 
   .feed-card--snap .card-actions {
     margin: 0 20px;
-    padding: 10px 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 22px);
+    padding: 10px 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 30px);
   }
 
   .feed-card--snap .card-meta-row {
