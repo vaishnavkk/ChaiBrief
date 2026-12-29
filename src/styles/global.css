@@ -2329,21 +2329,21 @@ input:focus-visible {
   .feed-card--snap .card-media {
     border-radius: 0 0 28px 28px;
     border: none;
-    flex: 1 1 auto;
+    flex: 1 1 0%;
     min-height: 168px;
     max-height: none;
     aspect-ratio: auto;
   }
 
   .feed-card--snap.feed-card--brief .card-media {
-    min-height: 200px;
-    max-height: 36dvh;
+    min-height: 210px;
+    max-height: 52dvh;
   }
 
   .feed-card--snap.feed-card--quiz .card-media {
     height: auto;
-    min-height: 168px;
-    max-height: 39dvh;
+    min-height: 140px;
+    max-height: 44dvh;
   }
 
   .feed-card--snap .card-media-overlay {
@@ -2355,14 +2355,21 @@ input:focus-visible {
 
   .feed-card--snap .card-content-body {
     flex: 0 0 auto;
-    padding: 18px 20px 10px;
-    gap: 12px;
-    max-height: 64dvh;
+    padding: 20px 20px 12px;
+    gap: 13px;
+    max-height: 66dvh;
+  }
+
+  .feed-card--snap.feed-card--brief .card-content-body {
+    flex: 0 0 auto;
+    padding: 22px 20px 14px;
+    gap: 14px;
+    max-height: 62dvh;
   }
 
   .feed-card--snap.feed-card--brief .card-title {
-    font-size: 1.44rem;
-    line-height: 1.22;
+    font-size: 1.54rem;
+    line-height: 1.2;
   }
 
   .feed-card--snap.feed-card--quiz .card-title {
@@ -2371,18 +2378,25 @@ input:focus-visible {
   }
 
   .feed-card--snap .card-body {
-    font-size: 0.94rem;
-    line-height: 1.52;
+    font-size: 1rem;
+    line-height: 1.58;
   }
 
   .feed-card--snap .card-body--clamp {
-    font-size: 0.88rem;
-    line-height: 1.44;
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: 0.9rem;
+    line-height: 1.46;
+  }
+
+  .feed-card--snap.feed-card--brief .card-source-row {
+    padding-top: 4px;
   }
 
   .feed-card--snap .card-actions {
-    margin: 0 20px;
-    padding: 10px 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 30px);
+    margin: auto 20px 0;
+    padding: 10px 0 calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 28px);
   }
 
   .feed-card--snap .card-meta-row {
@@ -2399,11 +2413,27 @@ input:focus-visible {
     padding: 78px var(--space-6) 98px;
   }
 
+  .feed-card--snap {
+    max-width: 560px;
+    height: 100%;
+  }
+
+  .feed-card--snap .card-media--hero {
+    flex: 1 1 auto;
+    max-height: 46dvh;
+  }
+
   .feed-card--snap .card-media-overlay {
     top: auto;
     bottom: 12px;
     left: 12px;
     right: 12px;
+  }
+
+  .feed-card--snap .card-body--clamp {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 }
 
