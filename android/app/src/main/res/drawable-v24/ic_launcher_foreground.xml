@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="97"
+        android:translateY="97">
+        <!-- Cup body -->
+        <path
+            android:fillColor="#FFFDF8"
+            android:pathData="M148,212h176v96c0,48.6 -39.4,88 -88,88s-88,-39.4 -88,-88v-96z" />
+        <!-- Cup handle -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFDF8"
+            android:strokeWidth="30"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M324,236h26c28.7,0 52,23.3 52,52s-23.3,52 -52,52h-26" />
+        <!-- Bookmark cutout -->
+        <path
+            android:fillColor="#B4532A"
+            android:pathData="M212,212v84l24,-18 24,18v-84z" />
+        <!-- Saucer -->
+        <path
+            android:fillColor="#FFFDF8"
+            android:pathData="M144,408h188a12,12 0,0 1,0 24h-188a12,12 0,0 1,0 -24z" />
+        <!-- Steam lines -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFDF8"
+            android:strokeWidth="24"
+            android:strokeLineCap="round"
+            android:pathData="M196,154c0,-18 14,-24 14,-40" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFDF8"
+            android:strokeWidth="24"
+            android:strokeLineCap="round"
+            android:pathData="M256,154c0,-18 14,-24 14,-40" />
+    </group>
+</vector>
