@@ -1,6 +1,109 @@
 {
-  "updatedAt": "2026-12-28T07:17:56.037Z",
+  "updatedAt": "2026-12-29T07:36:35.580Z",
   "items": [
+    {
+      "id": "rss-14c808c293",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Putin admits Russian cruise missile entered Finnish airspace",
+      "body": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2999/live/2ef568d0-02e8-11f2-b462-6bbda1ac84cb.jpg",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T20:03:17.000Z"
+    },
+    {
+      "id": "rss-9565e93ebf",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Gaganyaan mission: ISRO conducts environ tests for Orbital Module",
+      "body": "These tests confirm the integrated functioning of all systems under the various environmental conditions encountered during the launch and on-orbit phases",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/gaganyaan-mission-isro-conducts-environ-tests-for-orbital-module/article71865354.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/a0bqrt/article71865395.ece/alternates/LANDSCAPE_1200/PTI12_16_2026_000245B.jpg",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T13:46:55.000Z"
+    },
+    {
+      "id": "rss-6525d1dc4f",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "SpaceX’s Starmind exposes hidden costs of renting orbital resilience",
+      "body": "Proliferation of commercial satellite networks offers greater resilience against physical attacks but creates new vulnerabilities through dependence on privately controlled infra; the Ukraine experience highlights the…",
+      "source": "The Hindu Science",
+      "sourceUrl": "https://www.thehindu.com/sci-tech/science/news-analysis-spacexs-starmind-exposes-hidden-costs-of-renting-orbital-resilience/article71831600.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/dt8xch/article71832586.ece/alternates/LANDSCAPE_1200/AFP_D8NT663.jpg",
+      "date": "28 Dec",
+      "publishedAt": "2026-12-28T15:00:16.000Z"
+    },
+    {
+      "id": "rss-e9c68f6a5c",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "K. Jayakumar, former Keralam Chief Secretary and TDB president, cremated with full State honours",
+      "body": "A large number of people from different walks of life, Ministers, political leaders, religious and social leaders, writers, cultural personalities and members of the public, gathered at Jayakumar’s residence and at…",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/kerala/k-jayakumar-former-keralam-chief-secretary-and-tdb-president-cremated-with-full-state-honours/article71867836.ece",
+      "imageUrl": "https://th-i.thgim.com/public/news/national/kerala/5gw46z/article71867847.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-29%20at%2012.24.58.jpeg",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T07:24:16.000Z"
+    },
+    {
+      "id": "rss-810784ca6c",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Disaster preparedness measures led to sharp decline in deaths: Nityanand Rai",
+      "body": "Deaths due to cyclones had dropped by 98%, while fatalities from heatwaves had declined from 2,040 in 2015 to 20 in 2025, Minister Nityanand Rai informed Parliament",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/disaster-preparedness-measures-led-to-sharp-decline-in-deaths-nityanand-rai/article71867735.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/4uzyen/article71867833.ece/alternates/LANDSCAPE_1200/PTI12_29_2026_000080B.jpg",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T07:23:54.000Z"
+    },
+    {
+      "id": "rss-6f0c9afead",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "Winter Session of Parliament Day 6 LIVE updates: Prior notice required under rules before making allegations against any Minister, says Om Birla",
+      "body": "The number of deaths caused by disasters has declined significantly due to improved forecasting, early warning systems and quicker deployment of response teams, Minister of State for Home Nityanand Rai",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/parliament-winter-session-2026-lok-sabha-rajya-sabha-bjp-congress-debate-live-updates-december-29-2026/article71867365.ece",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T07:13:28.000Z"
+    },
+    {
+      "id": "rss-84eea35491",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "SSC",
+      "title": "What is the points-based system for road violations proposed by Nitin Gadkari? | Explained",
+      "body": "Why the point based system and graded penalties? What are the fines proposed? What are some of the other key proposals of the Bill?",
+      "source": "The Hindu",
+      "sourceUrl": "https://www.thehindu.com/news/national/what-is-the-points-based-system-for-road-violations-proposed-by-nitin-gadkari-explained/article71867670.ece",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/mnk85n/article71867682.ece/alternates/LANDSCAPE_1200/Centre-moves-a-GT9H09BND.4.jpg.jpg",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T07:10:22.000Z"
+    },
+    {
+      "id": "rss-32a2dba22f",
+      "kind": "brief",
+      "topic": "Defence",
+      "exam": "AFCAT",
+      "title": "Why has the US struck Cuba and what do we know so far?",
+      "body": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+      "source": "BBC World",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/de1f/live/50b622b0-02d5-11f2-abcf-c1c05d62fe1b.jpg",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T05:18:53.000Z"
+    },
     {
       "id": "rss-75e588464a",
       "kind": "brief",
@@ -13,19 +116,6 @@
       "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4a14/live/40acc630-01e5-11f2-b488-ff1f5519e1dd.jpg",
       "date": "27 Dec",
       "publishedAt": "2026-12-27T12:01:12.000Z"
-    },
-    {
-      "id": "rss-6f5134981b",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Christmas eve ‘supermoon’ 2026: Best IST times to watch",
-      "body": "A ‘supermoon’ occurs when a full moon coincides with the satellite’s closest point to Earth in its 27-day orbit around the planet",
-      "source": "The Hindu Science",
-      "sourceUrl": "https://www.thehindu.com/sci-tech/science/supermoon-december-24-2026-time-in-ist/article71840485.ece",
-      "imageUrl": "https://th-i.thgim.com/public/incoming/3yo2y/article71840590.ece/alternates/LANDSCAPE_1200/6607_17_10_2024_20_0_22_5_17_10_SUPERMOONLUCKNOW_E.JPG",
-      "date": "24 Dec",
-      "publishedAt": "2026-12-24T03:43:50.000Z"
     },
     {
       "id": "rss-e31578d29e",
@@ -403,17 +493,6 @@
       "source": "The Hindu Economy",
       "sourceUrl": "https://www.thehindu.com/business/Economy/lok-sabha-passes-gst-law-amendments-to-scrap-arrest-powers-of-tax-officers-raise-prosecution-threshold/article71852529.ece",
       "date": "24 Dec"
-    },
-    {
-      "id": "rss-80f9d4e4fd",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
-      "body": "At least 11 people were reported injured, and water supply cut to the entire eastern part of Ukraine's capital.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "date": "26 Dec"
     }
   ]
 }
