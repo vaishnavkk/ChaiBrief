@@ -9,7 +9,7 @@ import { YouView } from './components/YouView';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
 import { recordSignal, resetTasteProfile } from './utils/aiEngine';
-import { hapticTap, setHapticsEnabled } from './utils/haptics';
+import { setHapticsEnabled } from './utils/haptics';
 import { fetchLatestNews, loadCachedNews, type NewsPayload } from './utils/newsLoader';
 import {
   advanceFuzzy,
@@ -155,16 +155,6 @@ export function App() {
     setState((prev) => ({
       ...prev,
       showImages: !prev.showImages,
-    }));
-  }, []);
-
-  const handleToggleHaptics = useCallback(() => {
-    const next = !stateRef.current.hapticsEnabled;
-    setHapticsEnabled(next);
-    if (next) hapticTap();
-    setState((prev) => ({
-      ...prev,
-      hapticsEnabled: next,
     }));
   }, []);
 
@@ -323,6 +313,7 @@ export function App() {
             state={state}
             boostedCardIds={boostedCardIds}
             tasteRevision={tasteRevision}
+            newsUpdatedAt={newsPayload?.updatedAt}
             chromeHidden={chromeHidden}
             onChromeHiddenChange={setChromeHidden}
             onPullRefresh={handleRefreshNews}
@@ -377,9 +368,7 @@ export function App() {
                 onReadSource={handleReadSource}
                 onToggleTheme={handleToggleTheme}
                 onToggleImages={handleToggleImages}
-                onToggleHaptics={handleToggleHaptics}
                 onSetNickname={handleSetNickname}
-                onRefreshNews={handleRefreshNews}
                 onResetTaste={handleResetTaste}
                 onResetProgress={handleResetProgress}
               />

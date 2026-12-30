@@ -35,9 +35,15 @@ export function getFallbackCardImage(item: FeedItem): string {
   return topicNewsImg;
 }
 
+function upgradeThumbnailUrl(url: string): string {
+  return url
+    .replace(/\/ace\/standard\/240\//i, '/ace/standard/800/')
+    .replace(/\/news\/240\//i, '/news/800/');
+}
+
 export function getCardImage(item: FeedItem): string {
   if (item.imageUrl && /^https?:\/\//i.test(item.imageUrl)) {
-    return item.imageUrl;
+    return upgradeThumbnailUrl(item.imageUrl);
   }
   return getFallbackCardImage(item);
 }

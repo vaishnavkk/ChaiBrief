@@ -73,15 +73,15 @@ jobs:
           Android APK build of ChaiBrief (${TAG}).
 
           ### Included
-          - True edge-to-edge full-screen layout with compact sharp banners (`155px` / `14px` radius), richer summaries, and warm takeaway highlights
-          - Smooth horizontal `mask-image` edge fade on the FilterBar (`All`, `News`, `Defence`, `Static GK`, `Reasoning`, `English`)
-          - Pull-to-refresh with Liquid Glass spinner pill and strict fresh-first news sorting
-          - On-device behavioral AI recommendation engine (`src/utils/aiEngine.ts`) with dwell-time/fast-skip tracking, 80/20 Explore–Exploit ranking, memory decay, and `You → Settings → Feed Taste`
-          - Decluttered Arena (`Today's Sprint` + compact active card clearance) and `You → Settings` with frosted high-contrast BottomNav dock
-          - Terracotta cup-and-bookmark adaptive launcher icon and splash screen
+          - Inshorts-style front Feed card: edge-to-edge full-bleed hero image, overlapping warm rounded card sheet, bigger 60-word summaries, crisp byline, Key Takeaway strip, and full-width Read full story bar
+          - Expanded text-only reader mode: turning **Card images** off scales up headline, summary, and takeaway to fill the whole page
+          - Live **Trending** news feed: added Livemint, NDTV Top, The Hindu World, and BBC India feeds with multi-source trending detection, 4-hour auto-sync, live GitHub Raw updates inside the Android APK, and a `Trending` filter pill with one-tap refresh
+          - Decluttered **You → Settings**: removed `Haptics` toggle and `Refresh` row, keeping `Theme`, `Card images`, `Nickname`, `Feed Taste`, and `Reset`
+          - Fresh leaderboard start: filtered out pre-v1.2 entries and added `supabase/reset-leaderboard.sql` to truncate `daily_scores`
+          - On-device behavioral AI recommendation engine (`src/utils/aiEngine.ts`) with dwell/fast-skip tracking & 80/20 Explore–Exploit ranking
 
           ### Install on Android
-          Download **${APK}** below on your Android phone and open it to install or upgrade cleanly over v1.0 (allow installs from your browser/Files app if prompted).
+          Download **${APK}** below on your Android phone and open it to install or upgrade cleanly over v1.1 (allow installs from your browser/Files app if prompted).
 
           Note: Debug-signed APK (\`minSdk 24\`, \`targetSdk 36\`).
           EOF

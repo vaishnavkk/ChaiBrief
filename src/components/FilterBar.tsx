@@ -1,9 +1,17 @@
 import type { TopicTag } from '../types/content';
 import { hapticTap } from '../utils/haptics';
 
-export type FilterOption = 'All' | TopicTag;
+export type FilterOption = 'All' | 'Trending' | TopicTag;
 
-const FILTER_OPTIONS: FilterOption[] = ['All', 'News', 'Defence', 'Static GK', 'Reasoning', 'English'];
+const FILTER_OPTIONS: FilterOption[] = [
+  'All',
+  'Trending',
+  'News',
+  'Defence',
+  'Static GK',
+  'Reasoning',
+  'English',
+];
 
 interface FilterBarProps {
   selected: FilterOption;

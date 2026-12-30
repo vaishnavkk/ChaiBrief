@@ -17,6 +17,7 @@ export interface FeedItem {
   imageUrl?: string;
   date: string;
   publishedAt?: string;
+  trending?: boolean;
   question?: string;
   options?: [string, string, string, string];
   answerIndex?: number;

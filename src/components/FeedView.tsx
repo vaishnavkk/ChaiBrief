@@ -3,6 +3,7 @@ import { RefreshCw } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
 import { rankFeedWithAI, recordSignal } from '../utils/aiEngine';
 import { hapticTap } from '../utils/haptics';
+import { formatUpdatedAgo } from '../utils/time';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
 
@@ -24,6 +25,7 @@ interface FeedViewProps {
   state: UserState;
   boostedCardIds: string[];
   tasteRevision?: number;
+  newsUpdatedAt?: string;
   chromeHidden?: boolean;
   onChromeHiddenChange?: (hidden: boolean) => void;
   onPullRefresh?: () => Promise<void>;
@@ -41,6 +43,7 @@ export function FeedView({
   state,
   boostedCardIds,
   tasteRevision = 0,
+  newsUpdatedAt,
   chromeHidden = false,
   onChromeHiddenChange,
   onPullRefresh,
@@ -168,9 +171,12 @@ export function FeedView({
     const currentItem = currentList[currentIdx];
 
     if (!currentItem || lastScrollTopRef.current <= 20) {
-      const next = rankFeedWithAI(deck, sessionSeenIdsRef.current, filterRef.current);
+      const next = rankFeedWithAI(deck, [], filterRef.current);
       orderedItemsRef.current = next;
       activeIndexRef.current = 0;
+      activeCardRef.current = next[0]
+        ? { id: next[0].id, item: next[0], enterAt: performance.now(), interacted: false }
+        : null;
       setOrderedItems(next);
       return;
     }
@@ -334,6 +340,7 @@ export function FeedView({
   const showPtrPill = isRefreshing || pullDistance > 16;
   const ptrOpacity = isRefreshing ? 1 : Math.min(1, Math.max(0, (pullDistance - 16) / 36));
   const ptrTranslateY = isRefreshing ? 12 : Math.min(20, Math.round(pullDistance * 0.25) - 6);
+  const updatedLabel = formatUpdatedAgo(newsUpdatedAt);
 
   return (
     <section className="feed-snap-shell view-enter" aria-label="Study feed">
@@ -343,6 +350,27 @@ export function FeedView({
       >
         <FilterBar selected={filter} onSelect={setFilter} />
       </div>
+
+      {!showPtrPill && filter === 'Trending' && onPullRefresh && updatedLabel && (
+        <div className="feed-live-wrap">
+          <button
+            type="button"
+            className="feed-live-pill"
+            onClick={() => {
+              if (isRefreshing) return;
+              hapticTap();
+              setIsRefreshing(true);
+              void onPullRefresh().finally(() => {
+                rerankUpcoming();
+                window.setTimeout(() => setIsRefreshing(false), 320);
+              });
+            }}
+          >
+            <RefreshCw size={12} strokeWidth={2.2} className={isRefreshing ? 'spin-icon' : undefined} aria-hidden="true" />
+            <span>{updatedLabel} · Refresh</span>
+          </button>
+        </div>
+      )}
 
       {showPtrPill && (
         <div
@@ -359,10 +387,10 @@ export function FeedView({
             />
             <span>
               {isRefreshing
-                ? 'Refreshing brief...'
+                ? 'Fetching latest...'
                 : pullDistance > PTR_THRESHOLD_PX
                   ? 'Release to refresh'
-                  : 'Pull to refresh'}
+                  : updatedLabel || 'Pull to refresh'}
             </span>
           </div>
         </div>

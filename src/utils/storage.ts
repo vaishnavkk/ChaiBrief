@@ -87,6 +87,17 @@ export function loadState(): UserState {
         ? parsed.playerId.trim()
         : fallback.playerId;
 
+    const boardResetFlag = 'chaibrief_board_reset_v2';
+    let needsBoardReset = false;
+    try {
+      if (!window.localStorage.getItem(boardResetFlag)) {
+        needsBoardReset = true;
+        window.localStorage.setItem(boardResetFlag, '1');
+      }
+    } catch {
+      // Ignore storage access errors.
+    }
+
     return {
       theme: parsed.theme === 'dark' ? 'dark' : 'light',
       showImages: typeof parsed.showImages === 'boolean' ? parsed.showImages : true,
@@ -101,16 +112,19 @@ export function loadState(): UserState {
       },
       readTodayIds: isSameDay && Array.isArray(parsed.readTodayIds) ? parsed.readTodayIds : [],
       lastReadDate: today,
-      dailyHistory:
-        parsed.dailyHistory && typeof parsed.dailyHistory === 'object'
+      dailyHistory: needsBoardReset
+        ? {}
+        : parsed.dailyHistory && typeof parsed.dailyHistory === 'object'
           ? (parsed.dailyHistory as Record<string, DailyResult>)
           : {},
-      streak: normalizeStreak(parsed.streak),
+      streak: needsBoardReset ? { current: 0, best: 0, lastCompletedDate: null } : normalizeStreak(parsed.streak),
       playerId,
       nickname: normalizeNickname(parsed.nickname),
-      submittedDates: Array.isArray(parsed.submittedDates)
-        ? parsed.submittedDates.filter((d) => typeof d === 'string')
-        : [],
+      submittedDates: needsBoardReset
+        ? []
+        : Array.isArray(parsed.submittedDates)
+          ? parsed.submittedDates.filter((d) => typeof d === 'string')
+          : [],
     };
   } catch {
     return fallback;

@@ -1,8 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Bookmark, Check, ExternalLink, RotateCcw, Share2, ThumbsUp, X } from 'lucide-react';
+import {
+  Bookmark,
+  Check,
+  ExternalLink,
+  RotateCcw,
+  Share2,
+  ThumbsUp,
+  TrendingUp,
+  X,
+} from 'lucide-react';
 import type { FeedItem, TopicTag } from '../types/content';
 import { getCardImage, getFallbackCardImage } from '../utils/cardImage';
 import { hapticSoftError, hapticSuccess, hapticTap } from '../utils/haptics';
+import { formatRelativeTime } from '../utils/time';
 
 const OPTION_KEYS = ['A', 'B', 'C', 'D'] as const;
 
@@ -41,87 +51,115 @@ export function FeedCard({
   const hasQuiz = Array.isArray(item.options) && item.options.length === 4 && Boolean(item.question);
   const isSnap = variant === 'snap';
   const [imgSrc, setImgSrc] = useState(() => getCardImage(item));
+  const [imgFailed, setImgFailed] = useState(false);
+  const timeLabel = formatRelativeTime(item.publishedAt, item.date);
 
   useEffect(() => {
     setImgSrc(getCardImage(item));
+    setImgFailed(false);
   }, [item]);
 
   return (
     <article
-      className={`feed-card${isSnap ? ' feed-card--snap' : ''}${hasQuiz ? ' feed-card--quiz' : ' feed-card--brief'}`}
+      className={[
+        'feed-card',
+        isSnap ? 'feed-card--snap' : '',
+        hasQuiz ? 'feed-card--quiz' : 'feed-card--brief',
+        !showImages ? 'feed-card--text-only' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       aria-labelledby={`card-title-${item.id}`}
     >
       {showImages ? (
-        <div className={`card-media${hasQuiz ? ' card-media--quiz' : ' card-media--hero'}`}>
-          <img
-            src={imgSrc}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            referrerPolicy={/^https?:\/\//i.test(imgSrc) ? 'no-referrer' : undefined}
-            className="card-media-img"
-            onError={() => {
-              const fallback = getFallbackCardImage(item);
-              if (imgSrc !== fallback) setImgSrc(fallback);
-            }}
-          />
+        <div className={`card-media${hasQuiz ? ' card-media--quiz' : ' card-media--hero'}${imgFailed ? ' card-media--fallback' : ''}`}>
+          {!imgFailed && (
+            <img
+              src={imgSrc}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              referrerPolicy={/^https?:\/\//i.test(imgSrc) ? 'no-referrer' : undefined}
+              className="card-media-img"
+              onError={() => {
+                const fallback = getFallbackCardImage(item);
+                if (imgSrc !== fallback) setImgSrc(fallback);
+                else setImgFailed(true);
+              }}
+            />
+          )}
+          <div className="card-media-scrim" aria-hidden="true" />
           <div className="card-media-overlay">
-            <span className="pill-tag pill-tag--glass">{item.topic}</span>
-            <span className="card-date card-date--glass">{item.date}</span>
+            <div className="card-badges">
+              <span className="pill-tag pill-tag--glass">{item.topic}</span>
+              {item.trending && (
+                <span className="pill-tag pill-tag--trending">
+                  <TrendingUp size={11} strokeWidth={2.4} aria-hidden="true" />
+                  <span>Trending</span>
+                </span>
+              )}
+            </div>
+            <span className="card-date card-date--glass tabular-nums">{timeLabel}</span>
           </div>
         </div>
       ) : (
         <div className="card-meta-row">
           <div className="card-badges">
             <span className="pill-tag pill-tag--topic">{item.topic}</span>
+            {item.trending && (
+              <span className="pill-tag pill-tag--trending-solid">
+                <TrendingUp size={11} strokeWidth={2.4} aria-hidden="true" />
+                <span>Trending</span>
+              </span>
+            )}
           </div>
-          <span className="card-date">{item.date}</span>
+          <span className="card-date tabular-nums">{timeLabel}</span>
         </div>
       )}
 
-      <div className="card-content-body">
+      <div className={`card-content-body${isSnap && showImages && !hasQuiz ? ' card-sheet' : ''}`}>
         <h2 id={`card-title-${item.id}`} className="card-title">
           {item.title}
         </h2>
 
         <p className={`card-body${isSnap && hasQuiz ? ' card-body--clamp' : ''}`}>{item.body}</p>
 
-        {!hasQuiz && item.takeaway && (
-          <p className="card-takeaway">{item.takeaway}</p>
+        {!hasQuiz && (item.source || item.publishedAt) && (
+          <p className="card-byline tabular-nums">
+            {item.source ? `short by ${item.source}` : 'ChaiBrief'}
+            {timeLabel ? ` · ${timeLabel}` : ''}
+          </p>
         )}
 
-        {(item.source || item.sourceUrl || (item.kind === 'brief' && onShareBrief)) && (
-          <div className="card-source-row">
-            {item.source ? <p className="card-source">{item.source}</p> : <span />}
-            <div className="card-source-actions">
-              {item.kind === 'brief' && onShareBrief && (
-                <button
-                  type="button"
-                  className="source-share-btn"
-                  onClick={() => {
-                    hapticTap();
-                    onShareBrief(item);
-                  }}
-                  aria-label={`Share ${item.title}`}
-                >
-                  <Share2 size={12} strokeWidth={2} aria-hidden="true" />
-                  <span>Share</span>
-                </button>
-              )}
-              {item.sourceUrl && (
-                <a
-                  className="source-link"
-                  href={item.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => onReadSource?.(item)}
-                >
-                  <span>Read</span>
-                  <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />
-                </a>
-              )}
-            </div>
+        {!hasQuiz && item.takeaway && (
+          <div className="card-takeaway-wrap">
+            <p className="card-takeaway">{item.takeaway}</p>
+            {item.sourceUrl && (
+              <a
+                className="card-read-bar"
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => onReadSource?.(item)}
+              >
+                <span>Read full story at {item.source || 'source'}</span>
+                <ExternalLink size={13} strokeWidth={2.2} aria-hidden="true" />
+              </a>
+            )}
           </div>
+        )}
+
+        {!hasQuiz && !item.takeaway && item.sourceUrl && (
+          <a
+            className="card-read-bar"
+            href={item.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onReadSource?.(item)}
+          >
+            <span>Read full story at {item.source || 'source'}</span>
+            <ExternalLink size={13} strokeWidth={2.2} aria-hidden="true" />
+          </a>
         )}
 
         {hasQuiz && item.options && (
@@ -209,8 +247,23 @@ export function FeedCard({
           aria-pressed={isFuzzy}
         >
           <RotateCcw size={15} strokeWidth={2} />
-          <span>{isFuzzy ? 'In Review' : 'Review'}</span>
+          <span>{isFuzzy ? 'Reviewing' : 'Review'}</span>
         </button>
+
+        {!hasQuiz && onShareBrief && (
+          <button
+            type="button"
+            className="action-btn"
+            onClick={() => {
+              hapticTap();
+              onShareBrief(item);
+            }}
+            aria-label={`Share ${item.title}`}
+          >
+            <Share2 size={15} strokeWidth={2} />
+            <span>Share</span>
+          </button>
+        )}
 
         <button
           type="button"
@@ -222,7 +275,7 @@ export function FeedCard({
           aria-pressed={isBoosted}
         >
           <ThumbsUp size={15} strokeWidth={2} fill={isBoosted ? 'currentColor' : 'none'} />
-          <span>More like this</span>
+          <span>{hasQuiz ? 'More like this' : 'More'}</span>
         </button>
       </div>
     </article>

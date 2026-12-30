@@ -4,6 +4,7 @@ const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL?.trim() || '')
   .replace(/\/+$/, '');
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || '';
 const REQUEST_TIMEOUT_MS = 8000;
+const LEADERBOARD_RESET_AFTER = '2026-12-30T18:20:00Z';
 
 export function isLeaderboardConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_KEY);
@@ -169,6 +170,7 @@ export async function fetchTodayLeaderboard(
     const url =
       `${SUPABASE_URL}/rest/v1/daily_scores` +
       `?date_key=eq.${encodeURIComponent(dateKey)}` +
+      `&created_at=gte.${encodeURIComponent(LEADERBOARD_RESET_AFTER)}` +
       `&order=score.desc,duration_sec.asc,created_at.asc&limit=30`;
     const response = await fetchWithTimeout(url, { headers: getHeaders() });
 
@@ -201,6 +203,7 @@ export async function fetchWeeklyLeaderboard(
     const url =
       `${SUPABASE_URL}/rest/v1/daily_scores` +
       `?date_key=gte.${encodeURIComponent(sinceDateKey)}` +
+      `&created_at=gte.${encodeURIComponent(LEADERBOARD_RESET_AFTER)}` +
       `&order=date_key.desc,score.desc,duration_sec.asc&limit=200`;
     const response = await fetchWithTimeout(url, { headers: getHeaders() });
 

@@ -2,7 +2,7 @@ name: Update Daily News Brief
 
 on:
   schedule:
-    - cron: '30 0 * * *'
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:

@@ -239,6 +239,21 @@
       "publishedAt": "2026-12-29T16:42:35.000Z"
     },
     {
+      "id": "rss-1cfb65f98b",
+      "kind": "brief",
+      "topic": "News",
+      "exam": "ALL",
+      "title": "One dead and five injured after California Sikh temple shooting",
+      "body": "The shooting happened shortly after 17:00 local time (01:00 GMT, Monday) A man has died and five others were injured after a shooting at a Sikh temple in northern California on Sunday. Local police said on Monday that it appeared to have been an isolated incident, and there was currently nothing to indicate the shooting had been \"driven by anti-religious sentiment\" or that the Sikh community had been intentionally targeted.",
+      "takeaway": "Key takeaway · News · BBC India — tap below for full context.",
+      "source": "BBC India",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/79ba/live/c453a850-0384-11f2-9b86-01c10af872fa.jpg",
+      "date": "29 Dec",
+      "publishedAt": "2026-12-29T14:27:41.000Z",
+      "trending": true
+    },
+    {
       "id": "rss-89c359d6fc",
       "kind": "brief",
       "topic": "News",
@@ -472,69 +487,6 @@
       "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a6cf/live/ce43c980-01a4-11f2-83aa-1be806eb3ef7.jpg",
       "date": "27 Dec",
       "publishedAt": "2026-12-27T05:17:18.000Z"
-    },
-    {
-      "id": "rss-28f2926a07",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "News In Frames: Mumbai drinks, Dapurmal walks",
-      "body": "Dapurmal, a tribal village near Middle Vaitarna dam that caters to Mumbai, faces a year-round water crisis; a piped water supply scheme remains non-operational for want of an electricity transformer, leaving villagers…",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/photos/news-in-frames-mumbai-drinks-dapurmal-walks/article71861288.ece",
-      "date": "27 Dec",
-      "publishedAt": "2026-12-27T04:20:15.000Z"
-    },
-    {
-      "id": "rss-e63fc5eedb",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Trust attracts capital, says SEBI Chairman Tuhin Kanta Pandey",
-      "body": "The market watchdog explores domestic market AI model, prepares new AI security guidelines",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/business/trust-attracts-capital-says-sebi-chairman-tuhin-kanta-pandey/article71849823.ece",
-      "imageUrl": "https://th-i.thgim.com/public/incoming/ugdtx5/article71860189.ece/alternates/LANDSCAPE_1200/Tuhin%20Kanta%20Pandey.jpg.jpeg",
-      "date": "27 Dec",
-      "publishedAt": "2026-12-27T03:13:23.000Z"
-    },
-    {
-      "id": "rss-8b493aae1e",
-      "kind": "brief",
-      "topic": "Defence",
-      "exam": "AFCAT",
-      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-      "body": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
-      "source": "BBC World",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-      "imageUrl": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6630/live/dca7bb10-012e-11f2-b23c-992667df8a33.jpg",
-      "date": "26 Dec",
-      "publishedAt": "2026-12-26T16:48:08.000Z"
-    },
-    {
-      "id": "rss-459eb0f7ce",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "ALL",
-      "title": "Thematic illuminations greet visitors at Mananchira Grounds in Kozhikode",
-      "body": "The display was launched on December 24, and it will continue till January 3, 2027.",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/national/kerala/thematic-illuminations-greet-visitors-at-mananchira-grounds-in-kozhikode/article71859746.ece",
-      "imageUrl": "https://th-i.thgim.com/public/incoming/2nu6x0/article71859925.ece/alternates/LANDSCAPE_1200/80692_26_12_2026_20_20_41_3_27TVKZMANANCHIRA2.JPG",
-      "date": "26 Dec",
-      "publishedAt": "2026-12-26T15:55:34.000Z"
-    },
-    {
-      "id": "rss-e1338926f3",
-      "kind": "brief",
-      "topic": "News",
-      "exam": "SSC",
-      "title": "Weavers seek clarity on govt. decision on saree procurement for Annan Seer scheme",
-      "body": "Weavers question the need for a tender process when the government can directly procure saris and dhotis from them",
-      "source": "The Hindu",
-      "sourceUrl": "https://www.thehindu.com/news/cities/Coimbatore/weavers-seek-clarity-on-govt-decision-on-saree-procurement-for-annan-seer-scheme/article71859467.ece",
-      "date": "26 Dec",
-      "publishedAt": "2026-12-26T15:41:38.000Z"
     }
   ]
 }

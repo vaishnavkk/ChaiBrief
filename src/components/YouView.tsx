@@ -5,13 +5,11 @@ import {
   CheckCircle2,
   Image as ImageIcon,
   Moon,
-  RefreshCw,
   RotateCcw,
   Sparkles,
   Sun,
   Trash2,
   User,
-  Vibrate,
 } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
 import { getTasteSummary } from '../utils/aiEngine';
@@ -41,9 +39,7 @@ interface YouViewProps {
   onReadSource?: (item: FeedItem) => void;
   onToggleTheme: () => void;
   onToggleImages: () => void;
-  onToggleHaptics: () => void;
   onSetNickname: (name: string) => void;
-  onRefreshNews: () => Promise<void>;
   onResetTaste: () => void;
   onResetProgress: () => void;
 }
@@ -62,15 +58,12 @@ export function YouView({
   onReadSource,
   onToggleTheme,
   onToggleImages,
-  onToggleHaptics,
   onSetNickname,
-  onRefreshNews,
   onResetTaste,
   onResetProgress,
 }: YouViewProps) {
   const [subTab, setSubTab] = useState<YouTab>('saved');
   const [draftName, setDraftName] = useState(state.nickname);
-  const [refreshing, setRefreshing] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const tasteSummary = useMemo(() => {
@@ -103,17 +96,6 @@ export function YouView({
     if (cleaned.length < 2 || cleaned.length > 18) return;
     hapticTap();
     onSetNickname(cleaned);
-  };
-
-  const handleManualRefresh = async () => {
-    if (refreshing) return;
-    hapticTap();
-    setRefreshing(true);
-    try {
-      await onRefreshNews();
-    } finally {
-      setRefreshing(false);
-    }
   };
 
   return (
@@ -269,7 +251,7 @@ export function YouView({
                     onMarkFuzzy={onMarkFuzzy}
                     onBoostTopic={onBoostTopic}
                     onShareBrief={onShareBrief}
-                onReadSource={onReadSource}
+                    onReadSource={onReadSource}
                   />
                 </div>
               );
@@ -320,25 +302,6 @@ export function YouView({
             </button>
           </div>
 
-          <div className="settings-row">
-            <span className="settings-row-label">
-              <Vibrate size={16} strokeWidth={2.1} />
-              <span>Haptics</span>
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={state.hapticsEnabled}
-              aria-label="Toggle haptics"
-              className={`glass-switch${state.hapticsEnabled ? ' glass-switch--on' : ''}`}
-              onClick={() => {
-                onToggleHaptics();
-              }}
-            >
-              <span className="glass-switch-thumb" />
-            </button>
-          </div>
-
           <form className="settings-stack" onSubmit={handleSaveName}>
             <span className="settings-row-label">
               <User size={16} strokeWidth={2.1} />
@@ -365,22 +328,6 @@ export function YouView({
               </button>
             </div>
           </form>
-
-          <div className="settings-row">
-            <span className="settings-row-label">
-              <RefreshCw size={16} strokeWidth={2.1} />
-              <span>Refresh</span>
-            </span>
-            <button
-              type="button"
-              className="btn-secondary btn-compact"
-              onClick={() => void handleManualRefresh()}
-              disabled={refreshing}
-            >
-              <RefreshCw size={14} strokeWidth={2.2} className={refreshing ? 'spin-icon' : undefined} />
-              <span>{refreshing ? 'Updating…' : 'Update'}</span>
-            </button>
-          </div>
 
           <div className="settings-stack" aria-label="Feed Taste">
             <div className="feed-taste-head">

@@ -393,21 +393,37 @@ function assembleWithExploreAndDiversity(
 export function rankFeedWithAI(
   items: FeedItem[],
   seenIds: ReadonlySet<string> | string[],
-  activeFilter: 'All' | TopicTag = 'All',
+  activeFilter: 'All' | 'Trending' | TopicTag = 'All',
   options: RankOptions = {},
 ): FeedItem[] {
   const seenSet = seenIds instanceof Set ? seenIds : new Set(seenIds);
   const profile = loadAIProfile(options.nowMs ?? Date.now());
 
+  const trendingMatches =
+    activeFilter === 'Trending'
+      ? items.filter((item) => item.kind === 'brief' && item.trending)
+      : [];
   const filtered =
-    activeFilter === 'All' ? items : items.filter((item) => item.topic === activeFilter);
+    activeFilter === 'All'
+      ? items
+      : activeFilter === 'Trending'
+        ? trendingMatches.length >= 4
+          ? trendingMatches
+          : items.filter((item) => item.kind === 'brief')
+        : items.filter((item) => item.topic === activeFilter);
 
   const unseen = filtered.filter((item) => !seenSet.has(item.id));
   const seen = filtered.filter((item) => seenSet.has(item.id));
 
   if (activeFilter !== 'All') {
-    const sortByScore = (a: ScoredItem, b: ScoredItem) =>
-      b.score !== a.score ? b.score - a.score : a.index - b.index;
+    const sortByScore = (a: ScoredItem, b: ScoredItem) => {
+      if (activeFilter === 'Trending') {
+        const tsA = a.item.publishedAt ? Date.parse(a.item.publishedAt) : 0;
+        const tsB = b.item.publishedAt ? Date.parse(b.item.publishedAt) : 0;
+        if (tsB !== tsA) return tsB - tsA;
+      }
+      return b.score !== a.score ? b.score - a.score : a.index - b.index;
+    };
     const rankedUnseen = scoreItems(unseen, profile, false, options).sort(sortByScore).map((e) => e.item);
     const rankedSeen = scoreItems(seen, profile, false, options).sort(sortByScore).map((e) => e.item);
     return [...rankedUnseen, ...rankedSeen];
