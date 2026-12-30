@@ -54,6 +54,7 @@ export function DailySprintView({
   const [lastResult, setLastResult] = useState<DailyResult | null>(null);
   const [isPracticeRun, setIsPracticeRun] = useState(false);
   const startedAtRef = useRef<number>(0);
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (phase !== 'active' || dailyTab !== 'quiz') return undefined;
@@ -62,6 +63,14 @@ export function DailySprintView({
     }, 500);
     return () => window.clearInterval(timer);
   }, [phase, dailyTab]);
+
+  useEffect(() => {
+    if (phase !== 'active' || dailyTab !== 'quiz' || selectedOption === null) return;
+    const id = window.setTimeout(() => {
+      nextBtnRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 260);
+    return () => window.clearTimeout(id);
+  }, [phase, dailyTab, selectedOption]);
 
   const startSprint = () => {
     setIsPracticeRun(Boolean(officialToday));
@@ -286,6 +295,7 @@ export function DailySprintView({
               </div>
 
               <button
+                ref={nextBtnRef}
                 type="button"
                 className="btn-primary btn-full sprint-next-btn"
                 onClick={handleNext}

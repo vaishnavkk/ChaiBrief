@@ -75,7 +75,7 @@ input:focus-visible {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 34px);
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 44px);
   overflow-x: clip;
 }
 
@@ -1795,6 +1795,41 @@ input:focus-visible {
   margin-top: var(--space-1);
 }
 
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) {
+  padding: 14px;
+  gap: 10px;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .card-media--quiz {
+  height: 108px;
+  max-height: 14dvh;
+  aspect-ratio: auto;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .card-title {
+  font-size: 1.15rem;
+  line-height: 1.24;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .quiz-question {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .quiz-options {
+  gap: 7px;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .option-btn {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.sprint-shell .feed-card:not(.sprint-intro-card):not(.sprint-summary-card) .explanation-box {
+  padding: 10px 12px;
+}
+
 /* Sprint Summary */
 .sprint-summary-head {
   display: flex;
@@ -2221,7 +2256,7 @@ input:focus-visible {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 28px);
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 68px);
   z-index: 45;
   max-width: min(360px, calc(100vw - 32px));
   padding: 10px 18px;
@@ -2368,15 +2403,19 @@ input:focus-visible {
 }
 
 .bottom-nav {
-  background: rgba(255, 253, 248, 0.86);
-  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 253, 248, 0.94);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.78);
   box-shadow: var(--glass-highlight), 0 18px 36px -12px rgba(68, 42, 22, 0.16), 0 4px 12px rgba(68, 42, 22, 0.06);
 }
 
 [data-theme="dark"] .bottom-nav {
-  background: rgba(42, 34, 28, 0.86);
+  background: rgba(38, 31, 26, 0.94);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
   border-color: rgba(255, 244, 230, 0.18);
-  box-shadow: var(--glass-highlight), 0 20px 44px -12px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--glass-highlight), 0 20px 44px -12px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.28);
 }
 
 /* Mobile Edge-to-Edge Snap Cards with Compact Sharp Image & Richer Content */

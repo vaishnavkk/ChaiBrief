@@ -73,14 +73,15 @@ jobs:
           Android APK build of ChaiBrief (${TAG}).
 
           ### Included
-          - Full-screen editorial Feed cards with 28px curved hero image corners and persistent frosted BottomNav dock
-          - Auto-hiding FilterBar on scroll and tap
-          - Arena (Intro, Active Question, Summary, Today & This Week Leaderboards)
-          - You (Saved, To Review, Settings with Warm Paper & Evening Chai themes)
+          - True edge-to-edge full-screen layout with compact sharp banners (`155px` / `14px` radius), richer summaries, and warm takeaway highlights
+          - Smooth horizontal `mask-image` edge fade on the FilterBar (`All`, `News`, `Defence`, `Static GK`, `Reasoning`, `English`)
+          - Pull-to-refresh with Liquid Glass spinner pill and strict fresh-first news sorting
+          - On-device behavioral AI recommendation engine (`src/utils/aiEngine.ts`) with dwell-time/fast-skip tracking, 80/20 Explore–Exploit ranking, memory decay, and `You → Settings → Feed Taste`
+          - Decluttered Arena (`Today's Sprint` + compact active card clearance) and `You → Settings` with frosted high-contrast BottomNav dock
           - Terracotta cup-and-bookmark adaptive launcher icon and splash screen
 
           ### Install on Android
-          Download **${APK}** below on your Android phone and open it to install (allow installs from your browser/Files app if prompted).
+          Download **${APK}** below on your Android phone and open it to install or upgrade cleanly over v1.0 (allow installs from your browser/Files app if prompted).
 
           Note: Debug-signed APK (\`minSdk 24\`, \`targetSdk 36\`).
           EOF
