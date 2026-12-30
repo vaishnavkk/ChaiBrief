@@ -2524,3 +2524,61 @@ input:focus-visible {
   }
 }
 
+/* Compact Feed Taste summary inside You -> Settings */
+.feed-taste-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.feed-taste-empty {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.feed-taste-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.feed-taste-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feed-taste-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.feed-taste-pct {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-taste-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.feed-taste-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  transform-origin: left center;
+  transition: transform var(--dur-spring) var(--ease-calm);
+}
+

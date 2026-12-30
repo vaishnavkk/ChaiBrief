@@ -1,85 +1,66 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
+import { rankFeedWithAI, recordSignal } from '../utils/aiEngine';
 import { hapticTap } from '../utils/haptics';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
 
-const QUIZ_TOPIC_ORDER: TopicTag[] = ['Defence', 'Static GK', 'Reasoning', 'English', 'News'];
 const PTR_THRESHOLD_PX = 56;
 const PTR_MAX_PX = 84;
+const FAST_SKIP_MS = 1500;
+const DWELL_READ_MS = 4000;
+const RERANK_EVERY_SIGNALS = 3;
 
-function interleaveFeed(deck: FeedItem[], weights: Record<TopicTag, number>): FeedItem[] {
-  const briefs = deck
-    .map((card, index) => ({ card, index, weight: weights[card.topic] ?? 0 }))
-    .filter((entry) => entry.card.kind === 'brief')
-    .sort((a, b) => (b.weight !== a.weight ? b.weight - a.weight : a.index - b.index))
-    .map((entry) => entry.card);
-
-  const orderedTopics = [...QUIZ_TOPIC_ORDER].sort(
-    (a, b) => (weights[b] ?? 0) - (weights[a] ?? 0),
-  );
-  const buckets = orderedTopics
-    .map((topic) => deck.filter((card) => card.kind === 'quiz' && card.topic === topic))
-    .filter((bucket) => bucket.length > 0);
-
-  const quizzes: FeedItem[] = [];
-  const maxBucket = Math.max(0, ...buckets.map((bucket) => bucket.length));
-  for (let i = 0; i < maxBucket; i += 1) {
-    for (const bucket of buckets) {
-      if (bucket[i]) quizzes.push(bucket[i]);
-    }
-  }
-
-  const merged: FeedItem[] = [];
-  let bi = 0;
-  let qi = 0;
-  while (bi < briefs.length || qi < quizzes.length) {
-    for (let k = 0; k < 2 && bi < briefs.length; k += 1) {
-      merged.push(briefs[bi]);
-      bi += 1;
-    }
-    if (qi < quizzes.length) {
-      merged.push(quizzes[qi]);
-      qi += 1;
-    }
-  }
-
-  return merged;
+interface ActiveCardState {
+  id: string;
+  item: FeedItem;
+  enterAt: number;
+  interacted: boolean;
 }
 
 interface FeedViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
+  tasteRevision?: number;
   chromeHidden?: boolean;
   onChromeHiddenChange?: (hidden: boolean) => void;
   onPullRefresh?: () => Promise<void>;
+  onSignalRecorded?: () => void;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
   onShareBrief?: (item: FeedItem) => void;
+  onReadSource?: (item: FeedItem) => void;
 }
 
 export function FeedView({
   deck,
   state,
   boostedCardIds,
+  tasteRevision = 0,
   chromeHidden = false,
   onChromeHiddenChange,
   onPullRefresh,
+  onSignalRecorded,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
   onBoostTopic,
   onShareBrief,
+  onReadSource,
 }: FeedViewProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
-  const [initialWeights] = useState<Record<TopicTag, number>>(() => ({ ...state.topicWeights }));
+  const [orderedItems, setOrderedItems] = useState<FeedItem[]>(() =>
+    rankFeedWithAI(deck, [], 'All'),
+  );
   const [pullDistance, setPullDistance] = useState(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
+
   const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const cardNodeRefs = useRef<Map<string, HTMLDivElement>>(new Map());
   const lastScrollTopRef = useRef(0);
   const chromeHiddenRef = useRef(chromeHidden);
   const scrollReadyRef = useRef(false);
@@ -87,9 +68,174 @@ export function FeedView({
   const pullingRef = useRef(false);
   const pullDistanceRef = useRef(0);
 
+  const sessionSeenIdsRef = useRef<Set<string>>(new Set());
+  const activeCardRef = useRef<ActiveCardState | null>(null);
+  const orderedItemsRef = useRef<FeedItem[]>(orderedItems);
+  const activeIndexRef = useRef(0);
+  const pendingSignalsRef = useRef(0);
+  const filterRef = useRef<FilterOption>(filter);
+  const deckRef = useRef<FeedItem[]>(deck);
+  const onSignalRecordedRef = useRef(onSignalRecorded);
+  const prevTasteRevisionRef = useRef(tasteRevision);
+  const prevDeckKeyRef = useRef(deck.map((item) => item.id).join(','));
+
   useEffect(() => {
     chromeHiddenRef.current = chromeHidden;
   }, [chromeHidden]);
+
+  useEffect(() => {
+    orderedItemsRef.current = orderedItems;
+  }, [orderedItems]);
+
+  useEffect(() => {
+    filterRef.current = filter;
+  }, [filter]);
+
+  useEffect(() => {
+    deckRef.current = deck;
+  }, [deck]);
+
+  useEffect(() => {
+    onSignalRecordedRef.current = onSignalRecorded;
+  }, [onSignalRecorded]);
+
+  const rerankUpcoming = useCallback(() => {
+    const currentList = orderedItemsRef.current;
+    const currentIdx = Math.min(Math.max(0, activeIndexRef.current), currentList.length - 1);
+    if (currentList.length <= currentIdx + 1) return;
+
+    const locked = currentList.slice(0, currentIdx + 1);
+    const lockedIds = new Set(locked.map((item) => item.id));
+    const upcomingPool = currentList.slice(currentIdx + 1).filter((item) => !lockedIds.has(item.id));
+    const rerankedUpcoming = rankFeedWithAI(
+      upcomingPool,
+      sessionSeenIdsRef.current,
+      filterRef.current,
+    );
+    const next = [...locked, ...rerankedUpcoming];
+    orderedItemsRef.current = next;
+    setOrderedItems(next);
+  }, []);
+
+  const finalizeActiveDwell = useCallback(() => {
+    const active = activeCardRef.current;
+    if (!active) return;
+    const dwellMs = performance.now() - active.enterAt;
+    if (dwellMs < FAST_SKIP_MS && !active.interacted) {
+      recordSignal(active.item, 'fast_skip');
+      pendingSignalsRef.current += 1;
+      onSignalRecordedRef.current?.();
+    } else if (dwellMs >= DWELL_READ_MS) {
+      recordSignal(active.item, 'dwell_read');
+      pendingSignalsRef.current += 1;
+      onSignalRecordedRef.current?.();
+    }
+  }, []);
+
+  const markCardInteracted = useCallback((id: string) => {
+    if (activeCardRef.current && activeCardRef.current.id === id) {
+      activeCardRef.current.interacted = true;
+    }
+    pendingSignalsRef.current += 1;
+  }, []);
+
+  // Re-rank cleanly on filter switch or explicit Feed Taste reset.
+  useEffect(() => {
+    const tasteChanged = prevTasteRevisionRef.current !== tasteRevision;
+    prevTasteRevisionRef.current = tasteRevision;
+    if (tasteChanged) {
+      sessionSeenIdsRef.current.clear();
+    }
+    const next = rankFeedWithAI(deckRef.current, sessionSeenIdsRef.current, filter);
+    orderedItemsRef.current = next;
+    activeIndexRef.current = 0;
+    activeCardRef.current = next[0]
+      ? { id: next[0].id, item: next[0], enterAt: performance.now(), interacted: false }
+      : null;
+    if (next[0]) sessionSeenIdsRef.current.add(next[0].id);
+    pendingSignalsRef.current = 0;
+    setOrderedItems(next);
+  }, [filter, tasteRevision]);
+
+  // Merge newly fetched items smoothly without shifting the active card.
+  useEffect(() => {
+    const deckKey = deck.map((item) => item.id).join(',');
+    if (deckKey === prevDeckKeyRef.current) return;
+    prevDeckKeyRef.current = deckKey;
+
+    const currentList = orderedItemsRef.current;
+    const currentIdx = Math.min(Math.max(0, activeIndexRef.current), Math.max(0, currentList.length - 1));
+    const currentItem = currentList[currentIdx];
+
+    if (!currentItem || lastScrollTopRef.current <= 20) {
+      const next = rankFeedWithAI(deck, sessionSeenIdsRef.current, filterRef.current);
+      orderedItemsRef.current = next;
+      activeIndexRef.current = 0;
+      setOrderedItems(next);
+      return;
+    }
+
+    const locked = currentList.slice(0, currentIdx + 1);
+    const lockedIds = new Set(locked.map((item) => item.id));
+    const remaining = deck.filter((item) => !lockedIds.has(item.id));
+    const next = [...locked, ...rankFeedWithAI(remaining, sessionSeenIdsRef.current, filterRef.current)];
+    orderedItemsRef.current = next;
+    setOrderedItems(next);
+  }, [deck]);
+
+  // Observe visible snap card (threshold 0.72) for dwell time & fast skips.
+  useEffect(() => {
+    const root = scrollerRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.72) continue;
+          const cardId = (entry.target as HTMLElement).dataset.cardId;
+          if (!cardId) continue;
+
+          if (activeCardRef.current?.id === cardId) continue;
+
+          finalizeActiveDwell();
+
+          const idx = orderedItemsRef.current.findIndex((item) => item.id === cardId);
+          const item = idx >= 0 ? orderedItemsRef.current[idx] : undefined;
+          if (!item) continue;
+
+          activeIndexRef.current = idx;
+          sessionSeenIdsRef.current.add(cardId);
+          activeCardRef.current = {
+            id: cardId,
+            item,
+            enterAt: performance.now(),
+            interacted: false,
+          };
+
+          if (pendingSignalsRef.current >= RERANK_EVERY_SIGNALS) {
+            pendingSignalsRef.current = 0;
+            rerankUpcoming();
+          }
+        }
+      },
+      { root, threshold: [0.72] },
+    );
+
+    for (const node of cardNodeRefs.current.values()) {
+      observer.observe(node);
+    }
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [orderedItems, finalizeActiveDwell, rerankUpcoming]);
+
+  // Flush final card dwell when leaving Feed tab.
+  useEffect(() => {
+    return () => {
+      finalizeActiveDwell();
+    };
+  }, [finalizeActiveDwell]);
 
   useEffect(() => {
     scrollReadyRef.current = false;
@@ -164,6 +310,7 @@ export function FeedView({
       pullDistanceRef.current = PTR_THRESHOLD_PX;
       setPullDistance(PTR_THRESHOLD_PX);
       void onPullRefresh().finally(() => {
+        rerankUpcoming();
         window.setTimeout(() => {
           setIsRefreshing(false);
           pullDistanceRef.current = 0;
@@ -183,13 +330,6 @@ export function FeedView({
     if (target?.closest('button, a, input, [role="tab"], [role="button"]')) return;
     onChromeHiddenChange(!chromeHiddenRef.current);
   };
-
-  const items = useMemo(() => {
-    if (filter !== 'All') {
-      return deck.filter((card) => card.topic === filter);
-    }
-    return interleaveFeed(deck, initialWeights);
-  }, [deck, filter, initialWeights]);
 
   const showPtrPill = isRefreshing || pullDistance > 16;
   const ptrOpacity = isRefreshing ? 1 : Math.min(1, Math.max(0, (pullDistance - 16) / 36));
@@ -217,7 +357,13 @@ export function FeedView({
               className={isRefreshing || pullDistance > PTR_THRESHOLD_PX ? 'spin-icon' : undefined}
               aria-hidden="true"
             />
-            <span>{isRefreshing ? 'Refreshing brief...' : pullDistance > PTR_THRESHOLD_PX ? 'Release to refresh' : 'Pull to refresh'}</span>
+            <span>
+              {isRefreshing
+                ? 'Refreshing brief...'
+                : pullDistance > PTR_THRESHOLD_PX
+                  ? 'Release to refresh'
+                  : 'Pull to refresh'}
+            </span>
           </div>
         </div>
       )}
@@ -233,8 +379,16 @@ export function FeedView({
         onTouchCancel={handleTouchEnd}
         onClick={handleCanvasClick}
       >
-        {items.map((item) => (
-          <div key={item.id} className="snap-page">
+        {orderedItems.map((item) => (
+          <div
+            key={item.id}
+            data-card-id={item.id}
+            ref={(el) => {
+              if (el) cardNodeRefs.current.set(item.id, el);
+              else cardNodeRefs.current.delete(item.id);
+            }}
+            className="snap-page"
+          >
             <FeedCard
               item={item}
               variant="snap"
@@ -243,11 +397,38 @@ export function FeedView({
               isBookmarked={state.bookmarks.includes(item.id)}
               isFuzzy={Boolean(state.fuzzy[item.id])}
               isBoosted={boostedCardIds.includes(item.id)}
-              onAnswer={onAnswer}
-              onToggleBookmark={onToggleBookmark}
-              onMarkFuzzy={onMarkFuzzy}
-              onBoostTopic={onBoostTopic}
-              onShareBrief={onShareBrief}
+              onAnswer={(card, optionIndex) => {
+                markCardInteracted(card.id);
+                onAnswer(card, optionIndex);
+              }}
+              onToggleBookmark={(id) => {
+                markCardInteracted(id);
+                onToggleBookmark(id);
+              }}
+              onMarkFuzzy={(id) => {
+                markCardInteracted(id);
+                onMarkFuzzy(id);
+              }}
+              onBoostTopic={(topic, id) => {
+                markCardInteracted(id);
+                onBoostTopic(topic, id);
+              }}
+              onShareBrief={
+                onShareBrief
+                  ? (card) => {
+                      markCardInteracted(card.id);
+                      onShareBrief(card);
+                    }
+                  : undefined
+              }
+              onReadSource={
+                onReadSource
+                  ? (card) => {
+                      markCardInteracted(card.id);
+                      onReadSource(card);
+                    }
+                  : undefined
+              }
             />
           </div>
         ))}

@@ -19,6 +19,7 @@ interface FeedCardProps {
   onMarkFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
   onShareBrief?: (item: FeedItem) => void;
+  onReadSource?: (item: FeedItem) => void;
 }
 
 export function FeedCard({
@@ -34,6 +35,7 @@ export function FeedCard({
   onMarkFuzzy,
   onBoostTopic,
   onShareBrief,
+  onReadSource,
 }: FeedCardProps) {
   const hasAnswered = typeof selectedOption === 'number';
   const hasQuiz = Array.isArray(item.options) && item.options.length === 4 && Boolean(item.question);
@@ -112,6 +114,7 @@ export function FeedCard({
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => onReadSource?.(item)}
                 >
                   <span>Read</span>
                   <ExternalLink size={12} strokeWidth={2} aria-hidden="true" />

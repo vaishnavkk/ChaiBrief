@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   Bookmark,
   Check,
@@ -7,12 +7,14 @@ import {
   Moon,
   RefreshCw,
   RotateCcw,
+  Sparkles,
   Sun,
   Trash2,
   User,
   Vibrate,
 } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
+import { getTasteSummary } from '../utils/aiEngine';
 import { hapticTap } from '../utils/haptics';
 import { STAGE_DAYS } from '../utils/storage';
 import { FeedCard } from './FeedCard';
@@ -29,17 +31,20 @@ interface YouViewProps {
   deck: FeedItem[];
   state: UserState;
   boostedCardIds: string[];
+  tasteRevision?: number;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
   onAdvanceFuzzy: (id: string) => void;
   onBoostTopic: (topic: TopicTag, id: string) => void;
   onShareBrief?: (item: FeedItem) => void;
+  onReadSource?: (item: FeedItem) => void;
   onToggleTheme: () => void;
   onToggleImages: () => void;
   onToggleHaptics: () => void;
   onSetNickname: (name: string) => void;
   onRefreshNews: () => Promise<void>;
+  onResetTaste: () => void;
   onResetProgress: () => void;
 }
 
@@ -47,23 +52,32 @@ export function YouView({
   deck,
   state,
   boostedCardIds,
+  tasteRevision = 0,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
   onAdvanceFuzzy,
   onBoostTopic,
   onShareBrief,
+  onReadSource,
   onToggleTheme,
   onToggleImages,
   onToggleHaptics,
   onSetNickname,
   onRefreshNews,
+  onResetTaste,
   onResetProgress,
 }: YouViewProps) {
   const [subTab, setSubTab] = useState<YouTab>('saved');
   const [draftName, setDraftName] = useState(state.nickname);
   const [refreshing, setRefreshing] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+
+  const tasteSummary = useMemo(() => {
+    void subTab;
+    void tasteRevision;
+    return getTasteSummary();
+  }, [subTab, tasteRevision]);
 
   useEffect(() => {
     setDraftName(state.nickname);
@@ -203,6 +217,7 @@ export function YouView({
                 onMarkFuzzy={onMarkFuzzy}
                 onBoostTopic={onBoostTopic}
                 onShareBrief={onShareBrief}
+                onReadSource={onReadSource}
               />
             ))
           )}
@@ -254,6 +269,7 @@ export function YouView({
                     onMarkFuzzy={onMarkFuzzy}
                     onBoostTopic={onBoostTopic}
                     onShareBrief={onShareBrief}
+                onReadSource={onReadSource}
                   />
                 </div>
               );
@@ -364,6 +380,45 @@ export function YouView({
               <RefreshCw size={14} strokeWidth={2.2} className={refreshing ? 'spin-icon' : undefined} />
               <span>{refreshing ? 'Updating…' : 'Update'}</span>
             </button>
+          </div>
+
+          <div className="settings-stack" aria-label="Feed Taste">
+            <div className="feed-taste-head">
+              <span className="settings-row-label">
+                <Sparkles size={16} strokeWidth={2.1} />
+                <span>Feed Taste</span>
+              </span>
+              <button
+                type="button"
+                className="btn-secondary btn-compact"
+                onClick={() => {
+                  hapticTap();
+                  onResetTaste();
+                }}
+              >
+                Reset
+              </button>
+            </div>
+            {tasteSummary.totalSignals < 3 ? (
+              <p className="feed-taste-empty">Learning as you scroll</p>
+            ) : (
+              <div className="feed-taste-list">
+                {tasteSummary.topTopics.map((entry) => (
+                  <div key={entry.topic} className="feed-taste-item">
+                    <div className="feed-taste-meta">
+                      <span>{entry.topic}</span>
+                      <span className="feed-taste-pct">{entry.percent}%</span>
+                    </div>
+                    <div className="feed-taste-track" aria-hidden="true">
+                      <div
+                        className="feed-taste-fill"
+                        style={{ transform: `scaleX(${Math.max(0.04, entry.percent / 100)})` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="settings-row">

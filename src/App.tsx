@@ -8,6 +8,7 @@ import { TopBar } from './components/TopBar';
 import { YouView } from './components/YouView';
 import { STARTER_DECK } from './data/starterDeck';
 import type { DailyResult, FeedItem, TopicTag, UserState } from './types/content';
+import { recordSignal, resetTasteProfile } from './utils/aiEngine';
 import { hapticTap, setHapticsEnabled } from './utils/haptics';
 import { fetchLatestNews, loadCachedNews, type NewsPayload } from './utils/newsLoader';
 import {
@@ -31,6 +32,7 @@ export function App() {
   const stateRef = useRef<UserState>(state);
   const [activeTab, setActiveTab] = useState<NavTab>('feed');
   const [boostedCardIds, setBoostedCardIds] = useState<string[]>([]);
+  const [tasteRevision, setTasteRevision] = useState(0);
   const [newsPayload, setNewsPayload] = useState<NewsPayload | null>(() => loadCachedNews());
   const [refreshingNews, setRefreshingNews] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -133,6 +135,15 @@ export function App() {
     return combined;
   }, [newsPayload]);
 
+  const mergedDeckRef = useRef<FeedItem[]>(mergedDeck);
+  useEffect(() => {
+    mergedDeckRef.current = mergedDeck;
+  }, [mergedDeck]);
+
+  const bumpTaste = useCallback(() => {
+    setTasteRevision((prev) => prev + 1);
+  }, []);
+
   const handleToggleTheme = useCallback(() => {
     setState((prev) => ({
       ...prev,
@@ -157,6 +168,12 @@ export function App() {
     }));
   }, []);
 
+  const handleResetTaste = useCallback(() => {
+    resetTasteProfile();
+    bumpTaste();
+    showToast('Feed taste reset');
+  }, [bumpTaste, showToast]);
+
   const handleResetProgress = useCallback(() => {
     setState((prev) => ({
       ...createDefaultState(),
@@ -169,26 +186,45 @@ export function App() {
     showToast('Progress cleared');
   }, [showToast]);
 
-  const handleAnswer = useCallback((item: FeedItem, optionIndex: number) => {
-    setState((prev) => recordAnswer(prev, item, optionIndex));
-  }, []);
+  const handleAnswer = useCallback(
+    (item: FeedItem, optionIndex: number) => {
+      setState((prev) => recordAnswer(prev, item, optionIndex));
+      recordSignal(item, 'quiz_answered', { isWrong: optionIndex !== item.answerIndex });
+      bumpTaste();
+    },
+    [bumpTaste],
+  );
 
   const handleToggleBookmark = useCallback(
     (id: string) => {
       const wasSaved = stateRef.current.bookmarks.includes(id);
       setState((prev) => toggleBookmark(prev, id));
+      if (!wasSaved) {
+        const item = mergedDeckRef.current.find((card) => card.id === id);
+        if (item) {
+          recordSignal(item, 'saved');
+          bumpTaste();
+        }
+      }
       showToast(wasSaved ? 'Removed from Saved' : 'Saved');
     },
-    [showToast],
+    [bumpTaste, showToast],
   );
 
   const handleMarkFuzzy = useCallback(
     (id: string) => {
       const wasInReview = Boolean(stateRef.current.fuzzy[id]);
       setState((prev) => toggleFuzzy(prev, id));
+      if (!wasInReview) {
+        const item = mergedDeckRef.current.find((card) => card.id === id);
+        if (item) {
+          recordSignal(item, 'review_added');
+          bumpTaste();
+        }
+      }
       showToast(wasInReview ? 'Removed from Review' : 'Added to Review');
     },
-    [showToast],
+    [bumpTaste, showToast],
   );
 
   const handleAdvanceFuzzy = useCallback((id: string) => {
@@ -199,9 +235,22 @@ export function App() {
     (topic: TopicTag, id: string) => {
       setState((prev) => boostTopic(prev, topic));
       setBoostedCardIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      const item = mergedDeckRef.current.find((card) => card.id === id);
+      if (item) {
+        recordSignal(item, 'more_like_this');
+        bumpTaste();
+      }
       showToast(`Showing more ${topic}`);
     },
-    [showToast],
+    [bumpTaste, showToast],
+  );
+
+  const handleReadSource = useCallback(
+    (item: FeedItem) => {
+      recordSignal(item, 'dwell_read');
+      bumpTaste();
+    },
+    [bumpTaste],
   );
 
   const handleCompleteSprint = useCallback((result: DailyResult) => {
@@ -222,6 +271,8 @@ export function App() {
 
   const handleShareBrief = useCallback(
     async (item: FeedItem) => {
+      recordSignal(item, 'shared');
+      bumpTaste();
       const text = `${item.title}\n\n${item.body}\n\n— via ChaiBrief (${item.source || 'Brief'})\nhttps://vaishnavkk.github.io/ChaiBrief/`;
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         try {
@@ -255,7 +306,7 @@ export function App() {
         showToast('Could not copy brief');
       }
     },
-    [showToast],
+    [bumpTaste, showToast],
   );
 
   const fuzzyCount = useMemo(
@@ -271,14 +322,17 @@ export function App() {
             deck={mergedDeck}
             state={state}
             boostedCardIds={boostedCardIds}
+            tasteRevision={tasteRevision}
             chromeHidden={chromeHidden}
             onChromeHiddenChange={setChromeHidden}
             onPullRefresh={handleRefreshNews}
+            onSignalRecorded={bumpTaste}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}
             onBoostTopic={handleBoostTopic}
             onShareBrief={(item) => void handleShareBrief(item)}
+            onReadSource={handleReadSource}
           />
         </main>
       ) : (
@@ -313,17 +367,20 @@ export function App() {
                 deck={mergedDeck}
                 state={state}
                 boostedCardIds={boostedCardIds}
+                tasteRevision={tasteRevision}
                 onAnswer={handleAnswer}
                 onToggleBookmark={handleToggleBookmark}
                 onMarkFuzzy={handleMarkFuzzy}
                 onAdvanceFuzzy={handleAdvanceFuzzy}
                 onBoostTopic={handleBoostTopic}
                 onShareBrief={(item) => void handleShareBrief(item)}
+                onReadSource={handleReadSource}
                 onToggleTheme={handleToggleTheme}
                 onToggleImages={handleToggleImages}
                 onToggleHaptics={handleToggleHaptics}
                 onSetNickname={handleSetNickname}
                 onRefreshNews={handleRefreshNews}
+                onResetTaste={handleResetTaste}
                 onResetProgress={handleResetProgress}
               />
             )}
