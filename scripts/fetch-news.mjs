@@ -88,6 +88,7 @@ function cleanText(raw) {
   text = text.replace(/<[^>]*>/g, ' ');
   text = decodeEntities(text).replace(/<[^>]*>/g, ' ');
   return text
+    .replace(/Account subscription benefits alongside Premium Stories,?\s*Editorials,?\s*Opinions and more\.\s*Unlock these with Subscription\s*/gi, '')
     .replace(/Image source,?\s*[^.]{0,40}\.?/gi, ' ')
     .replace(/\b(Read more|Continue reading|Click here to read more|Also Read\s*:.*$)\b/gi, ' ')
     .replace(/\s+/g, ' ')
@@ -519,7 +520,8 @@ function mergeArchive(freshItems, existing, nowMs) {
 
     seenTitles.add(titleKey);
     seenIds.add(item.id);
-    merged.push({ item, ts });
+    const cleanedBody = cleanText(item.body || '');
+    merged.push({ item: { ...item, body: cleanedBody }, ts });
   };
 
   for (const item of freshItems) pushIfFresh(item);
