@@ -9,7 +9,8 @@ const FETCH_TIMEOUT_MS = 8000;
 const FRESH_PICK_LIMIT = 12;
 const MAX_PER_SOURCE = 4;
 const MAX_ARCHIVE_ITEMS = 40;
-const MAX_BODY_LEN = 220;
+const MAX_BODY_LEN = 400;
+const RECENT_WINDOW_MS = 36 * 60 * 60 * 1000;
 const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
 
 const FEEDS = [
@@ -73,6 +74,17 @@ function cleanText(raw) {
 function trimAtWord(text, maxLen = MAX_BODY_LEN) {
   if (text.length <= maxLen) return text;
   const sliced = text.slice(0, maxLen);
+  const sentenceEndRe = /[.!?](?=\s|$)/g;
+  let bestSentenceEnd = -1;
+  let match;
+  while ((match = sentenceEndRe.exec(sliced)) !== null) {
+    if (match.index >= Math.floor(maxLen * 0.5)) {
+      bestSentenceEnd = match.index + 1;
+    }
+  }
+  if (bestSentenceEnd > 0) {
+    return sliced.slice(0, bestSentenceEnd).trim();
+  }
   const lastSpace = sliced.lastIndexOf(' ');
   const cut = lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced;
   return `${cut.replace(/[.,;:\-–—\s]+$/, '')}…`;
@@ -88,11 +100,13 @@ function normalizeTitle(title) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-function formatDateInfo(pubDateRaw) {
+function formatDateInfo(pubDateRaw, nowMs = Date.now()) {
   const parsed = new Date(pubDateRaw);
-  const target = Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+  const rawTs = Number.isNaN(parsed.getTime()) ? nowMs : parsed.getTime();
+  const safeTs = rawTs > nowMs ? nowMs : rawTs;
+  const target = new Date(safeTs);
   return {
-    timestamp: target.getTime(),
+    timestamp: safeTs,
     publishedAt: target.toISOString(),
     label: target.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
   };
@@ -122,6 +136,35 @@ function classifyItem(title, body, source) {
   }
 
   return { topic, exam };
+}
+
+function buildTakeaway(title, body, topic, exam, source) {
+  const combined = `${title} ${body}`;
+  if (DEFENCE_SPACE_RE.test(combined)) {
+    return `Key takeaway · ${exam === 'ALL' ? 'Defence & Space' : `${exam} Defence & Space`} — check agency, system & strategic impact.`;
+  }
+  if (/\b(aviation|sustainable aviation fuel|corsia|climate|emissions|carbon)\b/i.test(combined)) {
+    return `Key takeaway · Environment & Aviation — note target year & policy body.`;
+  }
+  if (/\b(nobel|padma|bharat ratna|arjuna|khel ratna|gi tag|award|prize|honour)\b/i.test(combined)) {
+    return `Key takeaway · Awards & Honours — note winner, category & citation.`;
+  }
+  if (/\b(brics|g20|g7|un\b|united nations|unesco|summit|bilateral|mou|diplomatic|nato)\b/i.test(combined)) {
+    return `Key takeaway · International Affairs — note key nations, forum & stance.`;
+  }
+  if (/\b(rbi|repo rate|gdp|inflation|upi|sebi|budget|tax|finance|rupee|imf|world bank|economy)\b/i.test(combined)) {
+    return `Key takeaway · Economy — track key figures & regulator.`;
+  }
+  if (/\b(railway|railways|vande bharat|kavach|corridor|expressway|metro|highway|port|airport)\b/i.test(combined)) {
+    return `Key takeaway · Infrastructure — note route, agency & milestone.`;
+  }
+  if (/\b(lok sabha|rajya sabha|parliament|bill|act|yojana|scheme|supreme court|constitution|election commission|niti aayog|cabinet|union minister)\b/i.test(combined)) {
+    return `Key takeaway · Polity & Schemes — note ministry & core objective.`;
+  }
+  if (/\b(quantum|semiconductor|vaccine|ai|genome|species|telescope|study|scientist)\b/i.test(combined)) {
+    return `Key takeaway · Sci-Tech — note mission, institution & impact.`;
+  }
+  return `Key takeaway · ${topic} · ${source} — tap Read for full brief.`;
 }
 
 function makeStableId(title, source) {
@@ -178,6 +221,7 @@ function parseFeedXml(xml, source) {
     const body = trimAtWord(bodyText, MAX_BODY_LEN);
     const { timestamp, publishedAt, label } = formatDateInfo(pubDate);
     const { topic, exam } = classifyItem(title, body, source);
+    const takeaway = buildTakeaway(title, body, topic, exam, source);
     const score = scoreItem(title, body, source);
     const safeUrl = /^https?:\/\//i.test(link) ? link : undefined;
 
@@ -192,6 +236,7 @@ function parseFeedXml(xml, source) {
         exam,
         title,
         body,
+        takeaway,
         source,
         ...(safeUrl ? { sourceUrl: safeUrl } : {}),
         ...(imageUrl ? { imageUrl } : {}),
@@ -247,15 +292,25 @@ function readExistingArchive() {
   }
 }
 
-function selectTopFresh(candidates) {
-  const highSignal = candidates
-    .filter((entry) => entry.score >= 2)
-    .sort((a, b) => (b.score !== a.score ? b.score - a.score : b.timestamp - a.timestamp));
-  const fallback = candidates
-    .filter((entry) => entry.score < 2)
-    .sort((a, b) => b.timestamp - a.timestamp);
+function selectTopFresh(candidates, nowMs) {
+  const recentCutoff = nowMs - RECENT_WINDOW_MS;
+  const byRecency = (a, b) => (b.timestamp !== a.timestamp ? b.timestamp - a.timestamp : b.score - a.score);
+  const bySignalThenRecency = (a, b) => (b.score !== a.score ? b.score - a.score : b.timestamp - a.timestamp);
 
-  const ordered = [...highSignal, ...fallback];
+  const recentHigh = candidates
+    .filter((entry) => entry.timestamp >= recentCutoff && entry.score >= 2)
+    .sort(byRecency);
+  const recentFallback = candidates
+    .filter((entry) => entry.timestamp >= recentCutoff && entry.score < 2)
+    .sort(byRecency);
+  const olderHigh = candidates
+    .filter((entry) => entry.timestamp < recentCutoff && entry.score >= 2)
+    .sort(bySignalThenRecency);
+  const olderFallback = candidates
+    .filter((entry) => entry.timestamp < recentCutoff && entry.score < 2)
+    .sort(byRecency);
+
+  const ordered = [...recentHigh, ...recentFallback, ...olderHigh, ...olderFallback];
   const seenTitles = new Set();
   const seenIds = new Set();
   const sourceCounts = new Map();
@@ -276,7 +331,13 @@ function selectTopFresh(candidates) {
     if (selected.length >= FRESH_PICK_LIMIT) break;
   }
 
-  return selected;
+  return selected.sort(byRecency);
+}
+
+function getItemTimestamp(item) {
+  const dateIso = typeof item?.publishedAt === 'string' ? item.publishedAt : null;
+  const ts = dateIso ? Date.parse(dateIso) : NaN;
+  return Number.isFinite(ts) ? ts : 0;
 }
 
 function mergeArchive(freshItems, existing, nowMs) {
@@ -285,24 +346,28 @@ function mergeArchive(freshItems, existing, nowMs) {
   const seenIds = new Set();
   const merged = [];
 
-  const pushIfFresh = (item, fallbackIso) => {
+  const pushIfFresh = (item) => {
     if (!item || typeof item.id !== 'string' || typeof item.title !== 'string') return;
     const titleKey = normalizeTitle(item.title);
     if (!titleKey || seenTitles.has(titleKey) || seenIds.has(item.id)) return;
 
-    const dateIso = typeof item.publishedAt === 'string' ? item.publishedAt : fallbackIso;
-    const ts = dateIso ? Date.parse(dateIso) : NaN;
-    if (Number.isFinite(ts) && ts < cutoffMs) return;
+    const ts = getItemTimestamp(item);
+    if (ts > 0 && ts < cutoffMs) return;
 
     seenTitles.add(titleKey);
     seenIds.add(item.id);
-    merged.push(item);
+    merged.push({ item, ts });
   };
 
-  for (const item of freshItems) pushIfFresh(item, null);
-  for (const item of existing.items) pushIfFresh(item, existing.updatedAt);
+  for (const item of freshItems) pushIfFresh(item);
+  for (const item of existing.items) {
+    if (getItemTimestamp(item) > 0) pushIfFresh(item);
+  }
 
-  return merged.slice(0, MAX_ARCHIVE_ITEMS);
+  return merged
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, MAX_ARCHIVE_ITEMS)
+    .map((entry) => entry.item);
 }
 
 async function main() {
@@ -318,9 +383,9 @@ async function main() {
     throw new Error('All RSS feeds failed and no existing daily-news.json fallback was found.');
   }
 
-  const selected = selectTopFresh(candidates);
-  const freshItems = selected.map((entry) => entry.item);
   const nowMs = Date.now();
+  const selected = selectTopFresh(candidates, nowMs);
+  const freshItems = selected.map((entry) => entry.item);
   const archivedItems = mergeArchive(freshItems, existing, nowMs);
 
   const payload = {
@@ -335,7 +400,9 @@ async function main() {
     `[saved] selected ${freshItems.length} fresh (${selected.filter((e) => e.score >= 2).length} score>=2); archive total: ${archivedItems.length} items`,
   );
   selected.slice(0, 5).forEach((entry, idx) => {
-    console.log(`  #${idx + 1} [score ${entry.score} | ${entry.item.topic} | ${entry.source}] ${entry.item.title}`);
+    console.log(
+      `  #${idx + 1} [${entry.item.publishedAt} | score ${entry.score} | ${entry.item.topic} | ${entry.source} | ${entry.item.body.length}ch] ${entry.item.title}`,
+    );
   });
 }
 

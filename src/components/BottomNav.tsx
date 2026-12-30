@@ -56,7 +56,7 @@ export function BottomNav({ activeTab, fuzzyCount, hidden = false, onSelectTab }
           aria-current={activeTab === 'feed' ? 'page' : undefined}
         >
           <span className="nav-icon-wrap">
-            <Layers size={20} strokeWidth={activeTab === 'feed' ? 2.25 : 1.9} />
+            <Layers size={17} strokeWidth={activeTab === 'feed' ? 2.25 : 1.9} />
           </span>
           <span>Feed</span>
         </button>
@@ -68,7 +68,7 @@ export function BottomNav({ activeTab, fuzzyCount, hidden = false, onSelectTab }
           aria-current={activeTab === 'arena' ? 'page' : undefined}
         >
           <span className="nav-icon-wrap">
-            <Trophy size={20} strokeWidth={activeTab === 'arena' ? 2.25 : 1.9} />
+            <Trophy size={17} strokeWidth={activeTab === 'arena' ? 2.25 : 1.9} />
           </span>
           <span>Arena</span>
         </button>
@@ -80,7 +80,7 @@ export function BottomNav({ activeTab, fuzzyCount, hidden = false, onSelectTab }
           aria-current={activeTab === 'you' ? 'page' : undefined}
         >
           <span className="nav-icon-wrap">
-            <User size={20} strokeWidth={activeTab === 'you' ? 2.25 : 1.9} />
+            <User size={17} strokeWidth={activeTab === 'you' ? 2.25 : 1.9} />
             {fuzzyCount > 0 && (
               <span key={fuzzyCount} className="nav-badge" aria-label={`${fuzzyCount} cards to review`}>
                 {fuzzyCount > 99 ? '99+' : fuzzyCount}

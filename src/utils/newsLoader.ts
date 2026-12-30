@@ -42,10 +42,11 @@ export function loadCachedNews(): NewsPayload | null {
   }
 }
 
-export async function fetchLatestNews(): Promise<NewsPayload | null> {
+export async function fetchLatestNews(bustCache = false): Promise<NewsPayload | null> {
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/daily-news.json`, {
-      cache: 'no-cache',
+    const query = bustCache ? `?t=${Date.now()}` : '';
+    const response = await fetch(`${import.meta.env.BASE_URL}data/daily-news.json${query}`, {
+      cache: bustCache ? 'no-store' : 'no-cache',
     });
     if (!response.ok) return null;
     const data: unknown = await response.json();

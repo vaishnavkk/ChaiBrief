@@ -79,10 +79,20 @@ export function App() {
     }
     setRefreshingNews(true);
     try {
-      const fresh = await fetchLatestNews();
+      const fresh = await fetchLatestNews(true);
       if (fresh) {
-        setNewsPayload(fresh);
-        showToast('Feed updated');
+        setNewsPayload((prev) => {
+          if (!prev) return fresh;
+          const seen = new Set<string>();
+          const merged: FeedItem[] = [];
+          for (const item of [...fresh.items, ...prev.items]) {
+            if (seen.has(item.id)) continue;
+            seen.add(item.id);
+            merged.push(item);
+          }
+          return { updatedAt: fresh.updatedAt, items: merged };
+        });
+        showToast('Brief updated');
       } else {
         showToast('Already up to date');
       }
@@ -263,6 +273,7 @@ export function App() {
             boostedCardIds={boostedCardIds}
             chromeHidden={chromeHidden}
             onChromeHiddenChange={setChromeHidden}
+            onPullRefresh={handleRefreshNews}
             onAnswer={handleAnswer}
             onToggleBookmark={handleToggleBookmark}
             onMarkFuzzy={handleMarkFuzzy}

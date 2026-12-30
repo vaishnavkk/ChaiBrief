@@ -84,6 +84,10 @@ export function FeedCard({
 
         <p className={`card-body${isSnap && hasQuiz ? ' card-body--clamp' : ''}`}>{item.body}</p>
 
+        {!hasQuiz && item.takeaway && (
+          <p className="card-takeaway">{item.takeaway}</p>
+        )}
+
         {(item.source || item.sourceUrl || (item.kind === 'brief' && onShareBrief)) && (
           <div className="card-source-row">
             {item.source ? <p className="card-source">{item.source}</p> : <span />}

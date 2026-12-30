@@ -11,6 +11,7 @@ export interface FeedItem {
   exam: ExamTag;
   title: string;
   body: string;
+  takeaway?: string;
   source?: string;
   sourceUrl?: string;
   imageUrl?: string;

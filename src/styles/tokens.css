@@ -47,7 +47,7 @@
 
   /* Radii */
   --radius-card: 22px;
-  --radius-media: 15px;
+  --radius-media: 14px;
   --radius-control: 14px;
   --radius-pill: 999px;
 
@@ -63,7 +63,7 @@
   /* Layout */
   --shell-max-width: 1120px;
   --focus-max-width: 640px;
-  --nav-height: 66px;
+  --nav-height: 52px;
 }
 
 [data-theme="dark"] {

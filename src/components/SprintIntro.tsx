@@ -1,4 +1,4 @@
-import { Award, Flame, Play, RotateCcw } from 'lucide-react';
+import { Play, RotateCcw } from 'lucide-react';
 import type { DailyResult, StreakState } from '../types/content';
 import { QUIZ_INTRO_IMAGE } from '../utils/cardImage';
 import { formatDuration, formatShortDate } from '../utils/dailySeed';
@@ -41,44 +41,25 @@ export function SprintIntro({
         )}
 
         <div className="card-meta-row">
-          <span className="pill-tag pill-tag--topic">Arena · {dateLabel}</span>
-          <span className="card-date">{totalQuestions} questions</span>
+          <span className="pill-tag pill-tag--topic">{dateLabel}</span>
+          <span className="card-date tabular-nums">
+            {totalQuestions} Qs{streak.current > 0 ? ` · ${streak.current}d streak` : ''}
+          </span>
         </div>
 
         <h2 className="sprint-intro-title">
-          {officialToday ? 'Today’s Arena is done' : 'Your daily 10-question Arena'}
+          {officialToday ? 'Sprint complete' : "Today's Sprint"}
         </h2>
-        <p className="card-body">
-          {officialToday
-            ? 'Official score saved for today. Run a warm-up anytime — practice tries won’t overwrite your record.'
-            : 'Same fresh mix for everyone today. Answer at your pace; any missed cards move to You → To Review.'}
-        </p>
-
-        <div className="sprint-streak-row">
-          <div className="streak-chip">
-            <Flame size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span className="tabular-nums">
-              <strong>{streak.current}</strong> day streak
-            </span>
-          </div>
-          <div className="streak-chip">
-            <Award size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span className="tabular-nums">
-              Best <strong>{streak.best}</strong>
-            </span>
-          </div>
-        </div>
 
         {officialToday && (
           <div className="official-score-box">
             <div>
-              <span className="sprint-metric-label">Today’s official score</span>
               <strong className="official-score-value tabular-nums">
                 {officialToday.score} / {officialToday.total}
               </strong>
             </div>
             <div className="official-score-meta tabular-nums">
-              <span>{officialAccuracy}% accuracy</span>
+              <span>{officialAccuracy}%</span>
               <span>{formatDuration(officialToday.durationSec)}</span>
             </div>
           </div>
@@ -91,7 +72,7 @@ export function SprintIntro({
           disabled={totalQuestions === 0}
         >
           {officialToday ? <RotateCcw size={16} strokeWidth={2.2} /> : <Play size={16} strokeWidth={2.2} />}
-          <span>{officialToday ? 'Practice Again' : 'Enter Today’s Arena'}</span>
+          <span>{officialToday ? 'Practice Again' : 'Start'}</span>
         </button>
       </div>
     </section>

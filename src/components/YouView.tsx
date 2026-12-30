@@ -110,8 +110,7 @@ export function YouView({
             {initials || <User size={24} strokeWidth={2} />}
           </span>
           <div className="profile-meta">
-            <h2 className="profile-name">{state.nickname || 'Guest Reader'}</h2>
-            <p className="profile-subtitle">Saved feed, review queue, and preferences</p>
+            <h2 className="profile-name">{state.nickname || 'You'}</h2>
           </div>
         </div>
 
@@ -212,16 +211,12 @@ export function YouView({
 
       {subTab === 'review' && (
         <div key="review" className="card-stack panel-enter">
-          <p className="review-helper">Cards you marked to revisit or missed in Arena</p>
           {fuzzyItems.length === 0 ? (
             <div className="empty-state">
               <span className="empty-icon" aria-hidden="true">
                 <RotateCcw size={22} strokeWidth={2} />
               </span>
-              <h3 className="empty-title">All caught up for now</h3>
-              <p className="empty-copy">
-                Cards you mark to review or miss in quizzes land here on a calm 1d, 3d, 7d rhythm.
-              </p>
+              <h3 className="empty-title">All caught up</h3>
             </div>
           ) : (
             fuzzyItems.map((item) => {
@@ -270,20 +265,15 @@ export function YouView({
       {subTab === 'settings' && (
         <div key="settings" className="feed-card settings-group panel-enter">
           <div className="settings-row">
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                {state.theme === 'dark' ? <Moon size={16} strokeWidth={2.1} /> : <Sun size={16} strokeWidth={2.1} />}
-                <span>Appearance</span>
-              </span>
-              <p className="settings-row-desc">
-                {state.theme === 'dark' ? 'Evening Chai (Dark)' : 'Warm Paper (Light)'}
-              </p>
-            </div>
+            <span className="settings-row-label">
+              {state.theme === 'dark' ? <Moon size={16} strokeWidth={2.1} /> : <Sun size={16} strokeWidth={2.1} />}
+              <span>Theme</span>
+            </span>
             <button
               type="button"
               role="switch"
               aria-checked={state.theme === 'dark'}
-              aria-label="Toggle dark appearance"
+              aria-label="Toggle dark theme"
               className={`glass-switch${state.theme === 'dark' ? ' glass-switch--on' : ''}`}
               onClick={() => {
                 hapticTap();
@@ -295,13 +285,10 @@ export function YouView({
           </div>
 
           <div className="settings-row">
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                <ImageIcon size={16} strokeWidth={2.1} />
-                <span>Card images</span>
-              </span>
-              <p className="settings-row-desc">Show memorable visuals on news and quiz cards</p>
-            </div>
+            <span className="settings-row-label">
+              <ImageIcon size={16} strokeWidth={2.1} />
+              <span>Card images</span>
+            </span>
             <button
               type="button"
               role="switch"
@@ -318,18 +305,15 @@ export function YouView({
           </div>
 
           <div className="settings-row">
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                <Vibrate size={16} strokeWidth={2.1} />
-                <span>Haptic Feedback</span>
-              </span>
-              <p className="settings-row-desc">Subtle vibration on taps and quiz checks</p>
-            </div>
+            <span className="settings-row-label">
+              <Vibrate size={16} strokeWidth={2.1} />
+              <span>Haptics</span>
+            </span>
             <button
               type="button"
               role="switch"
               aria-checked={state.hapticsEnabled}
-              aria-label="Toggle haptic feedback"
+              aria-label="Toggle haptics"
               className={`glass-switch${state.hapticsEnabled ? ' glass-switch--on' : ''}`}
               onClick={() => {
                 onToggleHaptics();
@@ -340,20 +324,17 @@ export function YouView({
           </div>
 
           <form className="settings-stack" onSubmit={handleSaveName}>
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                <User size={16} strokeWidth={2.1} />
-                <span>Nickname</span>
-              </span>
-              <p className="settings-row-desc">Shown on the Arena leaderboard (2–18 characters)</p>
-            </div>
+            <span className="settings-row-label">
+              <User size={16} strokeWidth={2.1} />
+              <span>Nickname</span>
+            </span>
             <div className="join-board-form">
               <input
                 type="text"
                 className="nickname-input"
                 value={draftName}
                 onChange={(e) => setDraftName(e.target.value)}
-                placeholder="Your nickname"
+                placeholder="Nickname"
                 maxLength={18}
                 aria-label="Leaderboard nickname"
                 autoComplete="nickname"
@@ -370,13 +351,10 @@ export function YouView({
           </form>
 
           <div className="settings-row">
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                <RefreshCw size={16} strokeWidth={2.1} />
-                <span>Refresh news</span>
-              </span>
-              <p className="settings-row-desc">Fetch the latest headlines silently</p>
-            </div>
+            <span className="settings-row-label">
+              <RefreshCw size={16} strokeWidth={2.1} />
+              <span>Refresh</span>
+            </span>
             <button
               type="button"
               className="btn-secondary btn-compact"
@@ -389,15 +367,10 @@ export function YouView({
           </div>
 
           <div className="settings-row">
-            <div className="settings-row-info">
-              <span className="settings-row-label">
-                <Trash2 size={16} strokeWidth={2.1} />
-                <span>Reset progress</span>
-              </span>
-              <p className="settings-row-desc">
-                {confirmReset ? 'Tap again to clear saved feed, answers, and streak' : 'Clear all local data on this device'}
-              </p>
-            </div>
+            <span className="settings-row-label">
+              <Trash2 size={16} strokeWidth={2.1} />
+              <span>Reset</span>
+            </span>
             {confirmReset ? (
               <div className="card-source-actions">
                 <button

@@ -147,7 +147,7 @@ export function DailySprintView({
           className={`segment-btn${dailyTab === 'quiz' ? ' segment-btn--active' : ''}`}
           onClick={() => setDailyTab('quiz')}
         >
-          <span>Today’s Arena</span>
+          <span>Today&apos;s Sprint</span>
         </button>
         <button
           type="button"

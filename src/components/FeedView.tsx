@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 import type { FeedItem, TopicTag, UserState } from '../types/content';
+import { hapticTap } from '../utils/haptics';
 import { FeedCard } from './FeedCard';
 import { FilterBar, type FilterOption } from './FilterBar';
 
 const QUIZ_TOPIC_ORDER: TopicTag[] = ['Defence', 'Static GK', 'Reasoning', 'English', 'News'];
+const PTR_THRESHOLD_PX = 56;
+const PTR_MAX_PX = 84;
 
 function interleaveFeed(deck: FeedItem[], weights: Record<TopicTag, number>): FeedItem[] {
   const briefs = deck
@@ -50,6 +54,7 @@ interface FeedViewProps {
   boostedCardIds: string[];
   chromeHidden?: boolean;
   onChromeHiddenChange?: (hidden: boolean) => void;
+  onPullRefresh?: () => Promise<void>;
   onAnswer: (item: FeedItem, optionIndex: number) => void;
   onToggleBookmark: (id: string) => void;
   onMarkFuzzy: (id: string) => void;
@@ -63,6 +68,7 @@ export function FeedView({
   boostedCardIds,
   chromeHidden = false,
   onChromeHiddenChange,
+  onPullRefresh,
   onAnswer,
   onToggleBookmark,
   onMarkFuzzy,
@@ -71,10 +77,15 @@ export function FeedView({
 }: FeedViewProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
   const [initialWeights] = useState<Record<TopicTag, number>>(() => ({ ...state.topicWeights }));
+  const [pullDistance, setPullDistance] = useState(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const lastScrollTopRef = useRef(0);
   const chromeHiddenRef = useRef(chromeHidden);
   const scrollReadyRef = useRef(false);
+  const touchStartYRef = useRef<number | null>(null);
+  const pullingRef = useRef(false);
+  const pullDistanceRef = useRef(0);
 
   useEffect(() => {
     chromeHiddenRef.current = chromeHidden;
@@ -108,6 +119,64 @@ export function FeedView({
     }
   };
 
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (!onPullRefresh || isRefreshing) return;
+    const el = scrollerRef.current;
+    if (!el || el.scrollTop > 0) return;
+    touchStartYRef.current = event.touches[0]?.clientY ?? null;
+    pullingRef.current = false;
+  };
+
+  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (!onPullRefresh || isRefreshing || touchStartYRef.current === null) return;
+    const el = scrollerRef.current;
+    if (!el || el.scrollTop > 0) {
+      if (pullDistanceRef.current !== 0) {
+        pullDistanceRef.current = 0;
+        setPullDistance(0);
+      }
+      return;
+    }
+    const currentY = event.touches[0]?.clientY;
+    if (typeof currentY !== 'number') return;
+    const rawDelta = currentY - touchStartYRef.current;
+    if (rawDelta <= 4) {
+      if (pullDistanceRef.current !== 0) {
+        pullDistanceRef.current = 0;
+        setPullDistance(0);
+      }
+      return;
+    }
+    pullingRef.current = true;
+    const damped = Math.min(PTR_MAX_PX, Math.round(rawDelta * 0.55));
+    pullDistanceRef.current = damped;
+    setPullDistance(damped);
+  };
+
+  const handleTouchEnd = () => {
+    const shouldRefresh = pullingRef.current && pullDistanceRef.current > PTR_THRESHOLD_PX;
+    touchStartYRef.current = null;
+    pullingRef.current = false;
+
+    if (shouldRefresh && onPullRefresh && !isRefreshing) {
+      hapticTap();
+      setIsRefreshing(true);
+      pullDistanceRef.current = PTR_THRESHOLD_PX;
+      setPullDistance(PTR_THRESHOLD_PX);
+      void onPullRefresh().finally(() => {
+        window.setTimeout(() => {
+          setIsRefreshing(false);
+          pullDistanceRef.current = 0;
+          setPullDistance(0);
+        }, 320);
+      });
+      return;
+    }
+
+    pullDistanceRef.current = 0;
+    setPullDistance(0);
+  };
+
   const handleCanvasClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (!onChromeHiddenChange) return;
     const target = event.target as HTMLElement | null;
@@ -122,6 +191,10 @@ export function FeedView({
     return interleaveFeed(deck, initialWeights);
   }, [deck, filter, initialWeights]);
 
+  const showPtrPill = isRefreshing || pullDistance > 16;
+  const ptrOpacity = isRefreshing ? 1 : Math.min(1, Math.max(0, (pullDistance - 16) / 36));
+  const ptrTranslateY = isRefreshing ? 12 : Math.min(20, Math.round(pullDistance * 0.25) - 6);
+
   return (
     <section className="feed-snap-shell view-enter" aria-label="Study feed">
       <div
@@ -131,11 +204,33 @@ export function FeedView({
         <FilterBar selected={filter} onSelect={setFilter} />
       </div>
 
+      {showPtrPill && (
+        <div
+          className="feed-ptr-wrap"
+          aria-live="polite"
+          style={{ opacity: ptrOpacity, transform: `translateY(${ptrTranslateY}px)` }}
+        >
+          <div className="feed-ptr-pill">
+            <RefreshCw
+              size={14}
+              strokeWidth={2.2}
+              className={isRefreshing || pullDistance > PTR_THRESHOLD_PX ? 'spin-icon' : undefined}
+              aria-hidden="true"
+            />
+            <span>{isRefreshing ? 'Refreshing brief...' : pullDistance > PTR_THRESHOLD_PX ? 'Release to refresh' : 'Pull to refresh'}</span>
+          </div>
+        </div>
+      )}
+
       <div
         ref={scrollerRef}
         key={filter}
         className="feed-snap-scroller"
         onScroll={handleScroll}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
         onClick={handleCanvasClick}
       >
         {items.map((item) => (
